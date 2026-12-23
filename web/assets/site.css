@@ -1,0 +1,16 @@
+:root { --md-text-font: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif; }
+.md-typeset { font-size: .82rem; line-height: 1.85; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { font-weight: 700; letter-spacing: 0; color: var(--md-default-fg-color); }
+.md-typeset h1 { font-size: 1.6rem; margin-bottom: 1.2rem; }
+.md-typeset mjx-container { max-width: 100%; }
+.md-typeset img { background: #fff; border-radius: 4px; }
+/* 長い式は、ページではなく式だけを横に動かす */
+.md-typeset div.arithmatex { overflow-x: auto; overflow-y: hidden; }
+.chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.md-typeset .chapters a { display: block; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; overflow: hidden; color: var(--md-default-fg-color); }
+.md-typeset .chapters a:hover, .md-typeset .chapters a:focus-visible { border-color: var(--md-primary-fg-color); }
+.md-typeset .chapters img { display: block; width: 100%; border-radius: 0; }
+.chapters strong, .chapters span { display: block; padding: 0 .8rem; }
+.chapters strong { padding-top: .6rem; }
+.chapters span { padding-bottom: .7rem; font-size: .75rem; }
+.md-content { overflow-x: clip; }

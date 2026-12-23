@@ -1,0 +1,11 @@
+--- a/fistr1/src/lib/physics/Elastoplastic.f90
++++ b/fistr1/src/lib/physics/Elastoplastic.f90
+@@ -505,7 +505,7 @@
+     if( hdflag == 2 ) return
+ 
+     istat = VM_PLASTIC      ! yielded
+-    KH = 0.d0; KK=0.d0; betan=0.d0; back(:)=0.d0
++    KH = 0.d0; KK=0.d0; betan=0.d0; if( .not. kinematic ) back(:)=0.d0
+     if( kinematic ) betan = calCurrKinematic( matl, plstrain )
+ 
+     ina(1) = temp
