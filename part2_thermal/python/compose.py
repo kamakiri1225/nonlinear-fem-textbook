@@ -26,5 +26,10 @@ panel(6, "P1_管の温度と応力", [("pipe_peak_T", "8.5 秒：温度"), ("pip
 panel(6, "P2_管の応力", [("pipe_peak_hoop", "8.5 秒：周方向の応力"), ("pipe_end_hoop", "120 秒：周方向の応力")], (C, -400, 400, "周方向の応力 [MPa]（− は圧縮）"), size=(11, 6.6))
 panel(7, "P1_工作機械の熱変位", [("machine", "定常の温度と変形（変形は 4000 倍、線は元の形）")], (I, 20, 35, "温度 [℃]"), size=(9.5, 10))
 panel(7, "P3_影響の地図", [("sens", "どこが温まると、主軸の先が上下に動くか")], (C, -1.5, 1.5, "1000 cm³ を 1 ℃ 温めたときの動き [µm]（赤は上、青は下）"), size=(9.5, 10))
+fig = plt.figure(figsize=(15, 8.6), layout="constrained"); g = fig.add_gridspec(2, 3, height_ratios=[14, .75])
+for i, (f, t, b) in enumerate((("map_dT", "温度の上がり [℃]", (I, 0, 15)), ("map_Sz", "感度 [µm/℃]", (C, -1.5, 1.5)), ("map_W", "掛け算：寄与 [µm]", (C, -6, 6)))):
+    im = plt.imread(PV / f"{f}.png"); m = np.where((im[..., :3] < .985).any(-1)); ax = fig.add_subplot(g[0, i]); ax.imshow(im[m[0].min():m[0].max(), m[1].min():m[1].max()]); ax.axis("off"); ax.set_title(t, fontsize=26)
+    c = fig.colorbar(plt.cm.ScalarMappable(plt.Normalize(*b[1:]), b[0]), cax=fig.add_subplot(g[1, i]), orientation="horizontal"); c.ax.tick_params(labelsize=22); c.ax.locator_params(nbins=5)
+save(fig, ROOT / "fig/ch07/P4_感度と温度の掛け算.png")
 save_gif(ROOT / "fig/ch04/P1_鋼の板の冷却.gif", [panel(0, "", [(f"cool_{i}", f"{i} 分後")], (I, 20, 800, "温度 [℃]"), size=(9, 6.6), ret=True) for i in (0, 1, 5, 10, 30)], 1300)
 save_gif(ROOT / "fig/ch07/P2_暖機のアニメ.gif", [panel(0, "", [(f"warm_{i}", f"主軸 100 W、{i} 時間後（変形 4000 倍）")], (I, 20, 35, "温度 [℃]"), size=(9, 9.4), ret=True) for i in range(9)], 700, 48)

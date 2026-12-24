@@ -60,4 +60,5 @@ static_case(s1, "model.msh", "FLOOR, 1, 3, 0.0", h1, 1, fi=False); q = read_res(
 for i, T in enumerate(Tw): write_vtu(ROOT / f"results/ch07/warm_{i}.vtu", X, el, dict(T=T, u=deform(g, T - 20)))
 write_vtu(ROOT / "results/ch07/steady.vtu", X, el, dict(T=Tf, u=q))
 vol = fem.add(el, np.full(el.shape, .05**3 / 8), len(X)); write_vtu(ROOT / "results/ch07/sens.vtu", X, el, dict(Sz=S[2] / vol * 1e6 / 1e3, Sy=S[1] / vol * 1e6 / 1e3)); print("影響の地図の範囲 [µm/℃ / 1000 cm³]", (S[2] / vol * 1e3).min(), (S[2] / vol * 1e3).max())
+np.savez_compressed(ROOT / "results/ch07/for_02.npz", X=X, el=el, pt=g["pt"], bot=g["bot"], tip=tip, Ts=Ts, Sy=S[1], Sz=S[2], Sey=Se[1], Sez=Se[2], sn=sn, **{f"Z_{k}": v for k, v in Z.items()}, **{f"D_{k}": v for k, v in D.items()})   # ch07_02 で使う
 save("ch07", where=np.array(list(where.values())), wname=np.array(list(where)), tw=tw, dw=dw, dr=dr, dm=dm, Tw=warm[:, sn], Tr=room[:, sn], roomT=np.array([rf(t) for t in tw]), names=np.array(list(sen)), **{f"c{i}_{k}": v for i, e in enumerate(cor.values()) for k, v in e.items()})

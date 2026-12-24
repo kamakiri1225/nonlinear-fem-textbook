@@ -99,6 +99,11 @@ def ch7():
     for ax, k, tt, o in ((axs[0], "warm", "暖機（橙も青も係数に使用）", "dw"), (axs[1], "room", "室温の変化（青だけ係数に使用）", "dr"), (axs[2], "mix", "発熱と室温が混ざる（使っていない条件）", "dm")):
         ax.plot(t, d[o][:, 1], color=GY, lw=2, label="補正なし"); ax.plot(t, d["c0_" + k], color=OR, label="センサー 1 点・暖機だけ"); ax.plot(t, d["c2_" + k], color=BL, label="センサー 5 点・暖機と室温"); ax.axhline(0, color="k", lw=.8); ax.set(title=tt, ylabel="上下の誤差 [µm]", xlim=(0, 16), ylim=(-25, 18))
     axs[2].set_xlabel("時間 [h]"); fig.legend(*axs[0].get_legend_handles_labels(), loc="outside upper center", ncols=2, frameon=False); out(fig, 7, "02_温度センサーで補正")
+    e = np.load(ROOT / "results/ch07/calc_02.npz"); Zm, cc = e["Zmix"], e["coef"][2]; co = (OR, "#8a5ab5", GR, "#00838f", GY); nm = ("主軸", "主軸頭", "コラム前", "コラム後ろ", "ベッド"); fig, axs = plt.subplots(3, 1, figsize=(9.6, 13), layout="constrained", sharex=True)
+    for i in range(5): axs[0].plot(t, Zm[:, i], color=co[i], label=nm[i]); axs[1].plot(t, Zm[:, i] * cc[i], color=co[i])
+    axs[1].plot(t, Zm @ cc, color="k", lw=4, label="5 つの合計 ＝ 予想"); axs[2].plot(t, e["D_mix"], color=GY, label="本当の動き"); axs[2].plot(t, Zm @ cc, "--", color="k", label="予想"); axs[2].plot(t, e["D_mix"] - Zm @ cc, color=BL, label="補正のあとに残る動き")
+    axs[0].set(title="① センサーの温度の上がり", ylabel="[℃]", ylim=(-1, 21)); axs[1].set(title="② 係数を掛けて、足す", ylabel="[µm]", ylim=(-29, 15)); axs[2].set(title="③ 予想の分だけ、逆に動かす", ylabel="[µm]", ylim=(-21, 15), xlabel="時間 [h]", xlim=(0, 16), xticks=range(0, 17, 4))
+    axs[0].legend(frameon=False, ncols=3, loc="upper center"); axs[1].legend(frameon=False, loc="upper right"); axs[2].legend(frameon=False, ncols=2, loc="upper center"); [a.axhline(0, color="k", lw=.8) for a in axs]; out(fig, 7, "06_補正の計算過程")
     fig, ax = one(9, 5.6); n = ["ベッド", "コラム", "主軸頭", "主軸"]; y = np.arange(4); a, b = [.2, -4.2, -13.7, -2.8], [.6, 16.6, -4.9, -31.6]
     ax.barh(y + .2, a, .38, color=BL, label="前後（− が前）"); ax.barh(y - .2, b, .38, color=OR, label="上下（− が下）"); ax.axvline(0, color="k", lw=1)
     for i in range(4):

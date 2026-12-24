@@ -1,0 +1,6 @@
+!MESH, NAME=fstrMSH, TYPE=HECMW-ENTIRE
+../016_machine_disp/model.msh
+!CONTROL, NAME=fstrCNT
+model.cnt
+!RESULT, NAME=fstrRES, IO=OUT
+model.res
