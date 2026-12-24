@@ -1,5 +1,5 @@
 """説明のためのアニメ（模式図）を Blender で作る。計算結果の図ではない。
-pip install bpy pillow のあと  python blender_anim.py [burner|adjoint] [確認したいコマ]"""
+pip install bpy pillow のあと  python blender_anim.py [burner|adjoint|fix|weather] [確認したいコマ]"""
 import sys, math, tempfile, warnings
 from pathlib import Path
 import numpy as np, bpy
@@ -67,7 +67,9 @@ def movie(s, name, frames, step, draw, last=6, ms=110, colors=64, only=None):
     def px(p):
         q = world_to_camera_view(s, s.camera, Vector(p)); return q.x * W, (1 - q.y) * H
     for i in range(frames) if only is None else [only]:
-        t = i / (frames - 1); step(t, i); s.render.filepath = str(tmp); bpy.ops.render.render(write_still=True)
+        t = i / (frames - 1); step(t, i); keep = ROOT / f"results/frames/{Path(name).stem}_{i}.png"      # 途中で落ちても、もう一度流せば続きから描く（形を変えたら frames を消す）
+        if only is not None or not keep.exists(): s.render.filepath = str(tmp); bpy.ops.render.render(write_still=True); keep.parent.mkdir(exist_ok=True); keep.write_bytes(tmp.read_bytes())
+        else: tmp.write_bytes(keep.read_bytes())
         f = Image.open(tmp).convert("RGBA"); im = Image.new("RGBA", f.size, "white"); im.alpha_composite(f); im = im.convert("RGB"); draw(im, t, px); out.append(im)
     if only is not None:
         out[0].save(ROOT / f"results/{Path(name).stem}_{only}.png"); return
@@ -133,6 +135,49 @@ def adjoint(only):
     movie(s, "ch07/B1_前へ計算して後ろへ戻る.gif", 24, step, draw, ms=160, only=only)
 
 
+def fix(only):
+    """データ同化入門：温度計の読みで、棒全体の計算を直す"""
+    s = scene((800, 500), (4.5, 0, .75), (-.22, -1, .42), 10.6); n = 48; ps = [9 * (i + .42) / 5.84 for i in range(6)]; bar = rod(0, n, r=.62); xs = (np.arange(n) + .5) / n * 9
+    F, A, K = np.array([20, 26, 35, 40, 31, 20.]), np.array([20, 26.5, 37, 44, 32.5, 20]), [0, .1, .4, .8, .3, 0]
+    pole = Part("primitive_cylinder_add", (.12, .55, .34), smooth=True, radius=.1, depth=1.7, location=(ps[3], 0, 1.45)); bulb = Part("primitive_uv_sphere_add", (.12, .55, .34), smooth=True, radius=.24, location=(ps[3], -.1, .66))
+    ball = {i: Part("primitive_uv_sphere_add", (.92, .42, .1), smooth=True, radius=.13 + .2 * K[i], location=(0, 0, 0)) for i in (1, 2, 4)}
+    def step(t, i):
+        q = ease((t - .62) / .2); T = np.interp(xs, ps, F + (A - F) * q)
+        for p, v in zip(bar, T): p.color(turbo((v - 15) / 35), .12)
+        up = 2.6 * (1 - ease((t - .12) / .14)) + 30 * (t < .15); pole.move(lambda X: X + [0, 0, up]); bulb.move(lambda X: X + [0, 0, up]); w = ease((t - .36) / .24)
+        for i, b in ball.items(): b.move(lambda X: X * (.35 < t < .64) + [ps[3] + (ps[i] - ps[3]) * w, -.2 if .35 < t < .64 else 30, .85 + 1.1 * math.sin(math.pi * w)])
+    def draw(im, t, px):
+        done = t > .72; msg = "計算した温度" if t < .14 else "温度計は 45 ℃。計算より 5 ℃ 高い" if t < .36 else "5 ℃ の差を、ほかの位置にも反映する" if t < .64 else "棒全体の温度を直した"
+        text(im, (400, 32), msg, 33); v = A if done else F
+        for i in range(6): a = px((ps[i], 0, -.95)); text(im, (a[0], a[1] + 14), f"{v[i]:g}", 32, (30, 120, 70) if done else (30, 80, 160)); text(im, (a[0], a[1] + 56), f"位置 {i}", 23, (90, 90, 90))
+        if t > .24: a = px((ps[3], 0, 2.3)); text(im, (a[0], a[1] - 22), "45 ℃", 32, (30, 120, 70))
+    movie(s, "story/fix.gif", 26, step, draw, ms=130, last=9, colors=160, only=only)
+
+
+def weather(only):
+    """データ同化入門：天気予報の繰り返し。温度は説明用に作った値で、直し方は 1 点観測を 9 点に増やした最適内挿法"""
+    s = scene((800, 640), (4.5, 3, .15), (-.35, -1, .95), 12.2); nx, ny = 15, 10; X, Y = np.meshgrid((np.arange(nx) + .5) * .6, (np.arange(ny) + .5) * .6); g = np.column_stack([X.ravel(), Y.ravel()])
+    field = lambda c, a: 12 + a * np.exp(-((g[:, 0] - c[0])**2 + (g[:, 1] - c[1])**2) / 2 / 1.5**2) - .5 * (g[:, 1] - 3)
+    true, fore = field((4.6, 3.3), 12), field((3.1, 2.5), 9); st = np.array([[1.2, 1.2], [1.5, 4.4], [3.2, 3.2], [4.4, 1.3], [4.8, 4.6], [5.3, 3.0], [6.6, 1.8], [7.0, 4.4], [8.2, 3.0]])
+    d2 = lambda a, b: ((a[:, None] - b[None])**2).sum(2); C = lambda a, b: 9 * np.exp(-d2(a, b) / 2 / 1.2**2); k = d2(st, g).argmin(1); st = g[k]
+    ana = fore + C(g, st) @ np.linalg.solve(C(st, st) + .09 * np.eye(len(st)), true[k] - fore[k]); print("地図全体のずれ", np.sqrt(np.mean((fore - true)**2)).round(2), "→", np.sqrt(np.mean((ana - true)**2)).round(2))
+    def shift(T, dx): return np.array([np.interp((np.arange(nx) + .5) * .6 - dx, (np.arange(nx) + .5) * .6, r) for r in T.reshape(ny, nx)]).ravel()
+    tile = [Part("primitive_cube_add", (.5, .5, .5), size=.57, location=(x, y, 0), bevel=.02) for x, y in g]
+    pole = [Part("primitive_cylinder_add", (.95, .95, .95), radius=.05, depth=1.1, location=(x, y, .9)) for x, y in st]; top = [Part("primitive_uv_sphere_add", tuple(turbo((true[i] - 5) / 20)), smooth=True, radius=.24, location=(x, y, 1.55)) for i, (x, y) in zip(k, st)]
+    def step(t, i):
+        T = fore + (ana - fore) * ease((t - .42) / .16)
+        if t > .66: T = shift(ana, 2.2 * ease((t - .7) / .26))
+        for p, v in zip(tile, T): p.color(turbo((v - 5) / 20), .1); p.move(lambda X: X * [1, 1, .35 + (v - 5) / 20])
+        h = ease((t - .16) / .12) * (1 - ease((t - .62) / .08))
+        for p in pole + top: p.move(lambda X: X + [0, 0, -40 * (h < .02) - 1.6 * (1 - h)])
+    def draw(im, t, px):
+        text(im, (400, 34), "① 前回の予報で、今の気温を見積もる" if t < .18 else "② 観測所の気温と比べる" if t < .42 else "③ 観測を使って、今の気温を直す" if t < .68 else "④ 直した気温から、次の予報を計算する", 33)
+        for x in range(240): ImageDraw.Draw(im).line([280 + x, 588, 280 + x, 608], fill=tuple(int(255 * c) for c in turbo(x / 239)))
+        text(im, (268, 598), "低い", 25, anchor="rm"); text(im, (532, 598), "気温が高い", 25, anchor="lm")
+        if .28 < t < .6: a = px((st[7][0], st[7][1], 1.8)); text(im, (a[0], a[1] - 28), "観測所", 27, (60, 60, 60))
+    movie(s, "story/weather.gif", 20, step, draw, ms=210, last=5, colors=48, only=only)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]; n = int(a[1]) if len(a) > 1 else None
-    for f in ([globals()[a[0]]] if a else [burner, adjoint]): f(n)
+    for f in ([globals()[a[0]]] if a else [burner, adjoint, fix, weather]): f(n)

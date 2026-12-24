@@ -30,5 +30,8 @@ def hump(x, top=80., at=.2, w=.03): return TA + top * np.exp(-((x - at) / w)**2 
 def gauss(x, sd, l): return sd**2 * np.exp(-(x[:, None] - x[None])**2 / (2 * l**2))        # 近い所ほど似た誤差になる共分散
 def pick(x, pos): return np.array([abs(x - p).argmin() for p in pos])
 rms = lambda e, ax=-1: np.sqrt((np.asarray(e)**2).mean(ax))
-def save(ch, **k): np.savez_compressed(ROOT / f"results/{ch}/calc.npz", **k)
+def save(ch, **k):
+    folder = ROOT / "results" / ch
+    folder.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(folder / "calc.npz", **k)
 def load(ch): return np.load(ROOT / f"results/{ch}/calc.npz", allow_pickle=True)
