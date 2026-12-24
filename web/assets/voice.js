@@ -18,19 +18,19 @@ window.enVoice = (() => {
   list();
   // iOS: do not start a competing media clip for every sentence.
   // Leave voice unset in Auto mode. A selected voice is always an explicit choice.
-  const workerURL = new URL("reader-worker.js", document.currentScript.src);
+  const workerURL = new URL("reader-worker.js?v=passage1", document.currentScript.src);
   let worker, player, status, mediaURL, seq=0, timeout;
   function clearPlayer() {
     seq++; clearTimeout(timeout);
     if (player) {
-      player.onended = player.onerror = player.onplaying = null;
+      player.ontimeupdate = player.onended = player.onerror = player.onplaying = null;
       player.pause(); player.removeAttribute("src"); player.load(); player.hidden=true;
       status.textContent="";
     }
     if (mediaURL) URL.revokeObjectURL(mediaURL);
     mediaURL=null;
   }
-  function media(text,rate,host,end,fail) {
+  function media(text,rate,host,end,fail,progress) {
     const id=seq;
     if (!player) {
       player=document.createElement("audio"); player.controls=true;
@@ -60,6 +60,12 @@ window.enVoice = (() => {
         player.src=mediaURL; player.hidden=false;
         status.textContent="下の ▶ をタップして再生";
         player.onplaying=()=>{status.textContent="英文を再生中";};
+        player.ontimeupdate=()=>{
+          if (seq!==id || !progress || !data.offsets) return;
+          let k=0;
+          while (k+1<data.offsets.length && player.currentTime>=data.offsets[k+1]) k++;
+          progress(k);
+        };
         player.onerror=bad;
         player.onended=()=>{if (id===seq) {status.textContent="再生終了";end();}};
         player.play().catch(()=>{if(id===seq) status.textContent="下の ▶ をタップして再生";});
@@ -73,9 +79,9 @@ window.enVoice = (() => {
     live = null; clearTimeout(timer);
     if (synth && (synth.speaking || synth.pending || synth.paused)) synth.cancel();
   }
-  function speak(text, { rate = 1, voice, host, useMedia = ios, end = () => {}, fail = () => {} } = {}) {
+  function speak(text, { rate = 1, voice, host, progress, useMedia = ios, end = () => {}, fail = () => {} } = {}) {
     stop();
-    if (host && useMedia) return media(text,rate,host,end,fail);
+    if (host && useMedia) return media(text,rate,host,end,fail,progress);
     if (!synth || !window.SpeechSynthesisUtterance) { fail(help.none); return; }
     try { if (ios && navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
     const u = live = new SpeechSynthesisUtterance(text);
@@ -108,5 +114,5 @@ window.enVoice = (() => {
     if (panel.showModal) panel.showModal(); else panel.setAttribute("open","");
   }
   addEventListener("pagehide", stop);
-  return { ok: !!(synth && window.SpeechSynthesisUtterance), ios, help, list, speak, stop, keep, fallback };
+  return { passages: true, ok: !!(synth && window.SpeechSynthesisUtterance), ios, help, list, speak, stop, keep, fallback };
 })();

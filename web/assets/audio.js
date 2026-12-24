@@ -76,8 +76,29 @@ document.addEventListener("DOMContentLoaded", () => {
   function show() { $("[data-a=play]").textContent = on ? "⏸ Pause" : "▶ Play"; }
   function speak() {
     const me = ++turn; mark(list[i]); if (!on) return stop(); msg.hidden = !enVoice.ios || vs.value === "web"; if (enVoice.ios) msg.textContent = "無音なら Voice で別の声を選ぶか「無音のとき」を押してください。";
-    const next = () => { if (me !== turn || !on) return; if (!$("input").checked) { if (i + 1 >= list.length) { on = false; show(); return; } i++; } setTimeout(() => me === turn && on && speak(), 250); };
-    enVoice.speak(list[i].s, { rate: +rate.value, host: bar, useMedia: vs.value === "web", voice: vs.value === "" ? null : voices[vs.value], end: next, fail: t => { if (me !== turn) return; on = false; show(); msg.hidden = false; msg.textContent = t; } });
+    const first=i, web=vs.value==="web";
+    const passage=[list[i].s];
+    let length=list[i].s.length;
+    if (web && enVoice.passages && !$("input").checked) {
+      while (passage.length<10 && first+passage.length<list.length) {
+        const item=list[first+passage.length];
+        if (length+item.s.length>900 || /^H[12]$/.test(item.el.tagName)) break;
+        passage.push(item.s); length+=item.s.length;
+      }
+    }
+    const progress=k=>{
+      if (me!==turn || !on || i===first+k) return;
+      i=first+k; mark(list[i]);
+    };
+    const next=()=>{
+      if (me!==turn || !on) return;
+      if (!$("input").checked) {
+        if (first+passage.length>=list.length) { on=false; show(); return; }
+        i=first+passage.length;
+      }
+      setTimeout(()=>me===turn && on && speak(),web ? 0 : 100);
+    };
+    enVoice.speak(web && enVoice.passages ? passage : list[i].s, { progress, rate: +rate.value, host: bar, useMedia: vs.value === "web", voice: vs.value === "" ? null : voices[vs.value], end: next, fail: t => { if (me !== turn) return; on = false; show(); msg.hidden = false; msg.textContent = t; } });
   }
   const go = k => { i = Math.max(0, Math.min(list.length - 1, k)); speak(); };
   open.addEventListener("click", () => { bar.hidden = false; document.body.classList.add("audio-on"); if (!on) { const k = list.findIndex(x => x.el.getBoundingClientRect().bottom > 100); i = Math.max(k, 0); on = true; show(); speak(); } });
@@ -92,6 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (a === "prev") go(i - 1); if (a === "next") go(i + 1);
     if (a === "close") { on = false; turn++; stop(); mark(); show(); bar.hidden = true; document.body.classList.remove("audio-on"); }
   });
+  $("input").addEventListener("change", () => { if (on) speak(); });
   rate.addEventListener("change", () => { keep("rate", rate.value); if (on) speak(); });
   vs.addEventListener("change", () => { keep("chosenVoice", voices[vs.value]?.name || ""); if (on) speak(); });
   art.addEventListener("click", e => {
