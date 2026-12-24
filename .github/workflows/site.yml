@@ -22,7 +22,8 @@ jobs:
           python-version: "3.13"
       - run: pip install -r web/requirements.txt
       - run: python web/prepare.py
-      - run: mkdocs build --strict -f web/mkdocs.yml
+      - run: mkdocs build --strict -f _site_src/ja.yml
+      - run: mkdocs build --strict -f _site_src/en.yml
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -11,6 +11,8 @@
 
 **[ブラウザで読む](https://kamakiri1225.github.io/nonlinear-fem-textbook/)**（数式と図が見やすいのはこちらです）
 
+**[Read in English](https://kamakiri1225.github.io/nonlinear-fem-textbook/en/)**：右上の「日本語 / English」で切り替えられます。英語版は、右上の「Audio（音声）」で 1 文ずつ読み上げます。
+
 ## 章
 
 | 章 | 題 | 冒頭の問い |

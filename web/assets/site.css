@@ -14,3 +14,20 @@
 .chapters strong { padding-top: .6rem; }
 .chapters span { padding-bottom: .7rem; font-size: .75rem; }
 .md-content { overflow-x: clip; }
+/* 右上の言葉の切り替えと、音声 */
+.lang-switch { display: inline-flex; flex: none; margin: 0 .4rem; border: 1px solid currentColor; border-radius: 1rem; overflow: hidden; font-size: .7rem; line-height: 1.6rem; }
+.lang-switch a { padding: 0 .6rem; }
+.lang-switch a[aria-current] { background: var(--md-primary-bg-color); color: var(--md-primary-fg-color); font-weight: 700; }
+.audio-open { flex: none; margin: 0 .3rem; padding: 0 .7rem; border-radius: 1rem; background: #ffd54f; color: #222; font-weight: 700; font-size: .7rem; line-height: 1.7rem; cursor: pointer; }
+.audio-open[hidden], .audio-bar[hidden] { display: none; }
+.audio-bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem .7rem; padding: .5rem 1rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-top: 2px solid var(--md-primary-fg-color); font-size: .7rem; }
+.audio-bar button { min-width: 1.9rem; height: 1.7rem; padding: 0 .5rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem; cursor: pointer; }
+.audio-bar .main { min-width: 4.6rem; background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); font-weight: 700; }
+.audio-bar select { font-size: .7rem; height: 1.5rem; max-width: 10rem; background: var(--md-default-bg-color); color: inherit; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem; }
+.audio-msg[hidden] { display: none; }
+.audio-msg { flex-basis: 100%; margin: 0; text-align: center; opacity: .8; }
+.audio-on .md-main { padding-bottom: 6rem; }
+.audio-on article :is(p, li) { cursor: pointer; }
+::highlight(audio) { background-color: #ffe082; color: #111; }
+.audio-now { background: #ffe082; color: #111; }
+@media (max-width: 44em) { .audio-open span, .audio-bar label span { display: none; } .lang-switch { margin: 0 .1rem; } .lang-switch a { padding: 0 .3rem; } .audio-open { margin: 0 .1rem; padding: 0 .4rem; } .md-header__title { margin-left: .4rem; } }

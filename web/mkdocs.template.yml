@@ -1,13 +1,14 @@
-# サイトの設定。使い方は prepare.py の冒頭。
-site_name: Python と FrontISTR で作る 非線形有限要素法
-site_url: https://kamakiri1225.github.io/nonlinear-fem-textbook/
-repo_url: https://github.com/kamakiri1225/nonlinear-fem-textbook
-repo_name: プログラムと入力
-docs_dir: ../_site_src
-site_dir: ../_site
+# サイトの設定のもと。prepare.py が日本語用と英語用を作る。
+site_name: "@NAME@"
+site_url: @URL@
+repo_url: @REPO@
+repo_name: @REPONAME@
+docs_dir: @LANG@
+site_dir: @OUT@
 theme:
   name: material
-  language: ja
+  language: @LANG@
+  custom_dir: ../web/theme
   font: false
   icon:
     logo: material/vector-triangle
@@ -15,26 +16,16 @@ theme:
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: indigo
-      toggle: {icon: material/weather-night, name: 暗い表示にする}
+      toggle: {icon: material/weather-night, name: @DARK@}
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: indigo
-      toggle: {icon: material/weather-sunny, name: 明るい表示にする}
+      toggle: {icon: material/weather-sunny, name: @LIGHT@}
   features: [navigation.footer, navigation.top, navigation.tracking, content.code.copy, toc.follow]
 plugins:
   - search:
-      lang: ja
-nav:
-  - はじめに: index.md
-  - 1 材料力学と有限要素法: ch01.md
-  - 2 二次元解析とシェル要素: ch02.md
-  - 3 動解析: ch03.md
-  - 4 ニュートン・ラフソン法と塑性: ch04.md
-  - 5 材料非線形: ch05.md
-  - 6 接触: ch06.md
-  - 7 ゴム・超弾性: ch07.md
-  - 8 幾何学的非線形: ch08.md
-  - 計算の記録: record.md
+      lang: @LANG@
+@NAV@
 validation:
   links: {anchors: warn, unrecognized_links: warn, not_found: warn}
 markdown_extensions:
@@ -53,7 +44,12 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+extra:
+  alternate:
+    - {name: 日本語, link: @JA@, lang: ja}
+    - {name: English, link: @EN@, lang: en}
 extra_css: [assets/site.css]
 extra_javascript:
-  - assets/mathjax.js
+  - assets/lang.js
+@AUDIO@  - assets/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js

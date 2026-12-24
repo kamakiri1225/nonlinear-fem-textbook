@@ -1,0 +1,55 @@
+{
+ "repo": "nonlinear-fem-textbook",
+ "ja": "Python と FrontISTR で作る 非線形有限要素法",
+ "en": "Nonlinear Finite Element Method with Python and FrontISTR",
+ "chapters": [
+  {
+   "no": "01",
+   "ja": "材料力学と有限要素法",
+   "en": "Mechanics of Materials and the Finite Element Method",
+   "q_en": "How far does the tip of a beam move?"
+  },
+  {
+   "no": "02",
+   "ja": "二次元解析とシェル要素",
+   "en": "2D Analysis and Shell Elements",
+   "q_en": "Where does stress concentrate around a hole?"
+  },
+  {
+   "no": "03",
+   "ja": "動解析",
+   "en": "Dynamic Analysis",
+   "q_en": "At which frequency does the beam resonate?"
+  },
+  {
+   "no": "04",
+   "ja": "ニュートン・ラフソン法と塑性",
+   "en": "The Newton-Raphson Method and Plasticity",
+   "q_en": "Does stress remain after the load is removed?"
+  },
+  {
+   "no": "05",
+   "ja": "材料非線形",
+   "en": "Material Nonlinearity",
+   "q_en": "How far does a bent bar spring back?"
+  },
+  {
+   "no": "06",
+   "ja": "接触",
+   "en": "Contact",
+   "q_en": "At what force does the block start to slide?"
+  },
+  {
+   "no": "07",
+   "ja": "ゴム・超弾性",
+   "en": "Rubber and Hyperelasticity",
+   "q_en": "What happens to a hole when a rubber sheet is stretched to twice its length?"
+  },
+  {
+   "no": "08",
+   "ja": "幾何学的非線形",
+   "en": "Geometric Nonlinearity",
+   "q_en": "When does an arch suddenly snap?"
+  }
+ ]
+}
