@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (keep("rate")) rate.value = keep("rate"); if (!rate.value) rate.value = "1";
   function show() { $("[data-a=play]").textContent = on ? "⏸ Pause" : "▶ Play"; }
   function speak() {
-    const me = ++turn; mark(list[i]); if (!on) return stop(); msg.hidden = true;
+    const me = ++turn; mark(list[i]); if (!on) return stop(); msg.hidden = !enVoice.ios; if (enVoice.ios) msg.textContent = enVoice.help.silent;
     const next = () => { if (me !== turn || !on) return; if (!$("input").checked) { if (i + 1 >= list.length) { on = false; show(); return; } i++; } setTimeout(() => me === turn && on && speak(), 250); };
     enVoice.speak(list[i].s, { rate: +rate.value, voice: voices[vs.value || 0], end: next, fail: t => { if (me !== turn) return; on = false; show(); msg.hidden = false; msg.textContent = t; } });
   }
