@@ -1,55 +1,93 @@
 {
  "repo": "nonlinear-fem-textbook",
- "ja": "Python と FrontISTR で作る 非線形有限要素法",
- "en": "Nonlinear Finite Element Method with Python and FrontISTR",
- "chapters": [
-  {
-   "no": "01",
-   "ja": "材料力学と有限要素法",
-   "en": "Mechanics of Materials and the Finite Element Method",
-   "q_en": "How far does the tip of a beam move?"
+ "ja": "Python と FrontISTR で学ぶ CAE の教科書",
+ "en": "A CAE Textbook with Python and FrontISTR",
+ "parts": {
+  "1": {
+   "en": "Structural Analysis",
+   "5": [
+    "Mechanics of Materials and the Finite Element Method",
+    "How far does the tip of a beam move?"
+   ],
+   "6": [
+    "2D Analysis and Shell Elements",
+    "Where does stress concentrate around a hole?"
+   ]
   },
-  {
-   "no": "02",
-   "ja": "二次元解析とシェル要素",
-   "en": "2D Analysis and Shell Elements",
-   "q_en": "Where does stress concentrate around a hole?"
+  "2": {
+   "en": "Thermal and Thermal-Structural Analysis",
+   "1": [
+    "How Heat Travels",
+    "How much heat loss does insulation prevent?"
+   ],
+   "2": [
+    "2D and 3D Heat Conduction",
+    "How hot does the back of a heat sink get?"
+   ],
+   "3": [
+    "Transient Heat Conduction",
+    "How many seconds does the center of a steel plate take to cool?"
+   ],
+   "4": [
+    "Radiation and Temperature-Dependent Properties",
+    "How many minutes does a steel plate at 800 °C take to cool?"
+   ],
+   "5": [
+    "Thermal Expansion and Thermal Stress",
+    "How many millimeters does a bimetal strip bend?"
+   ],
+   "6": [
+    "Thermo-Mechanical Coupling",
+    "When is a pipe with hot fluid most at risk?"
+   ],
+   "7": [
+    "Thermal Displacement of Machine Tools",
+    "How many micrometers does the spindle tip move as it heats up?"
+   ]
   },
-  {
-   "no": "03",
-   "ja": "動解析",
-   "en": "Dynamic Analysis",
-   "q_en": "At which frequency does the beam resonate?"
+  "3": {
+   "en": "Vibration, Dynamics, and Machine Tools",
+   "3": [
+    "Dynamic Analysis",
+    "At which frequency does the beam resonate?"
+   ]
   },
-  {
-   "no": "04",
-   "ja": "ニュートン・ラフソン法と塑性",
-   "en": "The Newton-Raphson Method and Plasticity",
-   "q_en": "Does stress remain after the load is removed?"
+  "4": {
+   "en": "Nonlinear Finite Element Method",
+   "1": [
+    "The Newton-Raphson Method and Plasticity",
+    "Does stress remain after the load is removed?"
+   ],
+   "2": [
+    "Material Nonlinearity",
+    "How far does a bent bar spring back?"
+   ],
+   "3": [
+    "Contact",
+    "At what force does the block start to slide?"
+   ],
+   "4": [
+    "Rubber and Hyperelasticity",
+    "What happens to a hole when a rubber sheet is stretched to twice its length?"
+   ],
+   "5": [
+    "Geometric Nonlinearity",
+    "When does an arch suddenly snap?"
+   ]
   },
-  {
-   "no": "05",
-   "ja": "材料非線形",
-   "en": "Material Nonlinearity",
-   "q_en": "How far does a bent bar spring back?"
-  },
-  {
-   "no": "06",
-   "ja": "接触",
-   "en": "Contact",
-   "q_en": "At what force does the block start to slide?"
-  },
-  {
-   "no": "07",
-   "ja": "ゴム・超弾性",
-   "en": "Rubber and Hyperelasticity",
-   "q_en": "What happens to a hole when a rubber sheet is stretched to twice its length?"
-  },
-  {
-   "no": "08",
-   "ja": "幾何学的非線形",
-   "en": "Geometric Nonlinearity",
-   "q_en": "When does an arch suddenly snap?"
+  "5": {
+   "en": "Data Assimilation"
   }
- ]
+ },
+ "moved": {
+  "ch01": "part1/ch05",
+  "ch02": "part1/ch06",
+  "ch03": "part3/ch03",
+  "ch04": "part4/ch01",
+  "ch05": "part4/ch02",
+  "ch06": "part4/ch03",
+  "ch07": "part4/ch04",
+  "ch08": "part4/ch05",
+  "record": "part4/record"
+ }
 }

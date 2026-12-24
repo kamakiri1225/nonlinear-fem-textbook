@@ -31,3 +31,6 @@
 ::highlight(audio) { background-color: #ffe082; color: #111; }
 .audio-now { background: #ffe082; color: #111; }
 @media (max-width: 44em) { .audio-open span, .audio-bar label span { display: none; } .lang-switch { margin: 0 .1rem; } .lang-switch a { padding: 0 .3rem; } .audio-open { margin: 0 .1rem; padding: 0 .4rem; } .md-header__title { margin-left: .4rem; } }
+.no-en { flex: none; font-size: .6rem; opacity: .85; }
+@media (max-width: 60em) { .no-en { display: none; } }
+.md-nav__item--section > .md-nav__link { font-weight: 700; }

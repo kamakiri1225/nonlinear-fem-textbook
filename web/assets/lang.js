@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const isEn = document.documentElement.lang === "en", here = isEn ? en : ja;
   if (!location.pathname.startsWith(here)) return;               // 手元のファイルを直接開いたとき
   const page = location.pathname.slice(here.length);
-  if (page.startsWith("record")) return;                         // 計算の記録は日本語だけ
+  if (document.querySelector(".lang-switch[data-no-en]")) return;  // 英語版がまだないページ
   const other = links[isEn ? 0 : 1], base = isEn ? ja : en;
   other.href = base + page;
   other.addEventListener("click", () => {                        // 今読んでいる見出しの番号（8.4 など）を渡す

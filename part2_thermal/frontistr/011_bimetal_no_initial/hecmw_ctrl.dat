@@ -1,0 +1,8 @@
+!MESH, NAME=fstrMSH, TYPE=HECMW-ENTIRE
+../009_bimetal/model.msh
+!CONTROL, NAME=fstrCNT
+model.cnt
+!RESULT, NAME=fstrRES, IO=OUT
+model.res
+!RESULT, NAME=fstrTEMP, IO=IN
+../008_bimetal_heat/model.res

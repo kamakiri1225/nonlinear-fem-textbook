@@ -21,7 +21,7 @@ theme:
       scheme: slate
       primary: indigo
       toggle: {icon: material/weather-sunny, name: @LIGHT@}
-  features: [navigation.footer, navigation.top, navigation.tracking, content.code.copy, toc.follow]
+  features: [navigation.sections, navigation.footer, navigation.top, navigation.tracking, content.code.copy, toc.follow]
 plugins:
   - search:
       lang: @LANG@

@@ -1,8 +1,11 @@
-<nav class="lang-switch" aria-label="Language / 言語">
+<nav class="lang-switch"{% if page and page.meta and page.meta.no_en %} data-no-en{% endif %} aria-label="Language / 言語">
   {% for alt in config.extra.alternate %}
     <a href="{{ alt.link }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"{% if alt.lang == config.theme.language %} aria-current="true"{% endif %}>{{ alt.name }}</a>
   {% endfor %}
 </nav>
+{% if page and page.meta and page.meta.no_en %}
+  <span class="no-en">英語版は準備中</span>
+{% endif %}
 {% if config.theme.language == "en" %}
   <button type="button" class="audio-open" hidden>🔊 Audio<span lang="ja">（音声）</span></button>
 {% endif %}

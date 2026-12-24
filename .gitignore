@@ -1,14 +1,13 @@
 __pycache__/
 # 計算結果（流すと作られる）
-results/**
-!results/ch0*/
-!results/ch0*/.gitkeep
-frontistr/2*/*
-!frontistr/2*/model.msh
-!frontistr/2*/model.cnt
-!frontistr/2*/hecmw_ctrl.dat
-# 手元だけのもの
-報告下書き/
+part*/results/**
+!part*/results/ch0*/
+!part*/results/ch0*/.gitkeep
+part*/frontistr/[0-9]*/*
+!part*/frontistr/[0-9]*/model.msh
+!part*/frontistr/[0-9]*/model.cnt
+!part*/frontistr/[0-9]*/hecmw_ctrl.dat
+part*/frontistr/test/
 # 作り直せるサイト
 _site_src/
 _site/
