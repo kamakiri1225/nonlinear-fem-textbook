@@ -9,35 +9,53 @@ window.enVoice = (() => {
       : say("音が出ないときは、メディアの音量を上げてください。それでも出なければ、端末の設定で「テキスト読み上げ」を探し、英語の音声データを入れてください。", "No sound? Turn up the media volume. If it stays silent, install English voice data in the text-to-speech settings."),
   };
   const score = v => (/natural|premium|enhanced/i.test(v.name) ? 4 : 0) + (/google|samantha|aria|jenny/i.test(v.name) ? 2 : 0) + (/^en[-_]US/i.test(v.lang) ? 1 : 0);
-  const list = () => synth ? synth.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a)) : [];
-  if (synth) synth.getVoices();                                   // 早めに呼ぶと、押したときに一覧がそろう
-  // iPhone は、消音モードだと読み上げも消す。「再生」の音として扱わせるため、読む直前に、無音の短い音を鳴らす
-  let quiet = null;
-  function wake() {
-    if (!ios) return;
-    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  const list = () => {
     try {
-      if (!quiet) {
-        const n = 400, b = new Uint8Array(44 + n).fill(128), d = new DataView(b.buffer), t = (i, s) => [...s].forEach((c, k) => { b[i + k] = c.charCodeAt(0); });
-        t(0, "RIFF"); d.setUint32(4, 36 + n, true); t(8, "WAVEfmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); t(36, "data"); d.setUint32(40, n, true);
-        quiet = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" }))); quiet.setAttribute("playsinline", "");
-      }
-      quiet.currentTime = 0; const p = quiet.play(); if (p) p.catch(() => {});
-    } catch (e) {}
+      const voices = synth.getVoices().filter(v => /^en/i.test(v.lang));
+      return voices.sort((a,b) => Number(b.localService)-Number(a.localService) || score(b)-score(a));
+    } catch (_) { return []; }
+  };
+  list();
+  // iOS: do not start a competing media clip for every sentence.
+  // Leave voice unset in Auto mode. A selected voice is always an explicit choice.
+  let live = null, timer = 0;
+  function stop() {
+    live = null; clearTimeout(timer);
+    if (synth && (synth.speaking || synth.pending || synth.paused)) synth.cancel();
   }
-  let live = null, timer = 0, cut = 0;                                      // live：読み終わる前に片づけられないように持っておく
   function speak(text, { rate = 1, voice, end = () => {}, fail = () => {} } = {}) {
     if (!synth || !window.SpeechSynthesisUtterance) { fail(help.none); return; }
-    clearTimeout(timer); wake(); if (synth.speaking || synth.pending) { synth.cancel(); cut = Date.now(); } if (synth.paused) synth.resume();
-    const wait = cut + 150 - Date.now();
-    const v = voice || list().find(x => x.name === keep("voice")) || list()[0], u = live = new SpeechSynthesisUtterance(text); let started = false;
-    if (v) u.voice = v; u.lang = v ? v.lang.replace("_", "-") : "en-US"; u.rate = rate;
-    u.onstart = () => { started = true; }; u.onend = () => { if (live === u) end(); };
-    u.onerror = e => { if (live === u && !/cancel|interrupt/.test(e.error)) fail(help.silent + `（${e.error}）`); };
-    const go = () => { if (live !== u) return; synth.speak(u); timer = setTimeout(() => { if (live === u && !started) fail(help.silent); }, 4000); };
-    wait > 0 ? setTimeout(go, wait) : go();                             // 止めた直後に読ませると、音が出ない端末がある。初回は、押した瞬間に読む（iPhone の決まり）
+    stop();
+    try { if (ios && navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+    const u = live = new SpeechSynthesisUtterance(text);
+    const finish = cb => { if (live !== u) return; live = null; clearTimeout(timer); cb(); };
+    try {
+      if (synth.paused) synth.resume();
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang.replace("_", "-") : "en-US";
+      u.volume = 1; u.rate = rate;
+      u.onstart = () => { if (live === u) clearTimeout(timer); };
+      u.onend = () => finish(end);
+      u.onerror = e => finish(() => fail(help.silent + " (" + e.error + ")"));
+      timer = setTimeout(() => finish(() => { synth.cancel(); fail(help.silent); }), 6000);
+      synth.speak(u);
+    } catch (_) { finish(() => fail(help.silent)); }
   }
-  const stop = () => { live = null; clearTimeout(timer); if (synth && (synth.speaking || synth.pending)) { synth.cancel(); cut = Date.now(); } };
+  // Independent of browser speech: iOS can speak a selected passage through Accessibility.
+  function fallback(text) {
+    stop();
+    const panel = document.createElement("dialog");
+    panel.style.cssText = "position:fixed;inset:0;margin:auto;width:min(92vw,32rem);max-height:80%;overflow:auto;padding:18px;border:1px solid #789;border-radius:14px;background:white;color:#162e42;font:16px/1.55 system-ui;z-index:99999";
+    panel.innerHTML = '<strong>iPhoneの「読み上げ」を使う</strong><p>下の英文を長押し →「すべてを選択」→「読み上げ」。項目がなければ「設定」→「アクセシビリティ」で「選択項目の読み上げ」をオンにしてください。</p><textarea readonly lang="en" aria-label="English text" style="display:block;width:100%;height:26vh;user-select:text;-webkit-user-select:text;font:17px/1.5 system-ui;border:1px solid #789;padding:8px"></textarea><p>音量と、コントロールセンターの出力先も確認してください。</p><button type="button">英文を選択</button> <button type="button">閉じる</button>';
+    const field = panel.querySelector("textarea"); field.value = text;
+    const [select,close] = panel.querySelectorAll("button");
+    for (const b of [select,close]) b.style.cssText="padding:10px 14px;background:#124977;color:white;border-radius:8px";
+    select.onclick = () => { field.focus(); field.select(); field.setSelectionRange(0,text.length); };
+    close.onclick = () => panel.remove();
+    panel.onclose = () => panel.remove();
+    document.body.append(panel);
+    if (panel.showModal) panel.showModal(); else panel.setAttribute("open","");
+  }
   addEventListener("pagehide", stop);
-  return { ok: !!(synth && window.SpeechSynthesisUtterance), ios, help, list, speak, stop, keep };
+  return { ok: !!(synth && window.SpeechSynthesisUtterance), ios, help, list, speak, stop, keep, fallback };
 })();

@@ -15,6 +15,18 @@ document.addEventListener("DOMContentLoaded", () => {
     try { localStorage.setItem("plan", JSON.stringify([...done])); } catch (_) {} show();
   });
   const msg = bar.querySelector("p");
+  if (enVoice.ios) {
+    const alt = document.createElement("button"); alt.type = "button";
+    alt.textContent = "無音のとき"; alt.hidden = true;
+    alt.style.cssText = "padding:6px 10px;border:1px solid currentColor;border-radius:6px";
+    bar.append(alt);
+    alt.onclick = () => enVoice.fallback(alt.dataset.sentence);
+    box.addEventListener("click", e => {
+      const b = e.target.closest(".en button"); if (!b) return;
+      alt.dataset.sentence = b.parentElement.querySelector("[lang=en]").textContent;
+      alt.hidden = false;
+    });
+  }
   box.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return; msg.textContent = "";
     enVoice.speak(b.parentElement.querySelector("[lang=en]").textContent, { rate: .85, fail: t => { msg.textContent = t; } });
