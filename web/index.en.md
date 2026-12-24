@@ -10,6 +10,8 @@ This textbook goes step by step from structures to heat, vibration, nonlinear pr
 
 **What you need to know**: first-year university calculus and matrices. Every chapter follows the same order: a picture of the phenomenon, the equations, a hand calculation, Python, and a comparison with FrontISTR.
 
+New to CAE? Start with the **[study plan](plan.md)**: one hour a day for 13 weeks, with one English sentence for each day.
+
 !!! tip "Study English at the same time"
     Press the **🔊 Audio** button at the top right. Your browser reads the page aloud, one sentence at a time, and highlights the sentence. You can slow it down, or repeat one sentence. Press **日本語** at the top right to check the same section in Japanese.
 

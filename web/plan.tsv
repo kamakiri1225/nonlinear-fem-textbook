@@ -1,0 +1,79 @@
+# 部.章 | 読む節 | 今日できるようになること | Goal | 今日の英文 | 訳
+1.1|全部|構造解析で分かることと、分からないことを言える|Say what structural analysis can and cannot tell you|A model is a simplified picture of the real part.|モデルは、本物の部品を単純にした絵です。
+1.2|前半|力とモーメントのつり合いを式にする|Write the balance of forces and moments|The forces on a part at rest add up to zero.|止まっている部品にかかる力は、足すと 0 になります。
+1.2|後半|支え方のちがいで、反力を求める|Find the reactions for different supports|The support pushes back on the beam.|支えは、はりを押し返します。
+1.3|前半|応力とひずみを手で計算する|Calculate stress and strain by hand|Stress is force divided by area.|応力は、力を面積で割ったものです。
+1.3|後半|ヤング率から伸びを求める|Find the extension from Young's modulus|Steel is about three times as stiff as aluminum.|鋼は、アルミの約 3 倍硬いです。
+1.4|前半|断面二次モーメントを計算する|Calculate the second moment of area|A tall beam is much stiffer than a flat one.|縦に高いはりは、平たいはりよりずっと硬いです。
+1.4|後半|はりのたわみと曲げ応力を見積もる|Estimate beam deflection and bending stress|The deflection grows with the cube of the length.|たわみは、長さの 3 乗で大きくなります。
+1.5|5.1〜5.2|変位からひずみを出す|Get strain from displacement|Strain tells us how much the material is stretched.|ひずみは、材料がどれだけ伸びたかを表します。
+1.5|5.3〜5.5|ばねをつないで剛性行列を作る|Build a stiffness matrix from springs|We connect small springs to build a large model.|小さなばねをつないで、大きなモデルを作ります。
+1.5|5.6〜5.8|形状関数と B 行列の役目を言える|Explain shape functions and the B matrix|The shape functions fill in the values between the nodes.|形状関数は、節点の間の値をうめます。
+1.5|5.9〜5.11|自分のプログラムで片持ちはりを解く|Solve a cantilever with your own program|Fix one end and push the other end down.|片方の端を固定し、もう片方を下に押します。
+1.5|5.12、5.14|FrontISTR の入力を読み、答え合わせをする|Read a FrontISTR input and check your answer|The two programs give almost the same answer.|2 つのプログラムの答えは、ほとんど同じです。
+1.6|6.1〜6.3|穴のまわりの応力集中を計算する|Calculate the stress concentration at a hole|Stress concentrates at the edge of the hole.|応力は、穴のふちに集まります。
+1.6|6.4〜6.5|軸対称を使い、体積ロッキングに気づく|Use axisymmetry and spot volumetric locking|Use symmetry to make the model smaller.|対称性を使って、モデルを小さくします。
+1.6|6.6|シェルを使う場面を選べる|Decide when to use shell elements|Shell elements are good for thin parts.|シェル要素は、薄い部品に向いています。
+1.6|6.10〜6.11|結果の図を、うのみにせず読む|Read result plots with care|Always look at the deformed shape first.|いつも、まず変形した形を見ます。
+1.7|前半|荷重のかけ方を選ぶ|Choose how to apply a load|Spread the load over an area, not a single point.|荷重は、1 点ではなく、面に広げてかけます。
+1.7|後半|ボルト穴の拘束を選び、差を比べる|Choose constraints for a bolt hole and compare|A fixed support is stiffer than a real bolt.|完全固定は、本物のボルトより硬いです。
+1.8|前半|メッシュを細かくして、答えの変化を見る|Refine the mesh and watch the answer change|Refine the mesh until the answer stops changing.|答えが変わらなくなるまで、メッシュを細かくします。
+1.8|後半|どこまで細かくするかを決める|Decide how fine is fine enough|A finer mesh takes more time to solve.|メッシュを細かくすると、解くのに時間がかかります。
+1.9|前半|相当応力と主応力を使い分ける|Choose between von Mises and principal stress|Red does not always mean failure.|赤い所が、必ず壊れるとは限りません。
+1.9|後半|安全率を計算し、判断を文にする|Calculate a safety factor and write your judgment|The safety factor is strength divided by stress.|安全率は、強度を応力で割ったものです。
+1.10|前半|手計算の予想から、モデルを作る|Build a model from a hand estimate|Make a rough estimate before you run the model.|計算を流す前に、おおまかに見積もります。
+1.10|後半|1 ページの報告書にまとめる|Write a one-page report|State your assumptions clearly.|仮定を、はっきり書きます。
+2.1|1.1〜1.4|壁から逃げる熱を手で計算する|Calculate the heat loss through a wall|Heat flows from hot to cold.|熱は、熱い方から冷たい方へ流れます。
+2.1|1.5〜1.8|1 次元の熱のプログラムを作る|Write a 1D heat program|Insulation slows down the heat flow.|断熱材は、熱の流れを遅くします。
+2.2|全部|放熱板の温度を予想し、計算で確かめる|Predict and check the temperature of a heat sink|Fins increase the area that touches the air.|放熱板の羽根は、空気に触れる面積を増やします。
+2.3|3.1〜3.3|冷える時間を手で見積もる|Estimate the cooling time by hand|A thick plate cools more slowly than a thin one.|厚い板は、薄い板よりゆっくり冷えます。
+2.3|3.4〜3.7|時間の刻みを決めて解く|Choose a time step and solve|Try half the time step and compare the results.|時間の刻みを半分にして、結果を比べます。
+2.4|全部|放射を入れて、ニュートン法で解く|Add radiation and solve with Newton's method|A very hot body loses heat mainly by radiation.|とても熱い物は、主に放射で熱を失います。
+2.5|5.1〜5.4|熱応力が出る条件を見分ける|Tell when thermal stress appears|A free bar expands without any stress.|自由な棒は、応力なしで伸びます。
+2.5|5.5〜5.7|バイメタルの反りを計算する|Calculate the bending of a bimetal strip|The two metals expand by different amounts.|2 つの金属は、ちがう量だけ伸びます。
+2.6|全部|温度の計算を、応力の計算につなぐ|Connect a thermal run to a stress run|The pipe is most at risk while it is heating up.|管がいちばん危ないのは、温まる途中です。
+2.7|7.1〜7.2、7.4|発熱源を挙げ、主軸の先の動きを読む|List heat sources and read the spindle motion|The spindle tip moves as the machine warms up.|機械が温まると、主軸の先が動きます。
+2.7|7.3|どの部品が効いているかを、感度で調べる|Use sensitivity to find the key parts|Sensitivity shows which part matters most.|感度は、どの部品がいちばん効くかを示します。
+2.7|7.5|温度センサーから補正量を出す|Turn sensor readings into a correction|We correct the position using the measured temperature.|測った温度を使って、位置を補正します。
+3.1|1.1〜1.3|固有振動数を手で計算する|Calculate a natural frequency by hand|A heavier mass vibrates more slowly.|重いおもりほど、ゆっくり揺れます。
+3.1|1.4〜1.7|減衰を読み、防振ゴムを選ぶ|Read the damping and choose rubber mounts|Damping makes the vibration die out.|減衰は、揺れを消していきます。
+3.2|2.1〜2.4|モードを計算し、足し合わせる|Calculate modes and add them up|Each mode has its own shape and frequency.|モードは、それぞれ自分の形と振動数を持ちます。
+3.2|2.5、2.7〜2.8|小さいおもりで揺れを抑える|Reduce vibration with a small added mass|A small tuned mass can reduce the vibration.|うまく合わせた小さなおもりで、揺れを減らせます。
+3.3|3.1〜3.5|静解析と動解析のちがいを言える|Explain static versus dynamic analysis|Inertia matters when the load changes quickly.|荷重が速く変わるときは、慣性が効きます。
+3.3|3.6〜3.7|周波数応答の図を読む|Read a frequency response plot|The peak shows the resonance.|山の所が、共振です。
+3.3|3.8、3.12〜3.13|目的に合う動解析を選ぶ|Pick the right dynamic analysis|Choose the method that answers your question.|知りたいことに答える方法を選びます。
+3.4|4.1〜4.4|打撃試験の波形から固有振動数を読む|Read natural frequencies from an impact test|Hit the plate with a hammer and measure the response.|板をハンマーでたたき、応答を測ります。
+3.4|4.5〜4.7|MAC で比べ、モデルを直す|Compare with MAC and fix the model|Update the model when it does not match the test.|試験と合わなければ、モデルを直します。
+3.5|5.1〜5.4|動剛性の弱点を見つける|Find the weak point in dynamic stiffness|The machine is weakest near its resonance.|機械は、共振の近くでいちばん弱くなります。
+3.5|5.5〜5.7|設計の案を、動剛性で比べる|Compare designs by dynamic stiffness|More damping makes the peak lower.|減衰を増やすと、山が低くなります。
+3.6|6.1〜6.3|びびりが育つしくみを説明する|Explain how chatter grows|The tool cuts the wave left by the previous tooth.|刃は、1 つ前の刃が残した波を削ります。
+3.6|6.4〜6.7|安定限界線図から条件を選ぶ|Choose conditions from a stability chart|Change the spindle speed to avoid chatter.|びびりをさけるために、主軸の回転数を変えます。
+3.7|7.1〜7.3|送り軸を式にし、位置と速さのゲインの役目を言う|Model a feed axis and explain the two gains|The position gain works like a spring.|位置のゲインは、ばねのように働きます。
+3.7|7.4〜7.5|三重のループを描き、追従遅れを計算する|Draw the three loops and calculate the following error|The table follows the command with a small delay.|テーブルは、少し遅れて指令に付いていきます。
+3.7|7.6〜7.8|積分の役目を言い、図から余裕を読む|Explain integral action and read stability margins|Too much gain makes the machine unstable.|ゲインを上げすぎると、機械は不安定になります。
+3.8|8.1〜8.2|軸がねじれて鳴る振動数を見積もる|Estimate the frequency at which the shaft twists|The motor and the screw twist in opposite directions.|モーターとねじは、逆向きにねじれます。
+3.8|8.3〜8.4|なぜ鳴るかを、倍率と遅れで説明する|Explain why the servo sings, using gain and phase|A notch filter cuts only one narrow range of frequencies.|ノッチフィルターは、せまい範囲の振動数だけを下げます。
+3.8|8.5〜8.6|ノッチフィルターを自分で作り、効き目を見る|Write a notch filter and see what it does|With the filter, we can raise the gain safely.|フィルターを入れると、安全にゲインを上げられます。
+3.8|8.7〜8.10|揺れの種類で対策を選ぶ|Choose a cure for each kind of vibration|First find out where the vibration comes from.|まず、揺れがどこから来るかを調べます。
+4.1|1.1〜1.4|ニュートン・ラフソン法を手で動かす|Run Newton-Raphson by hand|We repeat the calculation until the error is small.|誤差が小さくなるまで、計算をくり返します。
+4.1|1.5〜1.7|塑性を入れた棒と立体を解く|Solve a bar and a solid with plasticity|The part does not return to its original shape.|部品は、元の形に戻りません。
+4.1|1.10〜1.12|残留応力を読む|Read residual stress|Some stress remains after the load is removed.|荷重を抜いたあとも、応力が残ります。
+4.2|2.1〜2.2、2.4|引張試験のデータを入力に直す|Turn tensile test data into input|Convert the test data to true stress first.|まず、試験のデータを真応力に直します。
+4.3|3.1〜3.3|接触の条件と、解き方を言える|State the contact conditions and how to solve them|Contact can push, but it cannot pull.|接触は、押すことはできても、引くことはできません。
+4.3|3.4〜3.6|焼きばめとヘルツ接触を計算する|Calculate a shrink fit and a Hertz contact|The contact area is very small.|接触している面積は、とても小さいです。
+4.3|3.7〜3.10|摩擦を入れ、失敗の原因を探す|Add friction and find why a run fails|If the run fails, check the contact pairs first.|計算が失敗したら、まず接触の組を調べます。
+4.4|4.1〜4.3|ゴムの材料モデルを選ぶ|Choose a rubber material model|Rubber can stretch to several times its length.|ゴムは、元の数倍の長さまで伸びます。
+4.4|4.5〜4.6、4.8|体積ロッキングを見つけて直す|Find and fix volumetric locking|Rubber hardly changes its volume.|ゴムは、体積がほとんど変わりません。
+4.5|5.1〜5.4|座屈する荷重を見積もる|Estimate a buckling load|A long thin column buckles easily.|細長い柱は、座屈しやすいです。
+5.1|全部|計算と測定を、重みを付けて混ぜる|Blend a calculation and a measurement|Trust the more accurate value more.|正確な値の方を、より強く信じます。
+5.2|2.1〜2.4|カルマンフィルタを 1 点で計算する|Run a Kalman filter for one point|Predict first, and then correct with the measurement.|まず予測し、次に測定で直します。
+5.2|2.5〜2.8|温度計 1 本で、棒全体を当てる|Estimate a whole bar from one thermometer|One sensor can tell us about the whole bar.|1 本のセンサーから、棒全体のことが分かります。
+5.7|7.1〜7.2|4DVar を 1 点で手計算する|Do 4DVar by hand for one point|A later measurement tells us about the past.|後の測定が、過去のことを教えてくれます。
+5.7|7.3〜7.5|後ろ向きの式の役目を言い、動かす|Explain and run the backward equation|The adjoint runs backward in time.|随伴の計算は、時間を逆に進みます。
+5.8|全部|自分の問題に合う方法を選ぶ|Choose a method for your own problem|Start with the simplest method that works.|使える方法の中で、いちばん簡単なものから始めます。
+卒業課題|1 日目|身近な部品を 1 つ選び、知りたいことを 1 文で書く|Choose a real part and write one question|What do we want to find out?|何を知りたいのですか。
+卒業課題|2 日目|手計算で、答えの桁を予想する|Estimate the size of the answer by hand|I expect a deflection of about one millimeter.|たわみは、約 1 mm だと予想します。
+卒業課題|3 日目|モデルを作り、流す|Build the model and run it|I applied the load to the top surface.|上の面に荷重をかけました。
+卒業課題|4 日目|メッシュと拘束を変えて、答えの幅を見る|Vary the mesh and the supports|The result changed by less than two percent.|結果の変化は、2 % 未満でした。
+卒業課題|5 日目|図 3 枚と文で、報告書にまとめる|Write a report with three figures|The stress is highest at the inner corner.|応力は、内側の角でいちばん高くなります。
+卒業課題|6 日目|英語 5 文で要約し、声に出して説明する|Summarize it in five English sentences, aloud|Here is what I found, and here is what I am not sure about.|分かったことと、まだ自信がないことは、次のとおりです。

@@ -34,3 +34,18 @@
 .no-en { flex: none; font-size: .6rem; opacity: .85; }
 @media (max-width: 60em) { .no-en { display: none; } }
 .md-nav__item--section > .md-nav__link { font-weight: 700; }
+/* 学習計画 */
+.plan-now { position: sticky; top: 2.6rem; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding: .5rem 0; background: var(--md-default-bg-color); border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.plan-now[hidden] { display: none; }
+.plan-now progress { flex: 1; min-width: 6rem; height: .6rem; accent-color: var(--md-primary-fg-color); }
+.md-typeset .plan-now p { flex-basis: 100%; margin: 0; }
+.md-typeset .plan-now p:empty { display: none; }
+.md-typeset .plan ol { list-style: none; margin: 0; padding: 0; }
+.md-typeset .plan li { display: grid; grid-template-columns: 1.4rem 3.6rem 1fr; gap: 0 .4rem; margin: 0; padding: .6rem 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); scroll-margin-top: 6rem; }
+.plan li.next { box-shadow: inset .2rem 0 var(--md-primary-fg-color); }
+.plan li > input { width: 1.1rem; height: 1.1rem; margin: .35rem 0 0 .3rem; }
+.plan li > label { font-weight: 700; padding-left: .3rem; }
+.plan li p { margin: 0 !important; }
+.plan .goal { font-weight: 700; }
+.plan .en button { margin-right: .3rem; cursor: pointer; }
+.plan .tr { opacity: .8; font-size: .92em; }

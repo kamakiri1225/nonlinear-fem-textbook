@@ -70,6 +70,14 @@
    "6": [
     "Chatter",
     "How deep can we cut before chatter starts?"
+   ],
+   "7": [
+    "Servo Control",
+    "How do we make a table stop exactly as commanded?"
+   ],
+   "8": [
+    "Machine Resonance and Notch Filters",
+    "Why does the machine squeal when we raise the gain?"
    ]
   },
   "4": {

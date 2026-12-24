@@ -7,11 +7,14 @@
 
 直すのは README.md、part*/docs/（日本語）、part*/docs/en/（英語）、web/ だけ。
 README の表で題にリンクが付いた章だけを載せる。英語は docs/en/chNN.md がある章だけを載せる。
+学習計画は web/plan.tsv（1 行が 1 日）と web/plan.ja.md、web/plan.en.md から作る。
 """
 import json
 import re
 import shutil
 from pathlib import Path
+
+from pymdownx.slugs import slugify
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB, OUT = ROOT / "web", ROOT / "_site_src"
@@ -45,10 +48,46 @@ def convert(text, folder):
     return re.sub(r"^(\$\$.+\$\$)[ ]*$", r"\n\1\n", text, flags=re.M)
 
 
+def headings(path):
+    """章の「## 7.1 題」から、節の番号 → ページの中の行き先。式は文字に直してから、サイトと同じ決まりで作る"""
+    slug = slugify(case="lower")
+    return {m[1]: slug(m[0][3:], "-") for m in re.finditer(r"^## (\d+\.\d+) .*$", convert(path.read_text(encoding="utf-8"), ""), flags=re.M)}
+
+
+def plan(lang, parts):
+    """web/plan.tsv から、78 日の計画を作る。まだない章は「準備中」と書く"""
+    ja, last, out = lang == "ja", None, []
+    rows = [r.split("|") for r in (WEB / "plan.tsv").read_text(encoding="utf-8").splitlines() if r and r[0] != "#"]
+    for d, (ch, sec, goal, goal_en, en, tr) in enumerate(rows, 1):
+        if d % 6 == 1:
+            out.append(("</ol>\n" if out else "") + f"<h3>{f'{d // 6 + 1} 週目' if ja else f'Week {d // 6 + 1}'}</h3>\n<ol>")
+        first = re.match(r"\d+\.\d+", sec)
+        if ch == "卒業課題":
+            where = f"卒業課題　{sec}" if ja else "Final project, day " + sec[0]
+        else:
+            n, c = map(int, ch.split(".")); q = next(x for p in parts if p["no"] == n for x in p["rows"] if x["no"] == c)
+            src = ROOT / q["path"] if q["path"] else None; tl = src.parent / f"en/ch{c:02}.md" if src else None; here = src and (ja or tl.exists())
+            title = q["ja"] if ja or str(c) not in BOOK["parts"][str(n)] else BOOK["parts"][str(n)][str(c)][0]
+            part = {"全部": "whole chapter", "前半": "first half", "後半": "second half"}.get(sec, sec.replace("〜", "–").replace("、", ", "))
+            where = f"第{n}部 第{c}章　{title}（{sec}）" if ja else (f"Part {n}, Chapter {c}" + (f": {title}" if title != q["ja"] else "") + f" ({part})")
+            if src:
+                no = first[0] if first else None; hs = headings(src if ja or not here else tl)
+                if no and no not in hs:
+                    raise SystemExit(f"plan.tsv の {d} 日目：{ch} 章に {no} 節がない")
+                up = "../" if here else "../../"
+                where = f'<a href="{up}part{n}/ch{c:02}/{"#" + hs[no] if no else ""}">{where}</a>' + ("" if here else " (in Japanese)")
+            else:
+                where += "　準備中" if ja else " — in preparation"
+        out.append(f'<li id="d{d}" data-d="{d}"><input type="checkbox" id="c{d}"><label for="c{d}">{f"{d} 日目" if ja else f"Day {d}"}</label><div><p>{where}</p><p class="goal">{goal if ja else goal_en}</p>'
+                   f'<p class="en"><button type="button" aria-label="{"英文を聞く" if ja else "Listen"}">🔊</button><span lang="en">{en}</span>' + (f'<br><span class="tr">{tr}</span>' if ja else "") + "</p></div></li>")
+    head = f'<div class="plan-now no-audio" hidden><progress max="{len(rows)}" value="0"></progress><output></output><a></a><p role="status"></p></div>\n'
+    return head + '<div class="plan no-audio">\n' + "\n".join(out) + "\n</ol>\n</div>"
+
+
 def build(lang, parts):
     ja, d = lang == "ja", OUT / lang
     d.mkdir(parents=True)
-    nav, top = ["  - " + ("はじめに" if ja else "Introduction") + ": index.md"], []
+    nav, top = ["  - " + ("はじめに" if ja else "Introduction") + ": index.md", "  - " + ("学習計画（1 日 1 時間）" if ja else "Study plan (one hour a day)") + ": plan.md"], []
     for p in parts:
         n, en = p["no"], BOOK["parts"][str(p["no"])]
         name = f"第{n}部　{p['ja']}" if ja else f"Part {n}: {en['en']}"
@@ -87,6 +126,7 @@ def build(lang, parts):
     for a, b in (("{{章}}", "\n".join(top)), ("{{REPO}}", REPO), ("{{NAME}}", BOOK[lang])):
         index = index.replace(a, b)
     (d / "index.md").write_text(index, encoding="utf-8")
+    (d / "plan.md").write_text((WEB / f"plan.{lang}.md").read_text(encoding="utf-8").replace("{{PLAN}}", plan(lang, parts)), encoding="utf-8")
     shutil.copytree(WEB / "assets", d / "assets")
     for old, new in BOOK["moved"].items():             # 前の章のアドレスから、今の場所へ移す
         if (d / f"{new}.md").exists():

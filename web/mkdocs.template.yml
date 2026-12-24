@@ -30,6 +30,7 @@ validation:
   links: {anchors: warn, unrecognized_links: warn, not_found: warn}
 markdown_extensions:
   - tables
+  - footnotes
   - attr_list
   - md_in_html
   - admonition
@@ -51,5 +52,6 @@ extra:
 extra_css: [assets/site.css]
 extra_javascript:
   - assets/lang.js
+  - assets/plan.js
 @AUDIO@  - assets/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js
