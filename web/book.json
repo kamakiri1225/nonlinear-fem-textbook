@@ -47,9 +47,29 @@
   },
   "3": {
    "en": "Vibration, Dynamics, and Machine Tools",
+   "1": [
+    "Vibration of a Single Mass",
+    "How many times per second does a mass on a leaf spring swing?"
+   ],
+   "2": [
+    "Natural Frequencies and Modes",
+    "How many ways can a three-storey model vibrate?"
+   ],
    "3": [
     "Dynamic Analysis",
     "At which frequency does the beam resonate?"
+   ],
+   "4": [
+    "Impact Testing and Mode Comparison",
+    "Does the real plate vibrate the way we calculated?"
+   ],
+   "5": [
+    "Dynamic Stiffness of a Machine Tool",
+    "At which frequency does the spindle nose move most easily?"
+   ],
+   "6": [
+    "Chatter",
+    "How deep can we cut before chatter starts?"
    ]
   },
   "4": {
