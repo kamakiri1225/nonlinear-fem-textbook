@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   box.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return; msg.textContent = "";
-    enVoice.speak(b.parentElement.querySelector("[lang=en]").textContent, { rate: .85, fail: t => { msg.textContent = t; } });
+    enVoice.speak(b.parentElement.querySelector("[lang=en]").textContent, { rate: .85, host: bar, fail: t => { msg.textContent = t; } });
   });
   show(); bar.hidden = false;
 });

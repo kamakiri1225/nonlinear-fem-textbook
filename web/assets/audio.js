@@ -66,18 +66,18 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.append(bar);
   const $ = q => bar.querySelector(q), { keep, stop } = enVoice, rate = $("[data-s=rate]"), vs = $("[data-s=voice]"), msg = $(".audio-msg"); let i = 0, on = false, turn = 0, voices = [];
   function loadVoices() {
-    voices = enVoice.list(); $(".voice").hidden = !voices.length;
-    vs.replaceChildren(new Option("Auto / 標準", ""), ...voices.map((v, k) => new Option(v.name.replace(/^Microsoft |^Google /, "").slice(0, 34), k)));
-    const k = voices.findIndex(v => v.name === keep("chosenVoice")); if (k >= 0) vs.value = k;
+    voices = enVoice.list(); $(".voice").hidden = false;
+    vs.replaceChildren(new Option("Web / 音声プレーヤー", "web"),new Option("Auto / 端末の声", ""), ...voices.map((v, k) => new Option(v.name.replace(/^Microsoft |^Google /, "").slice(0, 34), k)));
+    const k = voices.findIndex(v => v.name === keep("chosenVoice")); vs.value = enVoice.ios ? "web" : k >= 0 ? String(k) : "";
   }
   $("[data-a=native]").hidden = !enVoice.ios;
-  loadVoices(); window.speechSynthesis?.addEventListener?.("voiceschanged", loadVoices);
+  loadVoices(); window.speechSynthesis?.addEventListener?.("voiceschanged", () => { const current=vs.value; loadVoices(); if ([...vs.options].some(o=>o.value===current)) vs.value=current; });
   if (keep("rate")) rate.value = keep("rate"); if (!rate.value) rate.value = "1";
   function show() { $("[data-a=play]").textContent = on ? "⏸ Pause" : "▶ Play"; }
   function speak() {
-    const me = ++turn; mark(list[i]); if (!on) return stop(); msg.hidden = !enVoice.ios; if (enVoice.ios) msg.textContent = "無音なら Voice で別の声を選ぶか「無音のとき」を押してください。";
+    const me = ++turn; mark(list[i]); if (!on) return stop(); msg.hidden = !enVoice.ios || vs.value === "web"; if (enVoice.ios) msg.textContent = "無音なら Voice で別の声を選ぶか「無音のとき」を押してください。";
     const next = () => { if (me !== turn || !on) return; if (!$("input").checked) { if (i + 1 >= list.length) { on = false; show(); return; } i++; } setTimeout(() => me === turn && on && speak(), 250); };
-    enVoice.speak(list[i].s, { rate: +rate.value, voice: vs.value === "" ? null : voices[vs.value], end: next, fail: t => { if (me !== turn) return; on = false; show(); msg.hidden = false; msg.textContent = t; } });
+    enVoice.speak(list[i].s, { rate: +rate.value, host: bar, useMedia: vs.value === "web", voice: vs.value === "" ? null : voices[vs.value], end: next, fail: t => { if (me !== turn) return; on = false; show(); msg.hidden = false; msg.textContent = t; } });
   }
   const go = k => { i = Math.max(0, Math.min(list.length - 1, k)); speak(); };
   open.addEventListener("click", () => { bar.hidden = false; document.body.classList.add("audio-on"); if (!on) { const k = list.findIndex(x => x.el.getBoundingClientRect().bottom > 100); i = Math.max(k, 0); on = true; show(); speak(); } });
