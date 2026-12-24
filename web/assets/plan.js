@@ -14,14 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const d = +e.target.closest("li").dataset.d; e.target.checked ? done.add(d) : done.delete(d);
     try { localStorage.setItem("plan", JSON.stringify([...done])); } catch (_) {} show();
   });
-  const synth = window.speechSynthesis; if (synth) synth.getVoices();
+  const msg = bar.querySelector("p");
   box.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    const v = synth ? synth.getVoices().filter(x => /^en/i.test(x.lang)) : [], msg = bar.querySelector("p");
-    if (!v.length) { msg.textContent = ja ? "この端末には英語の声が入っていません。OS の設定で追加してください。" : "No English voice is installed on this device."; msg.scrollIntoView({ block: "center" }); return; }
-    let keep = null; try { keep = localStorage.getItem("voice"); } catch (_) {}
-    synth.cancel(); const u = new SpeechSynthesisUtterance(b.parentElement.querySelector("[lang=en]").textContent);
-    u.voice = v.find(x => x.name === keep) || v.find(x => /natural/i.test(x.name) && /US/.test(x.lang)) || v.find(x => /US/.test(x.lang)) || v[0]; u.lang = u.voice.lang; u.rate = .85; synth.speak(u);
+    const b = e.target.closest("button"); if (!b) return; msg.textContent = "";
+    enVoice.speak(b.parentElement.querySelector("[lang=en]").textContent, { rate: .85, fail: t => { msg.textContent = t; } });
   });
   show(); bar.hidden = false;
 });

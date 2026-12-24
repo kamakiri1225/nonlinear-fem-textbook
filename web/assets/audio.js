@@ -1,7 +1,7 @@
 // 英語のページの音声。ブラウザの読み上げ機能で 1 文ずつ読み、読んでいる文に色を付ける
 document.addEventListener("DOMContentLoaded", () => {
   const open = document.querySelector(".audio-open"), art = document.querySelector("article");
-  if (!open || !art || !("speechSynthesis" in window)) return;
+  if (!open || !art) return;
   open.hidden = false;
 
   // ---- 式を言葉にする ----
@@ -64,36 +64,27 @@ document.addEventListener("DOMContentLoaded", () => {
     <label><input type="checkbox"> Repeat<span lang="ja">（同じ文をくり返す）</span></label><label>Speed <select data-s="rate"><option value="0.6">0.6×</option><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option></select></label>
     <label class="voice">Voice <select data-s="voice"></select></label><button data-a="close" title="Close / 閉じる" aria-label="Close">✕</button><p class="audio-msg" role="status">Click a sentence to start there. <span lang="ja">読みたい文を押すと、そこから読みます。</span></p>`;
   document.body.append(bar);
-  const $ = q => bar.querySelector(q), synth = speechSynthesis, rate = $("[data-s=rate]"), vs = $("[data-s=voice]"), msg = $(".audio-msg"); let i = 0, on = false, turn = 0, voices = [];
-  const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
+  const $ = q => bar.querySelector(q), { keep, stop } = enVoice, rate = $("[data-s=rate]"), vs = $("[data-s=voice]"), msg = $(".audio-msg"); let i = 0, on = false, turn = 0, voices = [];
   function loadVoices() {
-    const score = v => (/natural|premium|enhanced/i.test(v.name) ? 4 : 0) + (/google|samantha|aria|jenny/i.test(v.name) ? 2 : 0) + (v.lang.replace("_", "-") === "en-US" ? 1 : 0);
-    voices = synth.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a));
+    voices = enVoice.list(); $(".voice").hidden = !voices.length;
     vs.replaceChildren(...voices.map((v, k) => new Option(v.name.replace(/^Microsoft |^Google /, "").slice(0, 34), k)));
     const k = voices.findIndex(v => v.name === keep("voice")); if (k > 0) vs.value = k;
   }
-  loadVoices(); synth.addEventListener?.("voiceschanged", loadVoices);
+  loadVoices(); window.speechSynthesis?.addEventListener?.("voiceschanged", loadVoices);
   if (keep("rate")) rate.value = keep("rate"); if (!rate.value) rate.value = "1";
   function show() { $("[data-a=play]").textContent = on ? "⏸ Pause" : "▶ Play"; }
   function speak() {
-    const me = ++turn; synth.cancel(); mark(list[i]); if (!on) return;
-    if (!voices.length) { loadVoices(); if (!voices.length) { msg.hidden = false; msg.textContent = "この端末には英語の声が入っていません。OS の設定で英語の音声を追加してください。 / No English voice is installed."; on = false; show(); return; } }
-    msg.hidden = true;
-    const u = new SpeechSynthesisUtterance(list[i].s); u.voice = voices[vs.value || 0]; u.lang = u.voice.lang; u.rate = +rate.value;
-    const next = () => { if (me !== turn || !on || done) return; done = true; clearInterval(watch); if (!$("input").checked) { if (i + 1 >= list.length) { on = false; show(); return; } i++; } setTimeout(() => me === turn && on && speak(), 250); };
-    let done = false, quiet = 0;                                   // 終わりの合図が来ない声のための見張り
-    const watch = setInterval(() => { if (me !== turn || !on) return clearInterval(watch); quiet = synth.speaking || synth.pending ? 0 : quiet + 1; if (quiet > 3) next(); }, 500);
-    u.onend = next;
-    u.onerror = e => { if (me === turn && !/cancel|interrupt/.test(e.error)) { on = false; show(); msg.hidden = false; msg.textContent = "音声を再生できませんでした（" + e.error + "）。Voice を変えてみてください。"; } };
-    synth.speak(u);
+    const me = ++turn; mark(list[i]); if (!on) return stop(); msg.hidden = true;
+    const next = () => { if (me !== turn || !on) return; if (!$("input").checked) { if (i + 1 >= list.length) { on = false; show(); return; } i++; } setTimeout(() => me === turn && on && speak(), 250); };
+    enVoice.speak(list[i].s, { rate: +rate.value, voice: voices[vs.value || 0], end: next, fail: t => { if (me !== turn) return; on = false; show(); msg.hidden = false; msg.textContent = t; } });
   }
   const go = k => { i = Math.max(0, Math.min(list.length - 1, k)); speak(); };
   open.addEventListener("click", () => { bar.hidden = false; document.body.classList.add("audio-on"); if (!on) { const k = list.findIndex(x => x.el.getBoundingClientRect().bottom > 100); i = Math.max(k, 0); on = true; show(); speak(); } });
   bar.addEventListener("click", e => {
     const a = e.target.dataset.a;
-    if (a === "play") { on = !on; show(); on ? speak() : (turn++, synth.cancel()); }
+    if (a === "play") { on = !on; show(); on ? speak() : (turn++, stop()); }
     if (a === "prev") go(i - 1); if (a === "next") go(i + 1);
-    if (a === "close") { on = false; turn++; synth.cancel(); mark(); show(); bar.hidden = true; document.body.classList.remove("audio-on"); }
+    if (a === "close") { on = false; turn++; stop(); mark(); show(); bar.hidden = true; document.body.classList.remove("audio-on"); }
   });
   rate.addEventListener("change", () => { keep("rate", rate.value); if (on) speak(); });
   vs.addEventListener("change", () => { keep("voice", voices[vs.value].name); if (on) speak(); });
@@ -103,6 +94,5 @@ document.addEventListener("DOMContentLoaded", () => {
     const hit = its.find(([x]) => { try { return [...range(x).getClientRects()].some(r => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - 3 && e.clientY <= r.bottom + 3); } catch (_) { return false; } });
     on = true; show(); go((hit || its[0])[1]);
   });
-  addEventListener("pagehide", () => synth.cancel());
   window.__audio = { list, range };                              // 点検用
 });

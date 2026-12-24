@@ -52,6 +52,7 @@ extra:
 extra_css: [assets/site.css]
 extra_javascript:
   - assets/lang.js
+  - assets/voice.js
   - assets/plan.js
 @AUDIO@  - assets/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js
