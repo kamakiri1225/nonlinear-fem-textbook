@@ -40,7 +40,7 @@ def convert(text, folder):
 
     def to_repo(m):                                    # プログラムと入力は GitHub の画面へ
         return f"]({REPO}/{'tree' if m[1].endswith('/') else 'blob'}/main/{folder}/{m[1]})"
-    text = re.sub(r"\]\((?:\.\./)+((?:python|frontistr)/[^)]*)\)", to_repo, text)
+    text = re.sub(r"\]\((?:\.\./)+((?:python|frontistr|openfoam)/[^)]*)\)", to_repo, text)
     text = re.sub(r"\]\((\d\d)_[^)/]*\.md", r"](ch\1.md", text)   # 同じ部のほかの章へのリンク
     text = text.replace("<details>", '<details markdown="1">')   # 折りたたみの中も変換する
     # 見出しの式は、右の目次では式にならないので文字にする

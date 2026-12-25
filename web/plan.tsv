@@ -66,8 +66,8 @@
 4.4|4.5〜4.6、4.8|体積ロッキングを見つけて直す|Find and fix volumetric locking|Rubber hardly changes its volume.|ゴムは、体積がほとんど変わりません。
 4.5|5.1〜5.4|座屈する荷重を見積もる|Estimate a buckling load|A long thin column buckles easily.|細長い柱は、座屈しやすいです。
 5.1|全部|計算と測定を、重みを付けて混ぜる|Blend a calculation and a measurement|Trust the more accurate value more.|正確な値の方を、より強く信じます。
-5.2|2.1〜2.4|カルマンフィルタを 1 点で計算する|Run a Kalman filter for one point|Predict first, and then correct with the measurement.|まず予測し、次に測定で直します。
-5.2|2.5〜2.8|温度計 1 本で、棒全体を当てる|Estimate a whole bar from one thermometer|One sensor can tell us about the whole bar.|1 本のセンサーから、棒全体のことが分かります。
+5.2|前半|カルマンフィルタを 1 点で計算する|Run a Kalman filter for one point|Predict first, and then correct with the measurement.|まず予測し、次に測定で直します。
+5.2|後半|温度計 1 本で、棒全体を当てる|Estimate a whole bar from one thermometer|One sensor can tell us about the whole bar.|1 本のセンサーから、棒全体のことが分かります。
 5.7|7.1〜7.2|4DVar を 1 点で手計算する|Do 4DVar by hand for one point|A later measurement tells us about the past.|後の測定が、過去のことを教えてくれます。
 5.7|7.3〜7.5|後ろ向きの式の役目を言い、動かす|Explain and run the backward equation|The adjoint runs backward in time.|随伴の計算は、時間を逆に進みます。
 5.8|全部|自分の問題に合う方法を選ぶ|Choose a method for your own problem|Start with the simplest method that works.|使える方法の中で、いちばん簡単なものから始めます。

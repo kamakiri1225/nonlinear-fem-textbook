@@ -1,0 +1,145 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2512                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// 市販アルミ丸棒を想定した円柱メッシュ: 直径 10 mm、長さ 300 mm。
+// 参考: https://takun-physics.net/15282/
+// 円柱断面を中央ブロック + 外周4ブロックに分け、外周を arc で丸める。
+// 円周方向は各90度を2分割し、外周点が y/z = ±0.005 m に出るようにする。
+// 軸方向40分割、断面12セル/断面なので総セル数は 12 * 40 = 480。
+
+scale 1;
+
+L       0.300;
+r       0.005;
+ratio   2.5;
+mid     0.75;
+nRadial 1;
+nCirc   2;
+nAxial  40;
+
+// 45度点の y/z 座標。#eval は OpenFOAM の辞書評価で、#calc より軽い。
+yin   #eval{ $r/$ratio/sqrt(2) };
+zin   #eval{ $r/$ratio/sqrt(2) };
+yout  #eval{ $r/sqrt(2) };
+zout  #eval{ $r/sqrt(2) };
+myin  #eval{ -$yin };
+mzin  #eval{ -$zin };
+myout #eval{ -$yout };
+mzout #eval{ -$zout };
+
+rinMid #eval{ $r/$ratio*$mid };
+mrinMid #eval{ -$rinMid };
+mr #eval{ -$r };
+
+vertices
+(
+    // x = 0, inner square
+    (0 $myin  $mzin ) // 0
+    (0 $yin   $mzin ) // 1
+    (0 $yin   $zin  ) // 2
+    (0 $myin  $zin  ) // 3
+
+    // x = 0, outer circle
+    (0 $myout $mzout) // 4
+    (0 $yout  $mzout) // 5
+    (0 $yout  $zout ) // 6
+    (0 $myout $zout ) // 7
+
+    // x = L, inner square
+    ($L $myin  $mzin ) // 8
+    ($L $yin   $mzin ) // 9
+    ($L $yin   $zin  ) // 10
+    ($L $myin  $zin  ) // 11
+
+    // x = L, outer circle
+    ($L $myout $mzout) // 12
+    ($L $yout  $mzout) // 13
+    ($L $yout  $zout ) // 14
+    ($L $myout $zout ) // 15
+);
+
+blocks
+(
+    hex (0 1 2 3 8 9 10 11) ($nCirc $nCirc $nAxial) simpleGrading (1 1 1) // center
+    hex (1 0 4 5 9 8 12 13) ($nCirc $nRadial $nAxial) simpleGrading (1 1 1) // lower
+    hex (2 1 5 6 10 9 13 14) ($nCirc $nRadial $nAxial) simpleGrading (1 1 1) // right
+    hex (3 2 6 7 11 10 14 15) ($nCirc $nRadial $nAxial) simpleGrading (1 1 1) // upper
+    hex (0 3 7 4 8 11 15 12) ($nCirc $nRadial $nAxial) simpleGrading (1 1 1) // left
+);
+
+edges
+(
+    // Outer circular arcs
+    arc 4 5 (0 0 $mr)
+    arc 5 6 (0 $r 0)
+    arc 6 7 (0 0 $r)
+    arc 7 4 (0 $mr 0)
+    arc 12 13 ($L 0 $mr)
+    arc 13 14 ($L $r 0)
+    arc 14 15 ($L 0 $r)
+    arc 15 12 ($L $mr 0)
+
+    // Inner arcs to improve cylindrical block quality
+    arc 0 1 (0 0 $mrinMid)
+    arc 1 2 (0 $rinMid 0)
+    arc 2 3 (0 0 $rinMid)
+    arc 3 0 (0 $mrinMid 0)
+    arc 8 9 ($L 0 $mrinMid)
+    arc 9 10 ($L $rinMid 0)
+    arc 10 11 ($L 0 $rinMid)
+    arc 11 8 ($L $mrinMid 0)
+);
+
+boundary
+(
+    left
+    {
+        type patch;
+        faces
+        (
+            (0 1 2 3)
+            (0 4 5 1)
+            (1 5 6 2)
+            (2 6 7 3)
+            (7 4 0 3)
+        );
+    }
+    right
+    {
+        type patch;
+        faces
+        (
+            (8 9 10 11)
+            (8 12 13 9)
+            (9 13 14 10)
+            (10 14 15 11)
+            (11 15 12 8)
+        );
+    }
+    side
+    {
+        type wall;
+        faces
+        (
+            (5 13 14 6)
+            (6 14 15 7)
+            (7 15 12 4)
+            (4 12 13 5)
+        );
+    }
+);
+
+// ************************************************************************* //
