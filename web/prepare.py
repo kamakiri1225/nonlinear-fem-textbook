@@ -41,6 +41,7 @@ def convert(text, folder):
     def to_repo(m):                                    # プログラムと入力は GitHub の画面へ
         return f"]({REPO}/{'tree' if m[1].endswith('/') else 'blob'}/main/{folder}/{m[1]})"
     text = re.sub(r"\]\((?:\.\./)+((?:python|frontistr|openfoam)/[^)]*)\)", to_repo, text)
+    text = re.sub(r"\]\((\d\d)_補足\.md", r"](ch\1_more.md", text)   # 章ごとの詳しい説明
     text = re.sub(r"\]\((\d\d)_[^)/]*\.md", r"](ch\1.md", text)   # 同じ部のほかの章へのリンク
     text = text.replace("<details>", '<details markdown="1">')   # 折りたたみの中も変換する
     # 見出しの式は、右の目次では式にならないので文字にする
@@ -108,6 +109,10 @@ def build(lang, parts):
             (d / f"part{n}").mkdir(exist_ok=True)
             (d / f"part{n}/{f}.md").write_text(text, encoding="utf-8")
             menu.append(f'    - "{c["no"]} {title}": part{n}/{f}.md')
+            more = src.parent / f"{c['no']:02}_補足.md"
+            if ja and more.exists():
+                (d / f"part{n}/{f}_more.md").write_text("---\nno_en: true\n---\n\n" + convert(more.read_text(encoding="utf-8"), folder.name), encoding="utf-8")
+                menu.append(f'    - "{c["no"]} の補足": part{n}/{f}_more.md')
             cards.append(f'<a href="part{n}/{f}/"><img src="part{n}/fig/{f}/00_計算の見取り図.png" alt="" loading="lazy"><strong>'
                          + (f"第{c['no']}章　" if ja else f"Chapter {c['no']}: ") + f"{title}</strong><span>{q}</span></a>")
         top.append(f"## {name}\n")
