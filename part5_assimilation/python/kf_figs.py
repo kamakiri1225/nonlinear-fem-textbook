@@ -13,8 +13,8 @@ def loop():
     fig, ax = blank(6.6, (0, 6.6), (0, 8))
     def card(y, h, t, a, b, c):
         ax.add_patch(matplotlib.patches.FancyBboxPatch((.35, y), 5.9, h, boxstyle="round,pad=.05,rounding_size=.18", fc="w", ec=c, lw=4)); ax.text(.65, y + h - .42, t, color=c, weight="bold", size=22, va="center"); ax.text(.65, y + h - 1.05, a, va="center"); ax.text(.65, y + h - 1.6, b, va="center")
-    card(4.15, 2.0, "① 予測　計算で先へ進める", "温度：2 秒後の温度を計算する", "誤差：どれくらい外れるかも計算する", BL); card(.45, 2.0, "② 修正　温度計の読みで直す", "温度：読みとの差を反映する", "誤差：測った分だけ小さくする", GR)
-    arrow(ax, (3.3, 4.02), (3.3, 2.6), lw=5); ax.text(3.55, 3.3, "予測した温度と誤差", va="center", color=OR, weight="bold"); ax.annotate("", (6.4, 5.1), (6.4, 1.4), arrowprops=dict(arrowstyle="-|>", lw=5, color=OR, mutation_scale=24, connectionstyle="arc3,rad=.45")); ax.text(7.55, 3.3, "次\nの\n時\n刻", ha="center", va="center", color=OR, weight="bold"); save(fig, OUT / "loop.png")
+    card(4.15, 2.0, "① 予測　計算で先へ進める", "温度：予測値を求める", "誤差：予測誤差分散を求める", BL); card(.45, 2.0, "② 修正　観測値で温度を直す", "温度：解析値を求める", "誤差：解析誤差分散を求める", GR)
+    arrow(ax, (3.3, 4.02), (3.3, 2.6), lw=5); ax.text(3.55, 3.3, "予測値と分散", va="center", color=OR, weight="bold"); ax.annotate("", (6.4, 5.1), (6.4, 1.4), arrowprops=dict(arrowstyle="-|>", lw=5, color=OR, mutation_scale=24, connectionstyle="arc3,rad=.45")); ax.text(7.55, 3.3, "次\nの\n時\n刻", ha="center", va="center", color=OR, weight="bold"); save(fig, OUT / "loop.png")
 
 
 def hill():
@@ -24,10 +24,10 @@ def hill():
     x = np.linspace(36, 74, 700)
     def draw(fig, f):
         t, new, old, y = f; ax = fig.add_subplot(); c = OR if y else BL
-        if old: ax.plot(x, pdf(x, *old), color="#999" if not y else BL, lw=2.5, ls=":" if not y else "-"); i = pdf(old[0], *old); ax.text(old[0] + 1.1 * old[1] + .4, i * .62, "前の推定" if not y else "予測", color="#777" if not y else BL, weight="bold")
+        if old: ax.plot(x, pdf(x, *old), color="#999" if not y else BL, lw=2.5, ls=":" if not y else "-"); i = pdf(old[0], *old); ax.text(old[0] + 1.1 * old[1] + .4, i * .62, "前回" if not y else "予測", color="#777" if not y else BL, weight="bold")
         ax.fill_between(x, pdf(x, *new), color=c, alpha=.25, lw=0); ax.plot(x, pdf(x, *new), color=c, lw=4)
-        if y: ax.plot([y], [.008], "s", ms=15, color=GR, zorder=6); ax.text(y + .8 if y != 45 else y + .9, .012, f"温度計 {y} ℃", color=GR, weight="bold", bbox=dict(fc="w", ec="none", alpha=.8, pad=1))
-        ax.set(xlim=(36, 74), ylim=(0, .36), yticks=[], xticks=range(40, 75, 5), xlabel="部品の温度 [℃]", ylabel="確からしさ"); ax.set_title(t, size=20, weight="bold")
+        if y: ax.plot([y], [.008], "s", ms=15, color=GR, zorder=6); ax.text(y + .8 if y != 45 else y + .9, .012, f"観測値 {y} ℃", color=GR, weight="bold", bbox=dict(fc="w", ec="none", alpha=.8, pad=1))
+        ax.set(xlim=(36, 74), ylim=(0, .36), yticks=[], xticks=range(40, 75, 5), xlabel="部品の温度 [℃]", ylabel="確率密度"); ax.set_title(t, size=20, weight="bold")
     gif(OUT / "hill.gif", draw, fr, (8, 5.4), [2200, 2600, 2600, 2000, 2000, 2000, 3800]); fig = plt.figure(figsize=(8, 5.4), layout="constrained"); draw(fig, fr[2]); save(fig, OUT / "hill.png")
 
 
@@ -36,14 +36,14 @@ def gain():
     xs, v = [0], [16.]
     for i, r in enumerate(a[:8]): xs += [i + .96, i + 1.04]; v += [r[1], r[4]]
     ax.plot(xs, v, color="#999", lw=2); ax.plot([0], [16], "o", color="k", ms=10); ax.plot(np.arange(8) + .96, a[:8, 1], "o", color=BL, ms=12, label="① 予測した後"); ax.plot(np.arange(8) + 1.04, a[:8, 4], "o", color=OR, ms=12, label="② 修正した後"); ax.text(.3, 16, "はじめ 16", va="center")
-    ax.set(xlim=(-.3, 8.4), ylim=(0, 18), xticks=range(9), yticks=(0, 5, 10, 15), ylabel="誤差の分散 [℃²]"); ax.set_title("分散は、増えたり減ったりしながら落ち着く", size=20, weight="bold"); ax.legend(frameon=False, loc="upper right")
+    ax.set(xlim=(-.3, 8.4), ylim=(0, 18), xticks=range(9), yticks=(0, 5, 10, 15), ylabel="誤差の分散 [℃²]"); ax.set_title("誤差分散は一定値に近づく", size=20, weight="bold"); ax.legend(frameon=False, loc="upper right")
     ax = axs[1]; ax.plot(range(1, n + 1), a[:, 2], "o-", color=OR, ms=10); ax.plot(range(1, n + 1), b[:, 2], "s--", color=BL, ms=9); ax.text(8, .41, "モデル誤差あり（$Q=1$）", color=OR, weight="bold"); ax.text(6.4, .16, "モデル誤差なし（$Q=0$）", color=BL, weight="bold")
-    ax.set(xlim=(0, n + .4), ylim=(0, .9), xticks=range(0, n + 1, 2), yticks=(0, .2, .4, .6, .8), xlabel="温度計を読んだ回数", ylabel="カルマンゲイン $K$"); ax.set_title("温度計の読みを反映する割合", size=20, weight="bold"); save(fig, OUT / "gain.png")
+    ax.set(xlim=(0, n + .4), ylim=(0, .9), xticks=range(0, n + 1, 2), yticks=(0, .2, .4, .6, .8), xlabel="観測の回数", ylabel="カルマンゲイン $K$"); ax.set_title("カルマンゲインは一定値に近づく", size=20, weight="bold"); save(fig, OUT / "gain.png")
 
 
 def matrix():
     xa, Pa, _ = update(XF, PF, 45); Pf = forecast(xa, Pa, .5 * IN)[1]; fig, ax = blank(11.4, (11.7, -1.35), (-1.45, 4.55))
-    for y0, P, t, c in ((0, Pa, "修正した直後の誤差の共分散 $P^a$", OR), (6.55, Pf, "2 秒後の予測の誤差の共分散 $P^f$", BL)):
+    for y0, P, t, c in ((0, Pa, "解析誤差共分散行列 $P^a$", OR), (6.55, Pf, "2 秒後の予測誤差共分散行列 $P^f$", BL)):
         ax.text(-1.3, y0 - 1.0, t, weight="bold", color=c, size=21, va="center")
         for i in range(4):
             ax.text(i, y0 - .55 + .02, i + 1, ha="center", va="center", color="#555", weight="bold"); ax.text(-.75, y0 + i * .98 + .15, i + 1, ha="center", va="center", color="#555", weight="bold")
@@ -54,8 +54,8 @@ def matrix():
 def compare():
     S, sd, Ks = twin(.3); t = np.arange(31) * 2; fig, axs = plt.subplots(2, 1, figsize=(8, 9.4), layout="constrained", sharex=True)
     for ax, i, ti in zip(axs, (3, 2), ("温度計のある位置 3", "温度計のない位置 2")):
-        ax.plot(t, S["none"][:, i], color=BL, label="計算だけ"); ax.plot(t, S["fixed"][:, i], "--", color="#888", label="割合を固定"); ax.plot(t, S["kf"][:, i], color=OR, lw=5, label="カルマンフィルタ"); ax.plot(t[::2], sd[::2, i], "o", color="k", ms=6, label="フィルタが予想した誤差", zorder=6)
-        ax.set(xlim=(0, 60), ylim=(0, 4.3), ylabel="誤差の大きさ [℃]"); ax.set_title(ti, loc="left", weight="bold", size=20)
+        ax.plot(t, S["none"][:, i], color=BL, label="計算だけ"); ax.plot(t, S["fixed"][:, i], "--", color="#888", label="ゲインを固定"); ax.plot(t, S["kf"][:, i], color=OR, lw=5, label="カルマンフィルタ"); ax.plot(t[::2], sd[::2, i], "o", color="k", ms=6, label="フィルタの標準偏差", zorder=6)
+        ax.set(xlim=(0, 60), ylim=(0, 4.3), ylabel="RMS 誤差 [℃]"); ax.set_title(ti, loc="left", weight="bold", size=20)
     axs[0].legend(frameon=False, loc="upper right"); axs[1].set_xlabel("時刻 [秒]"); save(fig, OUT / "compare.png"); print("60 秒 位置1〜4", {k: v[-1, 1:5].round(2) for k, v in S.items()}, sd[-1, 1:5].round(2), "K", Ks[[0, -1]].round(3))
 
 
