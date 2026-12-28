@@ -1,0 +1,103 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X軸の位置決め / X-axis positioning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,"Meiryo",sans-serif;color:#19314a;font-variant-numeric:tabular-nums}
+main{max-width:800px;margin:auto;background:#f5f8fb;border-radius:12px;padding:12px}
+header,nav,footer,.stats{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}
+select,button{border:1px solid #b9c9d8;border-radius:7px;background:white;color:inherit;font:inherit;padding:6px;max-width:100%;cursor:pointer}
+#go{background:#1c4266;color:white;min-width:74px}input{width:100%;accent-color:#195a99;margin:10px 0;cursor:pointer}
+#clock{margin-left:auto;font-weight:700}#rail{margin:9px 0 5px;position:relative;background:#cad5de;height:6px;border-radius:4px}
+#rail:after{content:"";position:absolute;left:0;top:-4px;width:5px;height:14px;background:#233d54}#rail:before{content:"";position:absolute;left:0;width:var(--L);height:6px;background:#344e64;box-shadow:8px 0 #e08006}
+.row{margin:8px 0;background:white;border-radius:8px;overflow:hidden;border-left:4px solid var(--c)}
+.stats{padding:6px 9px;justify-content:space-between;color:var(--c);font-weight:bold}svg{width:100%;display:block;max-height:215px}
+footer{font-size:13px;color:#354e63}#hint{margin-top:6px}small{font-size:12px}svg text{fill:#1e3c54;font-size:16px;font-weight:600}
+@media(max-width:510px){main{padding:7px}body,footer{font-size:12px}.stats{gap:3px;padding:4px}.stats span{font-size:11px}nav{gap:4px}button{padding:5px}svg text{font-size:20px}}
+</style><main>
+<header><select id="pair" aria-label="比較 / Comparison"></select><select id="loc" aria-label="固定端からの距離 / Distance"></select></header>
+<div id="rail"></div><footer id="info"></footer>
+<div id="rows"></div>
+<nav><button id="go"></button><button id="reset">↺ 0</button><button data-t="90">90 ms</button><button data-t="110">110 ms</button><button data-t="190">190 ms</button><span id="clock"></span></nav>
+<input type="range" min="0" max="800" step="1" value="0" id="range" aria-label="時刻 / Time">
+<footer id="phase"></footer><div id="hint"></div></main>
+<script>
+const D=__DATA__, $=id=>document.getElementById(id), en=location.search.includes('en'), tr=(a,b)=>en?b:a;
+document.documentElement.lang=en?'en':'ja';
+const names=[tr('なし','Off'),'536 Hz','536 + 113 Hz',tr('536 Hz ＋ 指令平滑化','536 Hz + smoothing')];
+const pairs=[[0,1],[1,2],[1,3]];
+$('pair').innerHTML=[tr('① ノッチを入れる','① Add a notch'),tr('② 低い周波数にも入れる','② Add a low notch'),tr('③ 指令をなめらかにする','③ Smooth the command')].map(s=>'<option>'+s+'</option>').join('');
+$('loc').innerHTML=[100,400,700].map(x=>'<option>'+tr('固定端から ','Nut at ')+x+' mm</option>').join('');
+$('loc').selectedIndex=1;
+function stage(i,c){
+return '<div class="row" style="--c:'+c+'"><div class="stats"><b id="name'+i+'"></b><span id="stat'+i+'"></span></div>'+
+'<svg viewBox="0 0 650 218" role="img" aria-labelledby="name'+i+'"><defs>'+
+'<linearGradient id="steel'+i+'" x2="0" y2="1"><stop stop-color="#657e91"/><stop offset=".4" stop-color="#e6edf3"/><stop offset="1" stop-color="#41566b"/></linearGradient>'+
+'<pattern id="thread'+i+'" width="12" height="14" patternUnits="userSpaceOnUse"><path d="M1 0L9 14" stroke="#334b60" stroke-width="3"/></pattern>'+
+'<clipPath id="window'+i+'"><rect x="390" y="47" width="246" height="69"/></clipPath></defs>'+
+'<rect x="12" y="16" width="355" height="166" rx="8" fill="#ecf2f6"/>'+
+'<path d="M212 154V19H311V154" fill="#b4c6d4"/><path d="M224 152V19M299 152V19" stroke="#879dac" stroke-width="7"/>'+
+'<path d="M208 13H315V48L292 58H231L208 48Z" fill="#233d54"/><path d="M241 57H282L273 73H250Z" fill="url(#steel'+i+')"/>'+
+'<path d="M261.5 72V90" stroke="#dc9624" stroke-width="10"/><path d="M256 80L267 75M256 88L267 83" stroke="#85571b" stroke-width="2"/>'+
+'<text x="261" y="39" text-anchor="middle" style="fill:white">'+tr('固定工具','Tool')+'</text>'+
+'<path d="M30 131H349V140H30Z M12 166H366V178H12Z" fill="#405d74"/>'+
+'<rect x="54" y="146" width="295" height="14" fill="url(#steel'+i+')"/><rect x="54" y="146" width="295" height="14" fill="url(#thread'+i+')"/>'+
+'<rect x="12" y="132" width="54" height="42" rx="5" fill="#192f43"/><circle cx="39" cy="153" r="16" fill="'+c+'"/><path id="rot'+i+'" d="M39 153V140" stroke="white" stroke-width="4"/>'+
+'<g id="table'+i+'"><rect x="105" y="136" width="32" height="28" fill="'+c+'"/><rect x="35" y="116" width="172" height="16" rx="3" fill="'+c+'"/>'+
+'<path d="M65 116V97H177V116" fill="url(#steel'+i+')"/><path d="M121 96V115" stroke="'+c+'" stroke-width="4"/><path d="M50 116V105H65M177 105H192V116" stroke="#3f5669" stroke-width="7" fill="none"/></g>'+
+'<path d="M261.5 87V136" stroke="#162d42" stroke-dasharray="3 3" stroke-width="2"/><path d="M121 79H196l-8 -5m8 5l-8 5" fill="none" stroke="#26445b" stroke-width="2"/><text x="121" y="69">10 mm</text>'+
+'<path d="M127 198H226M176 187V208" stroke="#b5c5d1" stroke-width="2"/><path id="spin'+i+'" stroke="'+c+'" stroke-width="6"/>'+
+'<text x="15"  y="204">'+tr('モーター','Motor')+'</text><text id="motor'+i+'" x="355" text-anchor="end" y="204"></text>'+
+'<path d="M275 92L380 61 M275 114L380 124" stroke="#94a9b8" stroke-dasharray="4 4"/>'+
+'<text x="513" y="29" text-anchor="middle">'+tr('工具中心からのずれ','Error at tool')+'</text>'+
+'<rect x="390" y="47" width="246" height="69" fill="#edf2f5"/><rect x="453" y="47" width="120" height="69" fill="#c4efdc"/>'+
+'<g clip-path="url(#window'+i+')"><g id="work'+i+'"><rect x="-400" y="78" width="800" height="38" fill="url(#steel'+i+')"/><path d="M-9 78L0 95L9 78Z" fill="'+c+'"/><path d="M0 78V116" stroke="'+c+'" stroke-width="5"/></g></g>'+
+'<path d="M513 44V121" stroke="#1c3245" stroke-width="2" stroke-dasharray="4 3"/><path d="M504 44H522L513 57Z" fill="#172d41"/>'+
+'<text x="453" y="142" text-anchor="middle">−10</text><text x="513" y="142" text-anchor="middle">0</text><text x="573" y="142" text-anchor="middle">+10</text>'+
+'<text id="read'+i+'" x="513" y="174" text-anchor="middle" style="fill:'+c+';font-size:24px"></text>'+
+'<text id="pos'+i+'" x="513" y="204" text-anchor="middle"></text></svg></div>'}
+$('rows').innerHTML=stage(0,'#bb4c16')+stage(1,'#0068ad');
+let frame=0,active=false,prev=0,raf;
+function draw(){
+ const d=D[$('loc').selectedIndex], p=$('pair').selectedIndex, k=Math.round(frame);
+ $('clock').textContent=(k/4).toFixed(2)+' ms';
+ $('range').value=k;
+ pairs[p].forEach((j,i)=>{
+ const run=d.runs[j], [e,m,s,rpm]=run.y[k];
+ $('rot'+i).setAttribute('transform','rotate('+m+' 39 153)');
+ $('thread'+i).setAttribute('patternTransform','translate('+s/30+' 0)');
+ $('table'+i).setAttribute('transform','translate('+(140.5+e*.01405)+' 0)');
+ $('work'+i).setAttribute('transform','translate('+(513+6*Math.max(-36,Math.min(36,e)))+' 0)');
+ $('read'+i).textContent=(e< -20?'◀ ':e>20?'▶ ':'')+(e>0?'+':'')+e.toFixed(2)+' µm';
+ const dx=48*Math.sign(rpm)*Math.min(1,Math.abs(rpm)/1000);
+ $('spin'+i).setAttribute('d','M176 198h'+dx);
+ $('motor'+i).textContent=rpm.toFixed(1)+' rpm';
+ $('pos'+i).textContent='X = '+(10+e/1000).toFixed(4)+' mm';
+ });
+ $('phase').textContent=tr('元の指令　','Original command · ')+(k<160?tr('加速','Accelerating'):k<200?tr('等速','Cruising'):k<360?tr('減速','Braking'):tr('停止指令後','After stop'))+tr('　｜　緑の帯は ±10 µm。◀ ▶ は表示範囲外。',' · Green band ±10 µm. ◀ ▶ off scale.');
+}
+function setup(){
+ const n=$('loc').selectedIndex,d=D[n],p=$('pair').selectedIndex;
+ $('rail').style.setProperty('--L',12.5+37.5*n+'%');
+ $('info').textContent=tr('軸方向剛性 ','Axial stiffness ')+d.k+' N/µm　'+tr('固有振動数 ','Modes ')+d.f.join(' / ')+' Hz';
+ pairs[p].forEach((j,i)=>{
+ const r=d.runs[j];$('name'+i).textContent=names[j];
+ $('stat'+i).textContent=[tr('回転速度の最大絶対値 ','Peak speed ')+r.rpm+' rpm',tr('最大ずれ ','Peak error ')+r.peak+' µm',tr('±10 µm に整定 ','Settles at ')+r.settle+' ms'][p];
+ });
+ $('hint').textContent=[tr('110〜200 ms の回転速度を比較します。190 ms で止め、スライダーを少しずつ動かすと回転方向の反転が分かります。','Compare peak absolute rpm at 110–200 ms. Step near 190 ms to see the motor reverse.'),tr('110〜200 ms の最大ずれを比較します。低い周波数のノッチを加えると、加工物の目印が長く揺れます。','Peak absolute error at 110–200 ms. The extra notch prolongs oscillation.'),tr('開始から緑の帯に入って200 msまで出なくなる時刻を比較します。下の指令は98.86 msまで続きます。','Time from start to staying inside the band through 200 ms. Lower command ends at 98.86 ms.')][p];draw()
+}
+function play(on){
+ cancelAnimationFrame(raf);active=on;prev=0;
+ $('go').textContent=on?tr('一時停止','Pause'):tr('▶ 再生','▶ Play');
+ if(on){if(frame>=800)frame=0;raf=requestAnimationFrame(tick)}
+}
+function tick(now){
+ if(prev)frame=Math.min(800,frame+Math.min(now-prev,60)*(frame<340?.12:.035));
+ prev=now;draw();if(frame>=800)play(false);else raf=requestAnimationFrame(tick)
+}
+$('go').onclick=()=>play(!active);
+function jump(k){play(false);frame=k;draw()}
+$('reset').onclick=()=>jump(0);
+$('range').oninput=()=>jump(+$('range').value);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>jump(+b.dataset.t*4));
+$('loc').onchange=$('pair').onchange=setup;
+setup();play(false)
+</script></html>
