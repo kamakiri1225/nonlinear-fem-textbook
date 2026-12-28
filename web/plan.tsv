@@ -1,11 +1,11 @@
 # 部.章 | 読む節 | 今日できるようになること | Goal | 今日の英文 | 訳
 1.1|全部|構造解析で分かることと、分からないことを言える|Say what structural analysis can and cannot tell you|A model is a simplified picture of the real part.|モデルは、本物の部品を単純にした絵です。
-1.2|前半|力とモーメントのつり合いを式にする|Write the balance of forces and moments|The forces on a part at rest add up to zero.|止まっている部品にかかる力は、足すと 0 になります。
-1.2|後半|支え方のちがいで、反力を求める|Find the reactions for different supports|The support pushes back on the beam.|支えは、はりを押し返します。
-1.3|前半|応力とひずみを手で計算する|Calculate stress and strain by hand|Stress is force divided by area.|応力は、力を面積で割ったものです。
-1.3|後半|ヤング率から伸びを求める|Find the extension from Young's modulus|Steel is about three times as stiff as aluminum.|鋼は、アルミの約 3 倍硬いです。
-1.4|前半|断面二次モーメントを計算する|Calculate the second moment of area|A tall beam is much stiffer than a flat one.|縦に高いはりは、平たいはりよりずっと硬いです。
-1.4|後半|はりのたわみと曲げ応力を見積もる|Estimate beam deflection and bending stress|The deflection grows with the cube of the length.|たわみは、長さの 3 乗で大きくなります。
+1.2|2.1〜2.3|力とモーメントのつり合いを式にする|Write the balance of forces and moments|The forces on a part at rest add up to zero.|止まっている部品にかかる力は、足すと 0 になります。
+1.2|2.4〜2.7|支え方のちがいで、反力を求める|Find the reactions for different supports|The support pushes back on the beam.|支えは、はりを押し返します。
+1.3|3.1〜3.3|応力とひずみを手で計算する|Calculate stress and strain by hand|Stress is force divided by area.|応力は、力を面積で割ったものです。
+1.3|3.4〜3.8|ヤング率から伸びを求める|Find the extension from Young's modulus|Steel is about three times as stiff as aluminum.|鋼は、アルミの約 3 倍硬いです。
+1.4|4.1〜4.3|断面二次モーメントを計算する|Calculate the second moment of area|A tall beam is much stiffer than a flat one.|縦に高いはりは、平たいはりよりずっと硬いです。
+1.4|4.4〜4.7|はりのたわみと曲げ応力を見積もる|Estimate beam deflection and bending stress|The deflection grows with the cube of the length.|たわみは、長さの 3 乗で大きくなります。
 1.5|5.1〜5.2|変位からひずみを出す|Get strain from displacement|Strain tells us how much the material is stretched.|ひずみは、材料がどれだけ伸びたかを表します。
 1.5|5.3〜5.5|ばねをつないで剛性行列を作る|Build a stiffness matrix from springs|We connect small springs to build a large model.|小さなばねをつないで、大きなモデルを作ります。
 1.5|5.6〜5.8|形状関数と B 行列の役目を言える|Explain shape functions and the B matrix|The shape functions fill in the values between the nodes.|形状関数は、節点の間の値をうめます。
@@ -15,14 +15,14 @@
 1.6|6.4〜6.5|軸対称を使い、体積ロッキングに気づく|Use axisymmetry and spot volumetric locking|Use symmetry to make the model smaller.|対称性を使って、モデルを小さくします。
 1.6|6.6|シェルを使う場面を選べる|Decide when to use shell elements|Shell elements are good for thin parts.|シェル要素は、薄い部品に向いています。
 1.6|6.10〜6.11|結果の図を、うのみにせず読む|Read result plots with care|Always look at the deformed shape first.|いつも、まず変形した形を見ます。
-1.7|前半|荷重のかけ方を選ぶ|Choose how to apply a load|Spread the load over an area, not a single point.|荷重は、1 点ではなく、面に広げてかけます。
-1.7|後半|ボルト穴の拘束を選び、差を比べる|Choose constraints for a bolt hole and compare|A fixed support is stiffer than a real bolt.|完全固定は、本物のボルトより硬いです。
-1.8|前半|メッシュを細かくして、答えの変化を見る|Refine the mesh and watch the answer change|Refine the mesh until the answer stops changing.|答えが変わらなくなるまで、メッシュを細かくします。
-1.8|後半|どこまで細かくするかを決める|Decide how fine is fine enough|A finer mesh takes more time to solve.|メッシュを細かくすると、解くのに時間がかかります。
-1.9|前半|相当応力と主応力を使い分ける|Choose between von Mises and principal stress|Red does not always mean failure.|赤い所が、必ず壊れるとは限りません。
-1.9|後半|安全率を計算し、判断を文にする|Calculate a safety factor and write your judgment|The safety factor is strength divided by stress.|安全率は、強度を応力で割ったものです。
-1.10|前半|手計算の予想から、モデルを作る|Build a model from a hand estimate|Make a rough estimate before you run the model.|計算を流す前に、おおまかに見積もります。
-1.10|後半|1 ページの報告書にまとめる|Write a one-page report|State your assumptions clearly.|仮定を、はっきり書きます。
+1.7|7.1〜7.3|荷重のかけ方を選ぶ|Choose how to apply a load|Spread the load over an area, not a single point.|荷重は、1 点ではなく、面に広げてかけます。
+1.7|7.4〜7.8|ボルト穴の拘束を選び、差を比べる|Choose constraints for a bolt hole and compare|A fixed support is stiffer than a real bolt.|完全固定は、本物のボルトより硬いです。
+1.8|8.1〜8.3|メッシュを細かくして、答えの変化を見る|Refine the mesh and watch the answer change|Refine the mesh until the answer stops changing.|答えが変わらなくなるまで、メッシュを細かくします。
+1.8|8.4〜8.8|どこまで細かくするかを決める|Decide how fine is fine enough|A finer mesh takes more time to solve.|メッシュを細かくすると、解くのに時間がかかります。
+1.9|9.1〜9.3|相当応力と主応力を使い分ける|Choose between von Mises and principal stress|Red does not always mean failure.|赤い所が、必ず壊れるとは限りません。
+1.9|9.4〜9.8|安全率を計算し、判断を文にする|Calculate a safety factor and write your judgment|The safety factor is strength divided by stress.|安全率は、強度を応力で割ったものです。
+1.10|10.1〜10.3|手計算の予想から、モデルを作る|Build a model from a hand estimate|Make a rough estimate before you run the model.|計算を流す前に、おおまかに見積もります。
+1.10|10.4〜10.7|1 ページの報告書にまとめる|Write a one-page report|State your assumptions clearly.|仮定を、はっきり書きます。
 2.1|1.1〜1.4|壁から逃げる熱を手で計算する|Calculate the heat loss through a wall|Heat flows from hot to cold.|熱は、熱い方から冷たい方へ流れます。
 2.1|1.5〜1.8|1 次元の熱のプログラムを作る|Write a 1D heat program|Insulation slows down the heat flow.|断熱材は、熱の流れを遅くします。
 2.2|全部|放熱板の温度を予想し、計算で確かめる|Predict and check the temperature of a heat sink|Fins increase the area that touches the air.|放熱板の羽根は、空気に触れる面積を増やします。

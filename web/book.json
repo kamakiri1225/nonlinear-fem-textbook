@@ -5,14 +5,16 @@
  "parts": {
   "1": {
    "en": "Structural Analysis",
-   "5": [
-    "Mechanics of Materials and the Finite Element Method",
-    "How far does the tip of a beam move?"
-   ],
-   "6": [
-    "2D Analysis and Shell Elements",
-    "Where does stress concentrate around a hole?"
-   ]
+   "1": ["Structural Analysis: What Can It Tell Us?", "How many millimeters does a loaded shelf sag?"],
+   "2": ["Force Balance and Supports", "How much does the sag change when the supports move?"],
+   "3": ["Stress and Strain", "Why does the thin bar fail first under the same force?"],
+   "4": ["Bending and Torsion of Beams", "Why is a ruler so stiff when it stands on its edge?"],
+   "5": ["Mechanics of Materials and the Finite Element Method", "How far does the tip of a beam move?"],
+   "6": ["2D Analysis and Shell Elements", "Where does stress concentrate around a hole?"],
+   "7": ["Loads and Constraints", "Is a bolt hole really \"completely fixed\"?"],
+   "8": ["Mesh", "How fine must the mesh be before we trust the answer?"],
+   "9": ["Reading Stress and Judging Strength", "Will the red areas really break?"],
+   "10": ["Final Project: An L-Shaped Bracket", "Can a 3D-printed plastic bracket hold a motor?"]
   },
   "2": {
    "en": "Thermal and Thermal-Structural Analysis",
