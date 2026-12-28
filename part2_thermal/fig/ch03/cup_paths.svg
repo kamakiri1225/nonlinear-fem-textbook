@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 576" role="img" aria-label="実験の熱経路。ヒーターから水と台へ伝熱し、水面と桶の側面からも放熱する。">
+<defs>
+<marker id="green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#00695e"/></marker>
+<marker id="hot" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#be4409"/></marker>
+</defs>
+<rect width="740" height="576" rx="16" fill="#f0f6fa"/>
+<g font-family="Meiryo,sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#17344e">
+<text x="370" y="39" font-size="27">実験の断面図　熱はどこへ逃げる？</text>
+<text x="370" y="86" fill="#00695e">① 水面 → 空気</text>
+<text x="370" y="117" font-size="21">対流と蒸発で熱が逃げる</text>
+<path d="M159 160V347H581V160" stroke="#516c80" stroke-width="14" fill="none"/>
+<rect x="166" y="222" width="408" height="118" fill="#b1dff3"/>
+<path d="M166 222H574" stroke="#0073aa" stroke-width="4"/>
+<g stroke="#00695e" stroke-width="5" fill="none" marker-end="url(#green)">
+<path d="M261 214V143"/><path d="M370 214V143"/><path d="M479 214V143"/>
+<path d="M219 280H38"/><path d="M521 280H702"/>
+</g>
+<text x="81" y="214" fill="#00695e">② 側面</text><text x="81" y="246" font-size="20">壁を通る</text>
+<text x="661" y="214" fill="#00695e">空気へ</text><text x="661" y="246" font-size="20">熱が移る</text>
+<text x="370" y="263">水深 20 mm</text>
+<path d="M292 354V289" stroke="#be4409" stroke-width="5" marker-end="url(#hot)"/><path d="M370 354V289" stroke="#be4409" stroke-width="5" marker-end="url(#hot)"/><path d="M448 354V289" stroke="#be4409" stroke-width="5" marker-end="url(#hot)"/>
+<rect x="222" y="355" width="296" height="49" fill="#b44209" rx="6"/>
+<text x="370" y="388" fill="white">電熱ヒーター　15 W</text>
+<rect x="95" y="404" width="550" height="83" rx="5" fill="#dac6aa"/>
+<text x="235" y="463">③ 設置台</text>
+<path d="M370 405V473" stroke="#00695e" stroke-width="5" marker-end="url(#green)"/>
+<text x="498" y="461" font-size="21">接触部を伝導</text>
+<text x="370" y="526" font-size="21">台の材質や接触の状態で、下に逃げる熱は変わる。</text>
+<text x="370" y="557" font-size="19" fill="#476072">設置台は熱の経路を示す例。実験時の接触状態は未確認。</text>
+</g></svg>
