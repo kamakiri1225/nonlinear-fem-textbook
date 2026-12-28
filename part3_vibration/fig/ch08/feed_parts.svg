@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+<title id="title">工作機械の送り軸を横から見た模式図</title>
+<desc id="desc">左のモーターとボールねじを橙色の軸継手が結ぶ。ボールねじにかみ合うナットが、青いテーブルと加工物を左右に運ぶ。</desc>
+<defs>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#45627a"/><stop offset=".3" stop-color="#e7f1f6"/><stop offset=".7" stop-color="#95adbf"/><stop offset="1" stop-color="#3c5367"/></linearGradient>
+ <linearGradient id="copper" x2="0" y2="1"><stop stop-color="#b44c0e"/><stop offset=".32" stop-color="#ffba69"/><stop offset="1" stop-color="#cd5208"/></linearGradient>
+ <pattern id="helix" width="18" height="22" patternUnits="userSpaceOnUse"><path d="M2 0L15 22" stroke="#30485e" stroke-width="4"/></pattern>
+ <pattern id="ribs" width="7" height="36" patternUnits="userSpaceOnUse"><path d="M0 0V36" stroke="#792e09" stroke-width="3"/></pattern>
+</defs>
+<rect width="720" height="420" rx="16" fill="#f1f6fa"/>
+<g font-family="Meiryo,sans-serif" font-weight="bold" text-anchor="middle" font-size="24" fill="#17364e">
+<text x="22" y="37" text-anchor="start" font-size="20">横から見た送り軸</text>
+<path fill="#0064a7" d="M316 76l22-12v9h326v-9l22 12-22 12v-9H338v9Z"/>
+<text x="500" y="54" fill="#005e9b">テーブルが動く方向</text>
+<!-- Table, workpiece, guides and the nut bolted to the underside. -->
+<rect x="373" y="112" width="213" height="55" rx="4" fill="url(#steel)"/>
+<text x="480" y="148">加工物</text>
+<path d="M344 164v-24h29v24M586 164v-24h29v24" fill="#485f73"/>
+<path d="M294 165H666V213H294Z" fill="#0067ac"/>
+<path d="M294 165H666" stroke="#4aaced" stroke-width="5"/>
+<text x="480" y="198" fill="white" font-size="27">① テーブル</text>
+<path d="M315 214H365V231H315Z M592 214H642V231H592Z" fill="#415c72"/>
+<path d="M268 232H693" stroke="#8399aa" stroke-width="7"/>
+<path d="M430 213H530V231H516V267H444V231H430Z" fill="#005887"/>
+<!-- Motor, coupling, screw and bearings -->
+<rect x="95" y="269" width="586" height="22" fill="url(#steel)"/>
+<rect x="228" y="269" width="430" height="22" fill="url(#helix)"/>
+<rect x="22" y="233" width="114" height="94" rx="9" fill="#294961"/>
+<path d="M33 245h91M33 253h91M33 307h91M33 315h91" stroke="#607d91" stroke-width="4"/>
+<text x="79" y="289" fill="white" font-size="23">モーター</text>
+<rect x="158" y="246" width="86" height="68" rx="6" fill="url(#copper)" stroke="#a84008" stroke-width="2"/>
+<rect x="183" y="247" width="36" height="66" fill="url(#ribs)"/>
+<path d="M267 251h25v62h-25zM650 251h25v62h-25z" fill="#536f84"/>
+<rect x="429" y="250" width="102" height="60" rx="6" fill="#00786d"/>
+<text x="480" y="289" fill="white">ナット</text>
+<path d="M201 242V157H149" stroke="#bc4809" stroke-width="3" fill="none"/>
+<text x="142" y="116" fill="#ac4106" font-size="27">② 軸継手</text>
+<text x="142" y="146" fill="#993b06" font-size="21">じくつぎて</text>
+<path d="M360 295V351M480 313V351M662 316V351" stroke="#294961" stroke-width="2.5"/>
+<text x="343" y="386">ボールねじ</text><text x="492" y="386" fill="#006e60" font-size="21">台と一緒に動く</text><text x="662" y="386">軸受</text>
+<text x="128" y="386" fill="#993b06" font-size="22">回転を伝える</text>
+<path d="M201 317V341H128V354" stroke="#bc4809" stroke-width="3" fill="none"/>
+</g></svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 548" role="img" aria-labelledby="title desc">
+<title id="title">軸継手の両端に付けた印をモーター側から見る</title>
+<desc id="desc">両端の印が同じ角度だけ回ればねじれはゼロ。モーター側が45度、ねじ側が15度のときは差の30度だけねじれる。角度を誇張した説明図。</desc>
+<defs>
+ <linearGradient id="cu" x2="0" y2="1"><stop stop-color="#bc510e"/><stop offset=".32" stop-color="#ffd094"/><stop offset="1" stop-color="#d95a07"/></linearGradient>
+ <g id="face">
+ <circle r="82" fill="#fff" stroke="#91a8b9" stroke-width="2"/>
+ <circle r="56" fill="#f6f9fb" stroke="#91a8b9" stroke-width="2"/>
+ <path d="M0-90V-7" stroke="#5c7083" stroke-width="2.5" stroke-dasharray="5 5"/>
+ <path d="M-8 0H8M0-8V8" stroke="#3b5060" stroke-width="2"/>
+ </g>
+ <g id="near"><path d="M0 0V-82" stroke="#c04e08" stroke-width="5"/><circle cy="-82" r="9" fill="#c04e08"/></g>
+ <g id="far"><path d="M0 0V-56" stroke="#00699b" stroke-width="5"/><rect x="-8" y="-64" width="16" height="16" fill="#00699b"/></g>
+</defs>
+<rect width="720" height="548" rx="16" fill="#f1f6fa"/>
+<g font-family="Meiryo,sans-serif" text-anchor="middle" font-size="23" font-weight="bold" fill="#17364e">
+<text x="360" y="38" font-size="26">② 軸継手の両端に印を付ける</text>
+<rect x="183" y="96" width="354" height="28" rx="4" fill="#839cae"/>
+<rect x="258" y="69" width="204" height="82" rx="6" fill="url(#cu)" stroke="#ac4207" stroke-width="2"/>
+<path d="M270 85H450" stroke="#493b34" stroke-width="3"/>
+<circle cx="270" cy="85" r="10" stroke="#fff" stroke-width="2" fill="#c04e08"/>
+<rect x="441" y="76" width="18" height="18" fill="#00699b" stroke="#fff" stroke-width="2"/>
+<text x="129" y="85" fill="#aa4206">● モーター側</text>
+<text x="579" y="85" fill="#00699b">■ ねじ側</text>
+<path d="M45 110h122m-16-9 16 9-16 9" stroke="#243f58" stroke-width="4" fill="none"/>
+<text x="106" y="146" font-size="20">見る方向</text>
+<text x="360" y="188" font-size="21">同じ向きから両端の印を重ねて見る</text>
+<path d="M360 207V479" stroke="#c3d2de" stroke-width="2"/>
+<text x="180" y="234" font-size="25">同じだけ回る</text>
+<text x="540" y="234" font-size="25">回る角度が違う</text>
+<g transform="translate(173 342)">
+<use href="#face"/><use href="#near" transform="rotate(45)"/><use href="#far" transform="rotate(45)"/>
+</g>
+<g transform="translate(533 342)">
+<use href="#face"/>
+<path d="M0 0L21.22-79.21A82 82 0 0 1 57.98-57.98Z" fill="#ffd37b"/>
+<path d="M14.49-54.09L21.22-79.21" stroke="#00699b" stroke-width="2.5" stroke-dasharray="4 3"/>
+<use href="#near" transform="rotate(45)"/><use href="#far" transform="rotate(15)"/>
+<path d="M34-61L79-85H103" stroke="#8b590b" fill="none" stroke-width="2"/>
+<text x="127" y="-79" fill="#895000">30°</text>
+</g>
+<text x="180" y="465" font-size="25"><tspan fill="#ad4406">45°</tspan> − <tspan fill="#00699b">45°</tspan> ＝ 0°</text>
+<text x="540" y="465" font-size="25"><tspan fill="#ad4406">45°</tspan> − <tspan fill="#00699b">15°</tspan> ＝ 30°</text>
+<text x="180" y="498" fill="#00675e">ねじれなし</text>
+<text x="540" y="498" fill="#a24004">30° のねじれ</text>
+<text x="360" y="533" font-weight="normal" font-size="18">破線は回転前の方向。角度は説明用に大きくした例です。</text>
+</g></svg>

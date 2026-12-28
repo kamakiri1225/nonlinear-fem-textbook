@@ -12,11 +12,18 @@ select,button{border:1px solid #b9c9d8;border-radius:7px;background:white;color:
 .stats{padding:6px 9px;justify-content:space-between;color:var(--c);font-weight:bold}svg{width:100%;display:block;max-height:215px}
 footer{font-size:13px;color:#354e63}#hint{margin-top:6px}small{font-size:12px}svg text{fill:#1e3c54;font-size:16px;font-weight:600}
 @media(max-width:510px){main{padding:7px}body,footer{font-size:12px}.stats{gap:3px;padding:4px}.stats span{font-size:11px}nav{gap:4px}button{padding:5px}svg text{font-size:20px}}
-</style><main>
+#view{display:flex;gap:5px;margin-bottom:6px}#view a{color:#26425b;text-decoration:none;padding:5px 9px;border-radius:6px;background:#e3ebf2}#view a.on{color:white;background:#21476b}
+main:not(.track) .tracking,.track #pair,.track .row:first-child,.track #rail,.track #info,.track #hint,.track [data-t="190"]{display:none}
+.track header{float:right;margin-top:-39px}.metrics{display:grid;grid-template-columns:28% 21% 21% 30%;align-items:center;text-align:right;font-size:clamp(11px,2.9vw,14px);padding:3px 6px}
+.metrics :first-child{text-align:left}.cmd{color:#b74303}.real{color:#005fa2}#graphs{background:white;border-radius:7px}#graphs svg{max-height:160px}#graphs text{font-size:17px}
+#timeline{text-align:center}#range{touch-action:pan-y}
+@media(max-width:565px){.track header{float:none;margin:0}.track #loc{padding:3px}#graphs text{font-size:19px}}
+</style><main><div id="view"></div>
 <header><select id="pair" aria-label="比較 / Comparison"></select><select id="loc" aria-label="固定端からの距離 / Distance"></select></header>
 <div id="rail"></div><footer id="info"></footer>
 <div id="rows"></div>
-<nav><button id="go"></button><button id="reset">↺ 0</button><button data-t="90">90 ms</button><button data-t="110">110 ms</button><button data-t="190">190 ms</button><span id="clock"></span></nav>
+<section class="tracking"><div id="headings" class="metrics"></div><div id="graphs"></div><div id="timeline"></div></section>
+<nav><button class="tracking" id="zoom"></button><button id="go"></button><button id="reset">↺ 0</button><button data-t="90">90 ms</button><button data-t="110">110 ms</button><button data-t="190">190 ms</button><span id="clock"></span></nav>
 <input type="range" min="0" max="800" step="1" value="0" id="range" aria-label="時刻 / Time">
 <footer id="phase"></footer><div id="hint"></div></main>
 <script>
@@ -55,9 +62,58 @@ return '<div class="row" style="--c:'+c+'"><div class="stats"><b id="name'+i+'">
 '<text id="read'+i+'" x="513" y="174" text-anchor="middle" style="fill:'+c+';font-size:24px"></text>'+
 '<text id="pos'+i+'" x="513" y="204" text-anchor="middle"></text></svg></div>'}
 $('rows').innerHTML=stage(0,'#bb4c16')+stage(1,'#0068ad');
+const trackMode=!location.search.includes('compare');
+let zoom=false, dots=[];
+function plot(){
+ const data=D[$('loc').selectedIndex].runs[1].y;
+ const a=zoom?360:0,b=zoom?480:800;
+ const x=k=>62+516*(k-a)/(b-a);
+ const pos=r=>10+r[0]/1000;
+ dots=[];
+ $('graphs').innerHTML=[0,1].map(i=>{
+   const values=data.slice(a,b+1).map(r=>i?r[4]:pos(r));
+   const lo=Math.min(...values,i?(zoom?-12:-20):(zoom?9.975:0));
+   const hi=Math.max(...values,i?(zoom?12:220):(zoom?10.025:10.5));
+   const y=v=>116-102*(v-lo)/(hi-lo);
+   const levels=i?(zoom?[-10,0,10]:[0,100,200]):(zoom?[9.98,10,10.02]:[0,5,10]);
+   const v=[r=>r[5+i],i?r=>r[4]:pos];
+   let html='<svg viewBox="0 0 600 154" role="img" aria-label="'+(i?tr('速度','Speed'):tr('位置','Position'))+'">';
+   for(const l of levels)html+='<path d="M62 '+y(l)+'h516" stroke="#ccd8df"/><text x="55" text-anchor="end" y="'+(y(l)+6)+'">'+l+'</text>';
+   for(const ms of zoom?[90,95,100,105,110,115,120]:[0,40,90,140,200]){
+    const u=x(ms*4);
+    html+='<path d="M'+u+' 12V119" stroke="'+(ms===90?'#ad5c03':'#dae4eb')+'" stroke-dasharray="4 3"/><text x="'+u+'" y="141" text-anchor="middle">'+ms+'</text>';
+   }
+   for(const j of [1,0]){
+    const path=data.slice(a,b+1).map((r,k)=>x(k+a).toFixed(2)+','+y(v[j](r)).toFixed(2)).join(' ');
+    html+='<polyline points="'+path+'" fill="none" stroke="'+(j?'#0064ac':'#bc4904')+'" stroke-width="'+(j?4:3)+'" '+(j?'':'stroke-dasharray="9 6"')+'/>';
+   }
+   html+='<line id="time'+i+'" y1="7" y2="119" stroke="#263951" stroke-width="2"/><circle id="target'+i+'" r="7" fill="white" stroke="#bc4904" stroke-width="3"/><circle id="actual'+i+'" r="4" fill="#0064ac"/>';
+   dots.push(k=>{
+     const row=data[k],u=x(k);
+     const line=$('time'+i);line.setAttribute('x1',u);line.setAttribute('x2',u);
+     ['target','actual'].forEach((t,j)=>{
+       const pt=$(t+i);pt.setAttribute('cx',u);pt.setAttribute('cy',y(v[j](row)));
+       $('n'+i+j).textContent=v[j](row).toFixed(i?2:4)
+     });
+     $('diff'+i).textContent=((v[1](row)-v[0](row))*(i?1:1000)).toFixed(2)+(i?' mm/s':' µm');
+   });
+   return '<div class="metrics"><b>'+(i?tr('速度','Speed')+' [mm/s]':tr('移動量','Travel')+' [mm]')+'</b><b class="cmd" id="n'+i+'0"></b><b class="real" id="n'+i+'1"></b><span id="diff'+i+'"></span></div>'+html+'</svg>'
+ }).join('');
+ $('zoom').textContent=zoom?tr('全体に戻る','Full move'):tr('停止後を拡大','Zoom after stop');
+ $('range').min=a;$('range').max=b;
+ frame=Math.max(a,Math.min(b,frame));
+}
+$('view').innerHTML='<a href="?'+(en?'en&':'')+'track" class="'+(trackMode?'on':'')+'">'+tr('指令とテーブル','Command vs table')+'</a><a href="?'+(en?'en&':'')+'compare" class="'+(trackMode?'':'on')+'">'+tr('ノッチの比較','Compare notches')+'</a>';
+if(trackMode){
+ document.querySelector('main').classList.add('track');
+ $('timeline').textContent=tr('横軸は移動開始からの時間 [ms]','Time from start [ms]');
+ $('headings').innerHTML='<b>'+tr('同じ時刻','At cursor')+'</b><b class="cmd">'+tr('┄ 指令','┄ Cmd')+'</b><b class="real">'+tr('━ 計算値','━ Model')+'</b><b>'+tr('計算値 − 指令','Model − cmd')+'</b>';
+ $('zoom').onclick=()=>{zoom=!zoom;play(false);if(zoom && (frame<360||frame>=480))frame=360;plot();draw()};
+}
 let frame=0,active=false,prev=0,raf;
 function draw(){
  const d=D[$('loc').selectedIndex], p=$('pair').selectedIndex, k=Math.round(frame);
+ if(trackMode)dots.forEach(update=>update(k));
  $('clock').textContent=(k/4).toFixed(2)+' ms';
  $('range').value=k;
  pairs[p].forEach((j,i)=>{
@@ -82,19 +138,24 @@ function setup(){
  const r=d.runs[j];$('name'+i).textContent=names[j];
  $('stat'+i).textContent=[tr('回転速度の最大絶対値 ','Peak speed ')+r.rpm+' rpm',tr('最大ずれ ','Peak error ')+r.peak+' µm',tr('±10 µm に整定 ','Settles at ')+r.settle+' ms'][p];
  });
+ if(trackMode){
+   plot();
+   $('name1').textContent=tr('536 Hz ノッチ','536 Hz notch');
+   $('stat1').textContent=tr('右図は目標 10 mm からのずれ','Inset: error from 10 mm')
+ }
  $('hint').textContent=[tr('110〜200 ms の回転速度を比較します。190 ms で止め、スライダーを少しずつ動かすと回転方向の反転が分かります。','Compare peak absolute rpm at 110–200 ms. Step near 190 ms to see the motor reverse.'),tr('110〜200 ms の最大ずれを比較します。低い周波数のノッチを加えると、加工物の目印が長く揺れます。','Peak absolute error at 110–200 ms. The extra notch prolongs oscillation.'),tr('開始から緑の帯に入って200 msまで出なくなる時刻を比較します。下の指令は98.86 msまで続きます。','Time from start to staying inside the band through 200 ms. Lower command ends at 98.86 ms.')][p];draw()
 }
 function play(on){
  cancelAnimationFrame(raf);active=on;prev=0;
  $('go').textContent=on?tr('一時停止','Pause'):tr('▶ 再生','▶ Play');
- if(on){if(frame>=800)frame=0;raf=requestAnimationFrame(tick)}
+ if(on){if(frame>=+$("range").max)frame=+$("range").min;raf=requestAnimationFrame(tick)}
 }
 function tick(now){
- if(prev)frame=Math.min(800,frame+Math.min(now-prev,60)*(frame<340?.12:.035));
- prev=now;draw();if(frame>=800)play(false);else raf=requestAnimationFrame(tick)
+ if(prev)frame=Math.min(+$("range").max,frame+Math.min(now-prev,60)*(zoom?.018:frame<340?.12:.035));
+ prev=now;draw();if(frame>=+$("range").max)play(false);else raf=requestAnimationFrame(tick)
 }
 $('go').onclick=()=>play(!active);
-function jump(k){play(false);frame=k;draw()}
+function jump(k){play(false);if(zoom && k<360){zoom=false;plot()}frame=k;draw()}
 $('reset').onclick=()=>jump(0);
 $('range').oninput=()=>jump(+$('range').value);
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>jump(+b.dataset.t*4));
