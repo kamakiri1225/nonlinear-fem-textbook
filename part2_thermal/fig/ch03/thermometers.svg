@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 383" role="img" aria-label="温度計の配置案。タンク中央線に三点と温調器の前後に二点、温調器系統に流量計を置く">
+<rect width="720" height="383" rx="12" fill="#edf5fa"/>
+<g font-family="Meiryo,sans-serif" font-size="22" fill="#17364e" text-anchor="middle" font-weight="bold">
+<text x="360" y="36">測定位置の例（上から見た図）</text>
+<rect x="38" y="98" width="408" height="226" fill="#d2edf8" stroke="#2a5976" stroke-width="4"/>
+<text x="242" y="80">長さ 900 mm</text>
+<text x="242" y="144">底から 80 mm の高さ</text>
+<path d="M38 211H446" stroke="#528099" stroke-dasharray="6 4" stroke-width="2"/>
+<path d="M446 124H607V294H446m14-8-14 8 14 8M484 116l14 8-14 8" stroke="#006399" stroke-width="5" fill="none"/>
+<rect x="541" y="180" width="131" height="56" rx="5" fill="#005d93"/>
+<text x="607" y="216" fill="white">温調器 C</text>
+<g fill="#bd4000" stroke="white" stroke-width="3">
+<circle cx="140" cy="211" r="10"/><circle cx="242" cy="211" r="10"/><circle cx="344" cy="211" r="10"/>
+<circle cx="538" cy="124" r="10"/><circle cx="538" cy="294" r="10"/>
+</g>
+<text x="140" y="254">左</text><text x="242" y="254">中央</text><text x="344" y="254">右</text>
+<text x="242" y="300" font-size="19">左端から 225、450、675 mm</text>
+<text x="530" y="95">入口</text><text x="538" y="332">出口</text>
+<rect x="590" y="131" width="34" height="34" fill="white" stroke="#006399" stroke-width="3"/>
+<text x="655" y="118" font-size="18">流量計</text>
+<text x="243" y="362" fill="#a03800">● 温度計　計 5 点 ＋ 室温</text>
+</g></svg>
