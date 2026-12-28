@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 602" role="img" aria-label="電源と調整基板でシートヒーターに電力を供給。実験では底板を介して水を加熱し、計算では水に直接15 Wを与える。">
+<rect width="660" height="602" rx="17" fill="#f1f6fa"/>
+<g font-family="Meiryo,sans-serif" font-size="22" fill="#173649" font-weight="bold">
+<text x="23" y="38">① 電気を熱に変える</text>
+<g text-anchor="middle">
+<rect x="20" y="62" width="110" height="86" rx="9" fill="#d8e5ed"/>
+<text x="75" y="112">電源</text>
+<path d="M130 95H171M130 115H171M338 95H390M338 115H390" stroke="#bd3c36" stroke-width="5"/>
+<path d="M130 115H171M338 115H390" stroke="#304355" stroke-width="5"/>
+<rect x="171" y="62" width="167" height="86" rx="9" fill="#992d39"/>
+<circle cx="254" cy="89" r="20" fill="#243444" stroke="#fff" stroke-width="2"/><path d="M254 89l10 -12" stroke="white" stroke-width="4"/>
+<text x="254" y="137" fill="white" font-size="19">調整基板</text>
+<rect x="390" y="55" width="246" height="100" rx="8" fill="#f49b57"/>
+<path d="M390 95H405V68H620V85H423V103H620V120H405V115H390" fill="none" stroke="#983f1d" stroke-width="4"/>
+<text x="513" y="146" font-size="19">シートヒーター</text>
+<text x="330" y="186" font-size="19">50 × 100 mm　定格 12 V・15 W（発熱部は模式図）</text>
+</g>
+<path d="M22 205H638M22 441H638" stroke="#b3c8d6"/>
+<text x="23" y="240">② 実験では、桶の底から水を温める</text>
+<path d="M47 260V376H386V260" fill="none" stroke="#627b90" stroke-width="12"/>
+<path d="M53 286H380V370H53Z" fill="#a9def5"/>
+<rect x="109" y="383" width="215" height="25" rx="4" fill="#ed762a"/>
+<path d="M140 394V338M216 394V338M292 394V338" stroke="#bb4315" stroke-width="7"/>
+<path d="M127 342l13 -20 13 20M203 342l13 -20 13 20M279 342l13 -20 13 20" fill="#bb4315"/>
+<text x="217" y="312" text-anchor="middle" font-size="20">水 288 mL</text>
+<path d="M343 376H422M324 396H422" stroke="#455e70" stroke-width="2"/>
+<text x="432" y="374" font-size="19">底板 0.5 mm</text><text x="432" y="409" font-size="19" fill="#a94116">シートヒーター</text>
+<text x="423" y="303" fill="#a94116" font-size="20">↑ 熱の流れ</text>
+<text x="23" y="478">③ 1D モデルでは、水に直接 15 W を入れる</text>
+<rect x="24" y="500" width="232" height="80" rx="10" fill="#ffdfbf"/><rect x="402" y="500" width="232" height="80" rx="10" fill="#bce4f9"/>
+<path d="M256 548H382" stroke="#b94410" stroke-width="6"/><path d="M402 548l-22 -12v24Z" fill="#b94410"/>
+<g text-anchor="middle"><text x="140" y="532">一定の熱源</text><text x="140" y="563" font-size="19">fixedHeatFlow</text><text x="328" y="535" fill="#a94116">15 W</text><text x="518" y="532">桶の水</text><text x="518" y="563" font-size="19">cup.heatPort</text></g></g></svg>
