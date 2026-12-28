@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-labelledby="title">
+<title id="title">ねじれの固有値解析に使う鋼製の軸。テーブルなし、両端自由。寸法は mm。長さは模式図。</title>
+<defs>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#6594b1"/><stop offset=".29" stop-color="#e0f2fc"/><stop offset=".8" stop-color="#6698ba"/><stop offset="1" stop-color="#3c6f92"/></linearGradient>
+</defs>
+<rect width="920" height="300" rx="12" fill="#f1f6fa"/>
+<g font-family="Meiryo,sans-serif" text-anchor="middle" fill="#13344c" font-weight="bold" font-size="24">
+<text x="460" y="39">鋼製・両端自由・テーブルなし　<tspan font-size="18">寸法 mm（長さは模式図）</tspan></text>
+<text x="145" y="90">回転子</text><text x="336" y="90" fill="#9f3d11">軸継手の代用</text><text x="649" y="90">ボールねじの代用</text>
+<g fill="url(#steel)" stroke="#214f6b" stroke-width="2.5"><rect x="60" y="112" width="170" height="112"/><rect x="230" y="159" width="212" height="18" fill="#f6ad68" stroke="#a84617"/><rect x="442" y="146" width="415" height="44"/></g>
+<path d="M36 168H884" stroke="#244964" stroke-dasharray="18 5 3 5" stroke-width="1.6"/>
+<path d="M60 239H857M60 229V248M230 229V248M442 229V248M857 229V248" stroke="#46667d" stroke-width="2"/>
+<text x="145" y="276">Ø80 × 48</text><text x="336" y="276" fill="#9f3d11">Ø13.26 × 40</text><text x="649" y="276">Ø32 × 800</text>
+</g></svg>

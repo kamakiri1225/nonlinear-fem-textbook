@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 436" role="img" aria-labelledby="title">
+<title id="title">目印から工具中心までのずれと、モーターの回転から見込む位置までの差</title>
+<rect width="940" height="436" rx="16" fill="#f2f6fa"/>
+<g font-family="Meiryo, sans-serif" font-size="24" text-anchor="middle" fill="#16354b">
+<text x="165" y="44">モーターの回転から</text><text x="165" y="78">求めた位置</text>
+<text x="480" y="44">加工物の目印</text><text x="782" y="44">工具の中心</text>
+<path d="M734 59h96v36l-33 20v26l-15 13-15-13v-26l-33-20Z" fill="#354e65"/>
+<path d="M292 127h179l9 15 9-15h167v53H292Z" fill="#9eb5c5"/>
+<rect x="262" y="180" width="424" height="20" fill="#376680"/>
+<circle cx="94" cy="169" r="42" fill="#234963"/><path d="M94 169l18-30" stroke="white" stroke-width="7"/>
+<path d="M136 169h124" stroke="#708ba1" stroke-width="14"/>
+<path d="M165 90v266M782 156v115" stroke="#456071" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M480 55v301" stroke="#16354b" stroke-width="3"/>
+<g fill="#b34419"><path d="M480 264l19-9v7h264v-7l19 9-19 9v-7H499v7Z"/><text x="631" y="245" font-weight="bold">① 位置決めのずれ</text></g>
+<g fill="#006c70"><path d="M165 349l19-9v7h277v-7l19 9-19 9v-7H184v7Z"/><text x="322" y="328" font-weight="bold">② 駆動系の変形</text></g>
+<text x="470" y="410" font-size="21">模式図　軸継手のねじれと、ねじの伸び縮みが ② に含まれます。</text>
+</g></svg>
