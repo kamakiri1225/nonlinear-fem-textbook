@@ -1,7 +1,7 @@
 {
  "repo": "nonlinear-fem-textbook",
- "ja": "Python と FrontISTR で学ぶ CAE の教科書",
- "en": "A CAE Textbook with Python and FrontISTR",
+ "ja": "手を動かして学ぶ ものづくりの CAE 教科書",
+ "en": "Hands-On CAE for Design and Manufacturing",
  "parts": {
   "1": {
    "en": "Structural Analysis",

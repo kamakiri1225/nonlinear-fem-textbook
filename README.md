@@ -1,8 +1,8 @@
-# Python と FrontISTR で学ぶ CAE の教科書
+# 手を動かして学ぶ ものづくりの CAE 教科書
 
 **[ブラウザで読む](https://kamakiri1225.github.io/nonlinear-fem-textbook/)**（数式と図が見やすいのはこちらです）　**[Read in English](https://kamakiri1225.github.io/nonlinear-fem-textbook/en/)**
 
-棚板のたわみから始めて、熱、振動、非線形、データ同化、トポロジー最適化まで、順番に進む教科書です。どの章も、現象の図 → 式 → 手計算 → Python → 答え合わせ、の順に進みます。
+棚板のたわみから始めて、熱、振動、非線形、データ同化、トポロジー最適化まで、順番に進む教科書です。どの章も、現象の図 → 式 → 手計算 → Python → 答え合わせ、の順に進みます。プログラムは Python で作り、オープンソースの構造解析ソフト FrontISTR で答え合わせをします。
 
 **はじめての人は、[学習計画](https://kamakiri1225.github.io/nonlinear-fem-textbook/plan/)の順に読んでください。** 1 日 1 時間、13 週間の計画と、毎日の英文があります。目的が決まっている人は、下の表から始められます。
 
