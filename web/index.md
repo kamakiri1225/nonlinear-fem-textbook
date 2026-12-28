@@ -6,7 +6,16 @@ hide: [toc]
 
 棚板のたわみから始めて、熱、振動、非線形、データ同化、トポロジー最適化まで、順番に進む教科書です。プログラムを Python で自分で作り、オープンソースの構造解析ソフト FrontISTR で答え合わせをします。
 
-![工作機械の主軸が温まり、形が変わるアニメ](part2/fig/ch07/P2_暖機のアニメ.gif)
+<div class="cae-overview">
+  <div><img src="assets/cae/stress.svg" alt="引張りを受ける穴あき板の応力分布" width="320" height="170"><strong>構造解析</strong><span>穴のどこに応力が集中する？</span></div>
+  <div><img src="assets/cae/heat.svg" alt="放熱フィンの温度分布" width="320" height="170"><strong>熱解析</strong><span>放熱フィンのどこが熱い？</span></div>
+  <div><img src="assets/cae/warp.svg" alt="貼り合わせた板の加熱前後の形" width="320" height="170"><strong>熱構造解析</strong><span>熱で板はどれだけ反る？</span></div>
+  <div><img src="assets/cae/flow.svg" alt="翼を回り込む空気の流線" width="320" height="170"><strong>流体解析</strong><span>翼の周りで流れが速いのは？</span></div>
+  <div><img src="assets/cae/impact.svg" alt="壁に衝突して折り畳まれる薄肉の筒" width="320" height="170"><strong>衝突解析</strong><span>衝撃で筒はどうつぶれる？</span></div>
+  <div><img src="assets/cae/magnet.svg" alt="コイルの内外を通る磁力線" width="320" height="170"><strong>電磁解析</strong><span>コイルの磁場はどこが強い？</span></div>
+</div>
+
+図は、CAEで調べられる現象の例を示す模式図です。この教科書では、まず棚板を例に、荷重と支え方からたわみを求めます。
 
 **必要な知識**は、大学 1 年の微分・積分と行列です。どの章も、現象の図、式、手計算、Python、FrontISTR との比較の順に進みます。
 

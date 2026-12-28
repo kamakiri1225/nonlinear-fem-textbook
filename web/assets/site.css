@@ -49,3 +49,11 @@
 .plan .goal { font-weight: 700; }
 .plan .en button { margin-right: .3rem; cursor: pointer; }
 .plan .tr { opacity: .8; font-size: .92em; }
+
+/* CAE overview */
+.cae-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem .7rem;margin:1rem 0 .6rem;padding:1rem .5rem;background:#f4f8fc;color:#152f50;border-radius:10px;text-align:center}
+.cae-overview img{display:block;width:100%;height:auto;background:transparent!important;margin:0 auto .35rem}
+.cae-overview strong,.cae-overview span{display:block;line-height:1.5}
+.cae-overview strong{font-size:1em}
+.cae-overview span{color:#3c556e;font-size:.85em;margin-top:.18rem;text-wrap:balance}
+@media(max-width:620px){.cae-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .45rem;font-size:14px}}

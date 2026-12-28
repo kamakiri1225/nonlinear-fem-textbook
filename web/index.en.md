@@ -6,7 +6,16 @@ hide: [toc]
 
 This textbook goes step by step from structures to heat, vibration, nonlinear problems, and data assimilation. You write your own programs in Python, and check the answers with FrontISTR, an open-source structural analysis program.
 
-![A rubber sheet with a hole, stretched to twice its length](part4/fig/ch04/P2_穴あきゴム板_FrontISTR.gif)
+<div class="cae-overview">
+  <div><img src="assets/cae/stress.svg" alt="Stress in a plate under tension" width="320" height="170"><strong>Structural analysis</strong><span>Where does stress concentrate?</span></div>
+  <div><img src="assets/cae/heat.svg" alt="Temperature across cooling fins" width="320" height="170"><strong>Heat transfer</strong><span>Where is the heat sink hottest?</span></div>
+  <div><img src="assets/cae/warp.svg" alt="Bonded strip before and after heating" width="320" height="170"><strong>Thermal stress</strong><span>How far does a heated strip bend?</span></div>
+  <div><img src="assets/cae/flow.svg" alt="Streamlines around an airfoil" width="320" height="170"><strong>Fluid dynamics</strong><span>Where does air speed up?</span></div>
+  <div><img src="assets/cae/impact.svg" alt="Thin tube folding against a wall" width="320" height="170"><strong>Crash analysis</strong><span>How does a tube collapse on impact?</span></div>
+  <div><img src="assets/cae/magnet.svg" alt="Magnetic field lines around a coil" width="320" height="170"><strong>Electromagnetics</strong><span>Where is the magnetic field strongest?</span></div>
+</div>
+
+These illustrations show examples of CAE applications. The first exercise in this book is to predict how far a shelf bends under the weight of books.
 
 **What you need to know**: first-year university calculus and matrices. Every chapter follows the same order: a picture of the phenomenon, the equations, a hand calculation, Python, and a comparison with FrontISTR.
 
