@@ -111,6 +111,10 @@
     "Introduction to Data Assimilation",
     "If we measure the temperature at 1 place, can we also know it at other places?"
    ],
+   "1": [
+    "What Is Data Assimilation? Optimal Interpolation (OI)",
+    "When calculation and measurement disagree, which should we trust?"
+   ],
    "2": [
     "The Kalman Filter",
     "If we keep reading the thermometer, how accurate does the estimate become?"
@@ -126,6 +130,18 @@
    "5": [
     "Localization",
     "With only a few runs, can we avoid moving distant points by mistake?"
+   ],
+   "6": [
+    "Three-Dimensional Variational Data Assimilation (3DVar)",
+    "What do we gain by solving a minimization problem?"
+   ],
+   "7": [
+    "Four-Dimensional Variational Data Assimilation (4DVar)",
+    "Can we recover the initial temperature from later measurements?"
+   ],
+   "8": [
+    "Choosing a Method and Examples of Its Use",
+    "Which methods do people use in weather forecasting and in equipment?"
    ]
   },
   "6": {

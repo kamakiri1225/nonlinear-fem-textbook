@@ -17,9 +17,11 @@ def four():
 
 
 def size():
-    ns = [3, 5, 10, 20, 50, 100, 300]; v = np.array([twin(n) for n in ns]); fig, axs = plt.subplots(2, 1, figsize=(8, 10), layout="constrained", sharex=True); ax = axs[0]; k = kf_sd()
-    ax.axhline(k, color="k", lw=2.5, ls="--"); ax.text(330, k - .012, "カルマンフィルタの予想", ha="right", va="top"); ax.plot(ns, v[:, 0], "o-", color=OR, ms=11, label="実際の誤差"); ax.plot(ns, v[:, 1], "s-", color=BL, ms=10, label="メンバーの散らばりから予想した誤差"); ax.set(ylim=(.68, 1.09), yticks=(.7, .8, .9, 1.), ylabel="誤差 [℃]"); ax.legend(frameon=False, loc="upper right"); ax.set_title("本数が少ないと、誤差を小さく予想しすぎる", weight="bold", size=20, loc="left")
-    rng = np.random.default_rng(0); c = [np.std([np.corrcoef(rng.normal(size=(n, 2)).T)[0, 1] for _ in range(4000)]) for n in ns]; ax = axs[1]; ax.plot(ns, c, "o-", color=RED, ms=11); ax.set(xscale="log", ylim=(0, .8), xlabel="メンバーの数（目盛りは対数）", ylabel="見せかけの相関の標準偏差"); ax.set_xticks(ns, ns); ax.minorticks_off(); ax.set_title("無関係な 2 点にも、偶然の相関が出る", weight="bold", size=20, loc="left"); save(fig, OUT / "size.png"); print("本数", ns, "\n", v.T.round(3), "\n相関", np.round(c, 3), "KF", k)
+    ns = [3, 5, 10, 20, 50, 100, 300]; v = np.array([twin(n) for n in ns]); k = kf_sd()
+    def ticks(ax): ax.set_xscale("log"); ax.set_xlabel("メンバーの数（目盛りは対数）"); ax.set_xticks(ns, ns); ax.minorticks_off()
+    fig, ax = plt.subplots(figsize=(8, 5.8), layout="constrained")
+    ax.axhline(k, color="k", lw=2.5, ls="--"); ax.text(330, k - .012, "カルマンフィルタの予想", ha="right", va="top"); ax.plot(ns, v[:, 0], "o-", color=OR, ms=11, label="実際の誤差"); ax.plot(ns, v[:, 1], "s-", color=BL, ms=10, label="メンバーの散らばりから予想した誤差"); ax.set(ylim=(.68, 1.09), yticks=(.7, .8, .9, 1.), ylabel="誤差 [℃]"); ax.legend(frameon=False, loc="upper right"); ax.set_title("実際の誤差と、散らばりから予想した誤差", weight="bold", size=20, loc="left"); ticks(ax); save(fig, OUT / "size.png")
+    rng = np.random.default_rng(0); c = [np.std([np.corrcoef(rng.normal(size=(n, 2)).T)[0, 1] for _ in range(4000)]) for n in ns]; fig, ax = plt.subplots(figsize=(8, 5.6), layout="constrained"); ax.plot(ns, c, "o-", color=RED, ms=11); ax.set(ylim=(0, .8), ylabel="見せかけの相関の標準偏差"); ticks(ax); ax.set_title("無関係な 2 点に出る、偶然の相関", weight="bold", size=20, loc="left"); save(fig, OUT / "size_corr.png"); print("本数", ns, "\n", v.T.round(3), "\n相関", np.round(c, 3), "KF", k)
 
 
 def cloud():

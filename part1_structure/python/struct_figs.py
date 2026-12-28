@@ -52,9 +52,11 @@ def c4():
 def c7():
     d = load(7)["B"]; fig, ax, p = fg(7, "01_ボルトの位置", figsize=(8.6, 4.6)); ax.plot(d[:, 0], d[:, 1], "o-", color=BL, ms=10); ax.set(xlabel="立てた板の外側からボルトまでの距離 [mm]", ylabel="軸の動き [µm]", xlim=(0, 40), ylim=(0, 95), title="座金の所を固定、床なし、50 N で押す"); [ax.text(a, b + 5, f"{b:.0f}", ha="center", fontsize=19) for a, b in d]; save(fig, p)
 def c8():
-    d = load(8); fig, ax, p = fg(8, "01_細かくしたとき", 2, 1, figsize=(8.6, 8), sharex=True)
-    for k, c, n in (("sharp", OR, "直角の角"), ("round", BL, "丸い角（半径 3 mm）")): a = d[k]; m = 3 / a[:, 0]; ax[0].plot(m, a[:, 2], "o-", color=c, label=n, ms=9); ax[1].plot(m, a[:, 3], "o-", color=c, ms=9)
-    ax[0].set(ylabel="軸の動き [µm]", ylim=(0, 75), title="動き：どちらも落ち着く"); ax[1].set(ylabel="角の応力 [MPa]", ylim=(0, 95), xlabel="厚さ 3 mm を何個に分けたか", title="応力：直角の角は、上がり続ける", xlim=(0, 33)); ax[0].legend(frameon=False, loc="lower right"); save(fig, p)
+    d = load(8)      # 動きと応力は、本文の別の節で見せるので、図を分ける
+    for name, i, y, top, title in (("01_細かくしたとき", 2, "軸の動き [µm]", 75, "要素の細かさと、軸の動き"), ("01_2_角の応力", 3, "角の応力 [MPa]", 95, "要素の細かさと、内側の角の応力")):
+        fig, ax, p = fg(8, name, figsize=(8.6, 4.8))
+        for k, c, n in (("sharp", OR, "直角の角"), ("round", BL, "丸い角（半径 3 mm）")): a = d[k]; ax.plot(3 / a[:, 0], a[:, i], "o-", color=c, label=n, ms=9)
+        ax.set(ylabel=y, ylim=(0, top), xlim=(0, 33), xlabel="厚さ 3 mm を何個に分けたか", title=title); ax.legend(frameon=False, loc="lower right" if i == 2 else "upper left"); save(fig, p)
 def c9():
     fig, ax, p = pic(9, "M1_紙を引く実験", 100, 52, (9, 4.9))
     for x, n in ((17, "切り込み 6 mm"), (50, "丸い穴 6 mm"), (83, "穴なし、幅 10 mm")):

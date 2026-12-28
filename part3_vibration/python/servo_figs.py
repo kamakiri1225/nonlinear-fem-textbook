@@ -25,9 +25,12 @@ def c7():
     fig, ax = plt.subplots(figsize=(8.6, 5), layout="constrained")
     for k, c in ((40, GR), (75, BL), (150, OR), (300, RD)): r = d[f"step{k}"]; ax.plot(r[0] * 1e3, r[1] * 100, color=c, label=f"$K_p$ = {k}")
     ax.axhline(100, color=GY, lw=1.5, ls="--"); ax.set(xlabel="時間 [ms]", ylabel="目標に対する割合 [%]", xlim=(0, 100), ylim=(0, 128)); ax.legend(frameon=False, loc="lower right"); save(fig, out(7, "03_位置のゲイン.png"))
-    fig, ax = plt.subplots(2, 1, figsize=(8.6, 8), sharex=True, layout="constrained"); t = d["cmdt"] * 1e3; 
-    for n, c, l in (("a", OR, "$K_p$ = 40"), ("b", GR, "$K_p$ = 75"), ("d", BL, "$K_p$ = 40、速さとトルクの先回り")): y = d["mv" + n][3] * 1e3; ax[0].plot(t, y, color=c, label=l); ax[1].plot(t, d["cmd"] - y, color=c)
-    ax[0].plot(t, d["cmd"], "--", color="k", lw=2, label="指令"); ax[0].set(ylabel="テーブルの位置 [mm]", ylim=(0, 10.8)); ax[0].legend(frameon=False, loc="lower right", fontsize=15, borderaxespad=0); ax[1].set(xlabel="時間 [ms]", ylabel="指令からの遅れ [mm]", xlim=(0, 250), ylim=(-.3, 4.4)); save(fig, out(7, "04_指令からの遅れ.png"))
+    t = d["cmdt"] * 1e3
+    for name, ks in (("04_指令からの遅れ", "ab"), ("04_2_先回り", "acd")):
+        fig, ax = plt.subplots(2, 1, figsize=(8.6, 8), sharex=True, layout="constrained")
+        for n, c, l in (("a", OR, "$K_p$ = 40"), ("b", GR, "$K_p$ = 75"), ("c", GR, "$K_p$ = 40、速さだけ先回り"), ("d", BL, "$K_p$ = 40、速さとトルクの先回り")):
+            if n in ks: y = d["mv" + n][3] * 1e3; ax[0].plot(t, y, color=c, label=l); ax[1].plot(t, d["cmd"] - y, color=c)
+        ax[0].plot(t, d["cmd"], "--", color="k", lw=2, label="指令"); ax[0].set(ylabel="テーブルの位置 [mm]", ylim=(0, 10.8)); ax[0].legend(frameon=False, loc="lower right", fontsize=15, borderaxespad=0); ax[1].set(xlabel="時間 [ms]", ylabel="指令からの遅れ [mm]", xlim=(0, 250), ylim=(-.6, 4.4)); save(fig, out(7, name + ".png"))
     fig, ax = plt.subplots(figsize=(8.6, 5), layout="constrained")
     for n, c, l in (("p", OR, "積分なし"), ("i", BL, "積分あり")): r = d["F" + n]; t = r[0] * 1e3 - 20; ax.plot(t, r[3] * 1e6, color=c, label=l + "：テーブル"); ax.plot(t, r[1] * MM * 1e3, "--", color=c, lw=2, label=l + "：モーター側")
     ax.set(xlabel="力をかけてからの時間 [ms]", ylabel="押されて動いた量 [µm]", xlim=(-10, 200), ylim=(-98, 62)); ax.legend(frameon=False, ncols=2, loc="upper center", fontsize=16, columnspacing=1); save(fig, out(7, "05_削る力で押す.png"))

@@ -43,7 +43,7 @@ for k in R:
 for m in (2, 4, 8):
     X, C, fix, load, top = run2("round", m); u, r, s, mi = static(f"08{m // 2}_profile_round", X, C, E, nu, fix, load, "plane_strain", W); p = (s[:, 0] + s[:, 1]) / 2 + np.hypot((s[:, 0] - s[:, 1]) / 2, s[:, 2 if s.shape[1] < 6 else 3]); print("FrontISTR", m, f"動き {-u[top, 0].mean() * 1e3:.3f}  応力 {p[X[:, 0] < 20].max():.2f}", s.shape)
 print("細長い要素と曲げ：3 mm の板の片持ち（長さ 30）"); th = F * 30**3 / (3 * E * W * t**3 / 12)
-for nx, ny in ((10, 1), (30, 1), (30, 2), (30, 4), (60, 4), (120, 8)):
+for nx, ny in ((10, 1), (10, 8), (120, 1), (30, 1), (30, 2), (30, 4), (60, 4), (120, 8)):
     X, C = grid(np.linspace(0, 30, nx + 1), np.linspace(0, 3, ny + 1)); fix = {(i, k): 0. for i in np.where(X[:, 0] == 0)[0] for k in (0, 1)}; e = np.where(X[:, 0] == 30)[0]; ld = {(i, 1): F / len(e) for i in e}; u, _ = solve(X, C, fix, ld, fem2d.d_matrix(E, nu, "plane_stress"), W); print(nx, ny, f"理論の {u[e, 1].mean() / th * 100:.1f} %")
 np.savez(ROOT / "results/ch08/calc.npz", sharp=R["sharp"], round=R["round"])
 for (k, m), (X, C, u, p) in keep.items():
