@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -70 800 875" role="img" aria-label="OpenModelica の熱回路。元モデルの配置と接続線を使い、部品記号を日本語に置き換えた図。"><rect y="-70" width="800" height="875" rx="16" fill="#f4f8fc"/><g font-family="Meiryo,sans-serif" text-anchor="middle" fill="#163650">
+<text x="400" y="-34" fill="#163650" font-size="27" font-weight="bold">OpenModelica ｜ 桶の熱回路</text>
+<text x="199" y="0" fill="#ad331b" font-size="21" font-weight="bold">赤線　熱のやり取り</text>
+<text x="565" y="0" fill="#154bb0" font-size="21" font-weight="bold">青線　面積を掛けた値 Gc</text>
+<polyline points="641.0,316.0 563.0,316.0 563.0,160.0 453.8,160.0 453.8,160.0" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="451.2,56.0 430.4,56.0 430.4,134.0 425.2,134.0" fill="none" stroke="#154bb0" stroke-width="4"/>
+<polyline points="105.39999999999998,258.8 253.59999999999997,258.8 253.59999999999997,160.0 401.79999999999995,160.0" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="375.79999999999995,388.8 375.79999999999995,451.20000000000005 427.79999999999995,451.20000000000005" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="334.2,451.20000000000005 375.79999999999995,451.20000000000005 375.79999999999995,388.8 375.79999999999995,388.8" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="282.2,451.20000000000005 219.8,451.20000000000005" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="282.2,451.20000000000005 245.8,451.20000000000005 245.8,565.6 219.8,565.6" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="531.8,456.4 479.8,456.4 479.8,451.20000000000005" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="217.2,664.4000000000001 191.2,664.4000000000001 191.2,591.6 191.2,591.6" fill="none" stroke="#154bb0" stroke-width="4"/>
+<polyline points="167.8,565.6 105.39999999999998,565.6 105.39999999999998,258.8" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="167.8,451.20000000000005 105.39999999999998,451.20000000000005 105.39999999999998,258.8" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="583.8,456.4 635.8,456.4 635.8,316.0 641.0,316.0" fill="none" stroke="#ad331b" stroke-width="4"/>
+<polyline points="557.8,518.8 557.8,482.4" fill="none" stroke="#154bb0" stroke-width="4"/>
+<polyline points="222.39999999999998,352.4 209.39999999999998,352.4 209.39999999999998,347.2 186.0,347.2 186.0,420.0 191.2,420.0 191.2,425.20000000000005" fill="none" stroke="#154bb0" stroke-width="4"/>
+<polyline points="604.6,97.6 604.6,206.8 641.0,206.8 641.0,316.0" fill="none" stroke="#ad331b" stroke-width="4"/>
+<path d="M376 379V400 M631 316H662" fill="none" stroke="#ad331b" stroke-width="4"/>
+<rect x="645.0" y="295.0" width="96" height="42" rx="6" fill="#314d63"/>
+<text x="693.0" y="323.0" fill="white" font-size="19" font-weight="bold">水</text>
+<rect x="379.79999999999995" y="139.0" width="96" height="42" rx="6" fill="#006b62"/>
+<text x="427.79999999999995" y="167.0" fill="white" font-size="19" font-weight="bold">① 水面</text>
+<rect x="369.6" y="35.0" width="106" height="42" rx="6" fill="#184e97"/>
+<text x="422.6" y="63.0" fill="white" font-size="19" font-weight="bold">0.792</text>
+<rect x="400.8" y="430.20000000000005" width="106" height="42" rx="6" fill="#314d63"/>
+<text x="453.8" y="458.20000000000005" fill="white" font-size="19" font-weight="bold">⑤ 内半分</text>
+<rect x="145.8" y="430.20000000000005" width="96" height="42" rx="6" fill="#006b62"/>
+<text x="193.8" y="458.20000000000005" fill="white" font-size="19" font-weight="bold">② 側面</text>
+<rect x="140.8" y="331.4" width="106" height="42" rx="6" fill="#184e97"/>
+<text x="193.8" y="359.4" fill="white" font-size="19" font-weight="bold">0.1512</text>
+<rect x="31.399999999999977" y="237.8" width="96" height="42" rx="6" fill="#314d63"/>
+<text x="79.39999999999998" y="265.8" fill="white" font-size="19" font-weight="bold">外気</text>
+<rect x="255.2" y="430.20000000000005" width="106" height="42" rx="6" fill="#314d63"/>
+<text x="308.2" y="458.20000000000005" fill="white" font-size="19" font-weight="bold">⑤ 外半分</text>
+<rect x="327.79999999999995" y="341.8" width="96" height="42" rx="6" fill="#314d63"/>
+<text x="375.79999999999995" y="369.8" fill="white" font-size="19" font-weight="bold">蓄熱</text>
+<rect x="145.8" y="544.6" width="96" height="42" rx="6" fill="#006b62"/>
+<text x="193.8" y="572.6" fill="white" font-size="19" font-weight="bold">③ 底面</text>
+<rect x="135.59999999999997" y="643.4000000000001" width="106" height="42" rx="6" fill="#184e97"/>
+<text x="188.59999999999997" y="671.4000000000001" fill="white" font-size="19" font-weight="bold">0.14651</text>
+<rect x="509.79999999999995" y="435.4" width="96" height="42" rx="6" fill="#006b62"/>
+<text x="557.8" y="463.4" fill="white" font-size="19" font-weight="bold">④ 内壁</text>
+<rect x="504.79999999999995" y="529.0" width="106" height="42" rx="6" fill="#184e97"/>
+<text x="557.8" y="557.0" fill="white" font-size="19" font-weight="bold">15.0</text>
+<rect x="530.6" y="76.6" width="96" height="42" rx="6" fill="#b54112"/>
+<text x="578.6" y="104.6" fill="white" font-size="19" font-weight="bold">15 W</text>
+<path d="M430 125V145 M191 420V441 M558 470V530 M191 581V644" stroke="#154bb0" stroke-width="4"/>
+<text x="148" y="210" fill="#163650" font-size="18" font-weight="bold">fixedTemperature2</text>
+<text x="58" y="307" fill="#163650" font-size="20" font-weight="bold">27.6 ℃</text>
+<text x="668" y="71" fill="#163650" font-size="18" font-weight="bold">fixedHeatFlow</text>
+<text x="694" y="364" fill="#163650" font-size="20" font-weight="bold">cup</text>
+<text x="330" y="594" fill="#163650" font-size="20" font-weight="bold">⑤ ステンレスの壁</text>
+<text x="521" y="694" fill="#154bb0" font-size="20" font-weight="bold">青い枠の数値は W/K</text>
+<text x="400" y="742" fill="#163650" font-size="21" font-weight="bold">①〜④ は convection1〜4、⑤ は thermalConductor1・2</text>
+<text x="400" y="780" fill="#163650" font-size="19" font-weight="bold">熱回路を抜粋。実測表・水位表示・流体の共通設定は省略。</text>
+</g></svg>

@@ -129,7 +129,7 @@ y_sim_T(シミュレーション) と y_exp_T(実験) を比較する。
 </p>
 </html>"),
     uses(Modelica(version = "4.0.0")),
-    Diagram(coordinateSystem(extent = {{-300, -300}, {300, 300}}), graphics = {Text(origin = {125, -3}, extent = {{-5, 5}, {5, -5}}, textString = "[m]"), Text(origin = {135, -19}, extent = {{-9, 7}, {9, -7}}, textString = "[nond]")}),
+    Diagram(coordinateSystem(extent = {{-300, -300}, {300, 300}}), graphics = {Text(origin = {-52, 8}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "① 水面"), Text(origin = {-140, -103}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "② 側面"), Text(origin = {-194, -126}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "③ 底面"), Text(origin = {34, -84}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "④ 水と内壁"), Text(origin = {-68, -105}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "⑤ 側壁内の伝導"), Text(origin = {-70, -26}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "壁の蓄熱"), Text(origin = {6, 80}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "熱源 15 W"), Text(origin = {64, -63}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "水"), Text(origin = {-186, 15}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "外気 27.6 ℃"), Text(origin = {40, 114}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "実測水温（比較用）"), Text(origin = {125, -3}, extent = {{-5, 5}, {5, -5}}, textString = "[m]"), Text(origin = {135, -19}, extent = {{-9, 7}, {9, -7}}, textString = "[nond]")}),
     Icon(coordinateSystem(extent = {{-200, -200}, {200, 200}})),
     version = "",
     __OpenModelica_commandLineOptions = "",
