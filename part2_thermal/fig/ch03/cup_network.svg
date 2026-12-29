@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 658" role="img" aria-label="OpenModelica熱回路。水から水面と内壁へ熱が分かれ、壁を伝導した熱は外側面と底面から室内に逃げる">
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#23526a"/></marker></defs>
+<rect width="760" height="658" rx="16" fill="#eef5fa"/>
+<g font-family="Meiryo,sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#17344e">
+<text x="380" y="38" font-size="26">1D モデルの熱の流れ　加熱開始から 35 分後</text>
+<rect x="22" y="72" width="176" height="76" rx="9" fill="#b3440c"/>
+<text x="110" y="103" fill="white">熱源</text><text x="110" y="134" fill="white">15 W</text>
+<rect x="278" y="72" width="201" height="76" rx="9" fill="#b5e0f6"/>
+<text x="378" y="103">水 39.27 ℃</text><text x="378" y="134" font-size="19">OpenTank</text>
+<rect x="540" y="72" width="200" height="76" rx="9" fill="#c2e8dc"/>
+<text x="640" y="103">① 水面</text><text x="640" y="134">9.25 W</text>
+<g stroke="#23526a" stroke-width="4" fill="none" marker-end="url(#tip)">
+<path d="M198 110H271"/><path d="M479 110H533"/><path d="M378 148V219"/>
+<path d="M378 267V320"/><path d="M378 376V430"/>
+<path d="M378 488V511H228V533"/><path d="M378 488V511H528V533"/>
+</g>
+<text x="263" y="192" fill="#006698">水 → 内壁</text>
+<text x="477" y="192">3.46 W</text>
+<rect x="229" y="225" width="298" height="42" rx="6" fill="#ccdbe5"/>
+<text x="378" y="254">ステンレス内面</text>
+<text x="209" y="304" font-size="20">板厚の半分を伝導</text>
+<rect x="210" y="327" width="336" height="49" rx="6" fill="#46647b"/>
+<text x="378" y="359" fill="white">壁の中央　熱を蓄える</text>
+<text x="209" y="415" font-size="20">残りの半分を伝導</text>
+<rect x="194" y="437" width="368" height="51" rx="6" fill="#ccdbe5"/>
+<text x="378" y="470">共通の外壁温度</text>
+<rect x="98" y="540" width="260" height="55" rx="9" fill="#c2e8dc"/>
+<rect x="398" y="540" width="260" height="55" rx="9" fill="#c2e8dc"/>
+<text x="228" y="575">② 側面　1.73 W</text><text x="528" y="575">③ 底面　1.68 W</text>
+<text x="380" y="633" fill="#00695e">① ② ③ の放熱先は、すべて 27.6 ℃ の外気</text>
+</g></svg>

@@ -1,0 +1,9 @@
+// Run from the directory containing CupHotWater_15W_home.mo
+loadModel(Modelica);
+getErrorString();
+loadFile("CupHotWater_15W_home.mo");
+getErrorString();
+simulate(CupHotWater_15W_home, startTime=0, stopTime=3600,
+  numberOfIntervals=360, tolerance=1e-6, outputFormat="csv",
+  variableFilter="time|y_sim_T|y_exp_T|convection[1-4].Q_flow|heatCapacitor1.T|cup.level");
+getErrorString();

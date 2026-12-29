@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 790" role="img" aria-label="桶の断面上に熱伝達率と熱伝導率を表示。温度差は矢印の始点から終点を引く。">
+<defs><marker id="arr" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#00715f"/></marker></defs>
+<rect width="840" height="790" rx="18" fill="#eff6fa"/>
+<g font-family="Meiryo,sans-serif" font-size="23" font-weight="bold" fill="#173650" text-anchor="middle">
+<text x="420" y="39" font-size="28">桶のどこに、どの値を使う？</text>
+<text x="420" y="77" font-size="21">熱伝達率 h は W/(m²·K)、面積は m²、熱流量 Q は W</text>
+<path d="M238 145V456H602V145" fill="none" stroke="#647d8f" stroke-width="22"/>
+<rect x="249" y="232" width="342" height="213" fill="#b8e4f5"/>
+<path d="M249 232H591" stroke="#146f99" stroke-width="4"/>
+<g fill="none" stroke="#00715f" stroke-width="5" marker-end="url(#arr)">
+<path d="M273 222V118"/><path d="M567 222V118"/>
+<path d="M227 323H34"/><path d="M454 323H588"/><path d="M269 468V598"/>
+</g>
+<g fill="#006653">
+<text x="420" y="140">① 水面 → 空気</text>
+<text x="420" y="182" font-size="34">h = 55</text>
+<text x="420" y="213" font-size="19">蒸発を含む実効値</text>
+<text x="115" y="251">② 側面 → 空気</text><text x="115" y="299" font-size="31">h = 10</text>
+<text x="486" y="266">④ 水 → 内壁</text><text x="506" y="303" font-size="29">h = 1000</text>
+<text x="131" y="500">③ 底面 → 空気</text><text x="131" y="540" font-size="31">h = 10</text>
+</g>
+<g font-size="20">
+<text x="420" y="112">Q₁ = 55 × 0.0144 × (水温 − 室温)</text>
+<text x="113" y="363">Q₂ = 10 × 0.01512</text><text x="113" y="396">× (外壁温度 − 室温)</text>
+<text x="423" y="358">Q₄ = 1000 × 0.015</text><text x="423" y="389">× (水温 − 内面温度)</text>
+<text x="131" y="577">Q₃ = 10 × 0.014651</text><text x="131" y="610">× (外壁温度 − 室温)</text>
+</g>
+<text x="335" y="285" font-size="21">水深</text><text x="335" y="313">20 mm</text>
+<path d="M603 225H725V254" stroke="#694c90" stroke-width="3" fill="none"/><circle cx="603" cy="225" r="7" fill="#694c90"/>
+<g fill="#603a87"><text x="725" y="285">⑤ SUS304</text><text x="725" y="321">熱伝導率</text><text x="725" y="360" font-size="31">k = 16</text><text x="725" y="391">W/(m·K)</text><text x="725" y="431" font-size="21">板厚 0.5 mm</text></g>
+<rect x="308" y="468" width="272" height="43" rx="6" fill="#ad400f"/><text x="444" y="497" fill="white">ヒーター　定格 15 W</text>
+<path d="M420 465V411M406 425L420 411 434 425" stroke="#ad400f" stroke-width="6" fill="none"/>
+<text x="556" y="554" font-size="21">計算では底面全体から外気に放熱。</text>
+<text x="556" y="590" font-size="21">設置台への伝導は含めません。</text>
+<rect x="18" y="636" width="804" height="137" fill="white" rx="11"/>
+<text x="420" y="672" fill="#603a87">⑤ 内面から板の中央まで　距離は板厚の半分</text>
+<text x="420" y="713">Q = 16 × 0.01506 ÷ 0.00025 × (内面温度 − 中央温度)</text>
+<text x="420" y="751" font-size="21">中央から外面までは、温度差を「中央温度 − 外面温度」に替えます。</text>
+</g></svg>

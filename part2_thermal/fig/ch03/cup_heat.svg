@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 413" role="img" aria-label="ステンレスの桶の断面。水深20ミリ、底面15ワット加熱。液面と壁から室内に放熱">
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#006557"/></marker></defs>
+<rect width="720" height="413" rx="16" fill="#eff5f9"/>
+<g font-family="Meiryo,sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#16334a">
+<text x="360" y="37">自宅の加熱実験　桶を横から見た模式図</text>
+<text x="360" y="80" fill="#006557">水面から放熱（蒸発を含む）</text>
+<path d="M125 116V291H552V116" stroke="#526b81" stroke-width="10" fill="none"/>
+<path d="M130 174H547V286H130Z" fill="#b3e1f6"/>
+<path d="M130 174H547" stroke="#0076ab" stroke-width="4"/>
+<path d="M222 161V100M338 161V100M454 161V100M120 224H29M555 224H690" stroke="#006557" stroke-width="4" fill="none" marker-end="url(#tip)"/>
+<text x="65" y="202" fill="#006557">放熱</text><text x="626" y="202" fill="#006557">放熱</text>
+<text x="319" y="222" font-size="25">水 約 288 mL</text>
+<text x="319" y="257">初期実測 27.5 ℃</text>
+<path d="M517 178V282m-7-14 7 14 7-14M510 192l7-14 7 14" fill="none" stroke="#1d4561" stroke-width="3"/>
+<text x="467" y="241" font-size="19">20 mm</text>
+<rect x="178" y="300" width="321" height="48" rx="8" fill="#ad4008"/>
+<text x="338" y="333" fill="white">底面から加熱　15 W</text>
+<text x="360" y="389">内寸 160 × 90 × 高さ 30 mm　板厚 0.5 mm</text>
+</g></svg>
