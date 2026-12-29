@@ -36,7 +36,7 @@ model CupHotWater_15W_home
   Modelica.Fluid.Vessels.OpenTank cup(redeclare package Medium = Medium, T_start = Tamb, crossArea = crossArea_tub, height = L, level_start = level_fill, nPorts = 0, use_HeatTransfer = true, use_portsData = false) annotation(
     Placement(visible = true, transformation(origin = {50, -30}, extent = {{-20, -20}, {20, 20}}, rotation = 0)));
   inner Modelica.Fluid.System system annotation(
-    Placement(visible = true, transformation(origin = {100, 176}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Placement(visible = true, transformation(origin = {110, 90}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   Modelica.Thermal.HeatTransfer.Components.Convection convection1 annotation(
     Placement(visible = true, transformation(origin = {-52, 30}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
   Modelica.Blocks.Sources.Constant const(k = h_top*A_top) annotation(
@@ -62,13 +62,13 @@ model CupHotWater_15W_home
   Modelica.Blocks.Sources.Constant const4(k = Sin*h_l) annotation(
     Placement(visible = true, transformation(origin = {-2, -120}, extent = {{-10, -10}, {10, 10}}, rotation = 90)));
   Modelica.Blocks.Interfaces.RealOutput y_cup_fracLevel annotation(
-    Placement(transformation(origin = {79, -18}, extent = {{-6, -6}, {6, 6}}), iconTransformation(origin = {118, -36}, extent = {{-10, -10}, {10, 10}})));
+    Placement(transformation(origin = {89, -83}, extent = {{-6, -6}, {6, 6}}), iconTransformation(origin = {118, -36}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Interfaces.RealOutput y_cup_level annotation(
-    Placement(transformation(origin = {71, -4}, extent = {{-6, -6}, {6, 6}}), iconTransformation(origin = {128, -26}, extent = {{-10, -10}, {10, 10}})));
+    Placement(transformation(origin = {81, -65}, extent = {{-6, -6}, {6, 6}}), iconTransformation(origin = {128, -26}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Interaction.Show.RealValue disp_cup_level(significantDigits = 3) annotation(
-    Placement(transformation(origin = {103, -4}, extent = {{-13, -10}, {13, 10}})));
+    Placement(transformation(origin = {113, -65}, extent = {{-13, -10}, {13, 10}})));
   Modelica.Blocks.Interaction.Show.RealValue disp_cup_fracLevel(significantDigits = 3) annotation(
-    Placement(transformation(origin = {109, -18}, extent = {{-13, -9}, {13, 9}})));
+    Placement(transformation(origin = {119, -83}, extent = {{-13, -9}, {13, 9}})));
   Real y_sim_T "桶水温(シミュレーション) [degC]";
   Real y_exp_T "桶水温(実験) [degC]";
   Modelica.Thermal.HeatTransfer.Sources.FixedHeatFlow fixedHeatFlow(Q_flow = 15)  annotation(
@@ -112,9 +112,9 @@ equation
   connect(const1.y, convection2.Gc) annotation(
     Line(points = {{-131, -44}, {-136, -44}, {-136, -42}, {-145, -42}, {-145, -70}, {-143, -70}, {-143, -72}}, color = {0, 0, 127}));
   connect(y_cup_level, disp_cup_level.numberPort) annotation(
-    Line(points = {{71, -4}, {88, -4}}, color = {0, 0, 127}));
+    Line(points = {{81, -65}, {98, -65}}, color = {0, 0, 127}));
   connect(y_cup_fracLevel, disp_cup_fracLevel.numberPort) annotation(
-    Line(points = {{79, -18}, {94, -18}}, color = {0, 0, 127}));
+    Line(points = {{89, -83}, {104, -83}}, color = {0, 0, 127}));
   connect(fixedHeatFlow.port, cup.heatPort) annotation(
     Line(points = {{16, 54}, {16, 12}, {30, 12}, {30, -30}}, color = {191, 0, 0}));
   annotation(
@@ -129,7 +129,7 @@ y_sim_T(シミュレーション) と y_exp_T(実験) を比較する。
 </p>
 </html>"),
     uses(Modelica(version = "4.0.0")),
-    Diagram(coordinateSystem(extent = {{-300, -300}, {300, 300}}), graphics = {Text(origin = {-52, 8}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "① 水面"), Text(origin = {-140, -103}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "② 側面"), Text(origin = {-194, -126}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "③ 底面"), Text(origin = {34, -84}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "④ 水と内壁"), Text(origin = {-68, -105}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "⑤ 側壁内の伝導"), Text(origin = {-70, -26}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "壁の蓄熱"), Text(origin = {6, 80}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "熱源 15 W"), Text(origin = {64, -63}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "水"), Text(origin = {-186, 15}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "外気 27.6 ℃"), Text(origin = {40, 114}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "実測水温（比較用）"), Text(origin = {125, -3}, extent = {{-5, 5}, {5, -5}}, textString = "[m]"), Text(origin = {135, -19}, extent = {{-9, 7}, {9, -7}}, textString = "[nond]")}),
+    Diagram(coordinateSystem(extent = {{-230,-180},{160,125}}), graphics = {Text(origin = {-52, 8}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "① 水面"), Text(origin = {-140, -103}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "② 側面"), Text(origin = {-194, -126}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "③ 底面"), Text(origin = {34, -84}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "④ 水と内壁"), Text(origin = {-68, -105}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "⑤ 側壁内の伝導"), Text(origin = {-70, -26}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "壁の蓄熱"), Text(origin = {6, 80}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "熱源 15 W"), Text(origin = {90, -30}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "水"), Text(origin = {-186, 15}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "外気 27.6 ℃"), Text(origin = {40, 114}, extent = {{-29, 5}, {29, -5}}, textColor = {0, 95, 95}, textString = "実測水温（比較用）"), Text(origin = {135, -65}, extent = {{-5, 5}, {5, -5}}, textString = "[m]"), Text(origin = {146, -83}, extent = {{-9, 7}, {9, -7}}, textString = "[nond]")}),
     Icon(coordinateSystem(extent = {{-200, -200}, {200, 200}})),
     version = "",
     __OpenModelica_commandLineOptions = "",

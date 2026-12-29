@@ -1,5 +1,5 @@
 loadModel(Modelica);
 loadFile("CupHotWater002.mo");
 getErrorString();
-simulate(CupHotWater002,stopTime=3620,numberOfIntervals=3620,tolerance=1e-6,outputFormat="csv",variableFilter="time|cup.level|y_sim_T|y_exp_T");
+simulate(CupHotWater002,stopTime=3620,numberOfIntervals=3620,tolerance=1e-6,outputFormat="csv",variableFilter="time|cup.level|y_sim_T|y_exp_T|convection[1-4].Q_flow");
 getErrorString();

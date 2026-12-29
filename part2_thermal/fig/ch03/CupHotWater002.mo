@@ -81,13 +81,13 @@ model CupHotWater002
   Modelica.Blocks.Sources.RealExpression valveCmd(y = if cup.level < level_fill then 1 else 0) annotation(
     Placement(visible = true, transformation(origin = {90, 48}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   Modelica.Blocks.Interfaces.RealOutput y_cup_fracLevel annotation(
-    Placement(transformation(origin = {79, -18}, extent = {{-6, -6}, {6, 6}}), iconTransformation(origin = {118, -36}, extent = {{-10, -10}, {10, 10}})));
+    Placement(transformation(origin = {89, -83}, extent = {{-6, -6}, {6, 6}}), iconTransformation(origin = {118, -36}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Interfaces.RealOutput y_cup_level annotation(
-    Placement(transformation(origin = {71, -4}, extent = {{-6, -6}, {6, 6}}), iconTransformation(origin = {128, -26}, extent = {{-10, -10}, {10, 10}})));
+    Placement(transformation(origin = {81, -65}, extent = {{-6, -6}, {6, 6}}), iconTransformation(origin = {128, -26}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Interaction.Show.RealValue disp_cup_level(significantDigits = 3) annotation(
-    Placement(transformation(origin = {103, -4}, extent = {{-13, -10}, {13, 10}})));
+    Placement(transformation(origin = {113, -65}, extent = {{-13, -10}, {13, 10}})));
   Modelica.Blocks.Interaction.Show.RealValue disp_cup_fracLevel(significantDigits = 3) annotation(
-    Placement(transformation(origin = {109, -18}, extent = {{-13, -9}, {13, 9}})));
+    Placement(transformation(origin = {119, -83}, extent = {{-13, -9}, {13, 9}})));
   Real y_sim_T "桶水温(シミュレーション) [degC]";
   Real y_exp_T "桶水温(実験) [degC]";
 equation
@@ -140,9 +140,9 @@ equation
   connect(yakan.ports[1], pipe.port_a) annotation(
     Line(points = {{50, 142}, {50, 142}, {50, 102}, {50, 102}}, color = {0, 127, 255}, thickness = 0.5));
   connect(y_cup_level, disp_cup_level.numberPort) annotation(
-    Line(points = {{71, -4}, {88, -4}}, color = {0, 0, 127}));
+    Line(points = {{81, -65}, {98, -65}}, color = {0, 0, 127}));
   connect(y_cup_fracLevel, disp_cup_fracLevel.numberPort) annotation(
-    Line(points = {{79, -18}, {94, -18}}, color = {0, 0, 127}));
+    Line(points = {{89, -83}, {104, -83}}, color = {0, 0, 127}));
   annotation(
     Documentation(info = "<html>
 <p>
@@ -152,7 +152,7 @@ equation
 </p>
 </html>"),
     uses(Modelica(version = "4.0.0")),
-    Diagram(coordinateSystem(extent = {{-300, -300}, {300, 300}}), graphics = {Text(origin = {50, 191}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "A やかん"), Text(origin = {115, 74}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "B 水位制御"), Text(origin = {54, -65}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "C 桶の水"), Text(origin = {-188, 15}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "D 外気"), Text(origin = {-52, 7}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "① 水面"), Text(origin = {-139, -104}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "② 側面"), Text(origin = {-215, -126}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "③ 底面"), Text(origin = {38, -85}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "④ 内壁"), Text(origin = {-70, -108}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "⑤ 側壁の伝導"), Text(origin = {176, -204}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "実測水温表"), Text(origin = {125, -3}, extent = {{-5, 5}, {5, -5}}, textString = "[m]"), Text(origin = {135, -19}, extent = {{-9, 7}, {9, -7}}, textString = "[nond]")}),
+    Diagram(coordinateSystem(extent = {{-250,-212},{220,205}}), graphics = {Text(origin = {104, 145}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "A やかん"), Text(origin = {115, 74}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "B 水位制御"), Text(origin = {104, -30}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "C 桶の水"), Text(origin = {-188, 15}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "D 外気"), Text(origin = {-52, 7}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "① 水面"), Text(origin = {-139, -104}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "② 側面"), Text(origin = {-215, -126}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "③ 底面"), Text(origin = {38, -85}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "④ 内壁"), Text(origin = {-70, -108}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "⑤ 側壁の伝導"), Text(origin = {176, -204}, extent = {{-30, 6}, {30, -6}}, textColor = {0, 95, 95}, textString = "実測水温表"), Text(origin = {135, -65}, extent = {{-5, 5}, {5, -5}}, textString = "[m]"), Text(origin = {146, -83}, extent = {{-9, 7}, {9, -7}}, textString = "[nond]")}),
     Icon(coordinateSystem(extent = {{-200, -200}, {200, 200}})),
     version = "",
     __OpenModelica_commandLineOptions = "",
