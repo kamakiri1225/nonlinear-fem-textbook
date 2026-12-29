@@ -47,7 +47,7 @@
 3.5|5.1〜5.4|動剛性の弱点を見つける|Find the weak point in dynamic stiffness|The machine is weakest near its resonance.|機械は、共振の近くでいちばん弱くなります。
 3.5|5.5〜5.7|設計の案を、動剛性で比べる|Compare designs by dynamic stiffness|More damping makes the peak lower.|減衰を増やすと、山が低くなります。
 3.6|6.1〜6.3|びびりが育つしくみを説明する|Explain how chatter grows|The tool cuts the wave left by the previous tooth.|刃は、1 つ前の刃が残した波を削ります。
-3.6|6.4〜6.7|安定限界線図から条件を選ぶ|Choose conditions from a stability chart|Change the spindle speed to avoid chatter.|びびりをさけるために、主軸の回転数を変えます。
+3.6|6.4〜6.8|安定限界線図から条件を選ぶ|Choose conditions from a stability chart|Change the spindle speed to avoid chatter.|びびりをさけるために、主軸の回転数を変えます。
 3.7|7.1〜7.3|送り軸を式にし、位置と速さのゲインの役目を言う|Model a feed axis and explain the two gains|The position gain works like a spring.|位置のゲインは、ばねのように働きます。
 3.7|7.4〜7.5|三重のループを描き、追従遅れを計算する|Draw the three loops and calculate the following error|The table follows the command with a small delay.|テーブルは、少し遅れて指令に付いていきます。
 3.7|7.6〜7.8|積分の役目を言い、図から余裕を読む|Explain integral action and read stability margins|Too much gain makes the machine unstable.|ゲインを上げすぎると、機械は不安定になります。
