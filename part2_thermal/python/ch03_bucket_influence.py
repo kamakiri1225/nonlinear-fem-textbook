@@ -1,4 +1,4 @@
-"""桶の昇温を手計算の式で描き、どの条件が水温を左右するかを調べる。
+"""桶の水の昇温を手計算の式で描き、どの条件が水温を左右するかを調べる。
 
   python ch03_bucket_influence.py   → ../fig/ch03/bucket_*.png と bucket_influence.csv
 """
