@@ -1,6 +1,6 @@
-"""6 区画に分けたときの液温を、OpenModelica と OpenFOAM で比べる図を描く。
+"""6 区画に分けたときの液温を、OpenModelica と OpenFOAM で比べるグラフを描く。
 
-  python ch03_tank6.py   → ../fig/ch03/tank6_compare.png、tank6_map.png（入力は tank6_compare.csv）
+  python ch03_tank6.py   → ../fig/ch03/tank6_compare.png（入力は tank6_compare.csv）
 """
 from pathlib import Path
 import numpy as np
@@ -30,19 +30,3 @@ for ax, items in LABEL:
     for y, s, c in items:
         ax.text(1030, y, s, color=C[c], va="center", weight="bold")
 fig.savefig(out/"tank6_compare.png", dpi=120)
-
-# 1,000 秒後の温度を、上から見た並びで示す
-fig, axs = plt.subplots(1, 2, figsize=(10, 8.2), layout="constrained")
-for ax, (s, name) in zip(axs, NAMES):
-    v = np.array([d[f"{s}_tank{k}_C"][-1] for k in range(1, 7)]).reshape(3, 2)
-    im = ax.imshow(v, origin="lower", cmap="turbo", vmin=25, vmax=26.5, extent=(0, .5, 0, .9))
-    for k in range(6):
-        x, y = .125 + .25*(k % 2), .15 + .3*(k // 2)
-        ax.text(x, y, f"区画 {k+1}\n{v[k//2, k%2]:.2f} ℃", ha="center", va="center", fontsize=22, weight="bold",
-                bbox=dict(fc="white", ec="none", alpha=.85, boxstyle="round,pad=.25"))
-    ax.set_title(name, weight="bold", fontsize=20)
-    ax.set(xticks=(0, .25, .5), yticks=(0, .3, .6, .9), xlabel="幅 [m]")
-    ax.axvline(.25, color="white", lw=2); ax.axhline(.3, color="white", lw=2); ax.axhline(.6, color="white", lw=2)
-axs[0].set_ylabel("長さ [m]（下が手前）")
-fig.colorbar(im, ax=axs, label="液温 [℃]", shrink=.8, ticks=(25, 25.5, 26, 26.5))
-fig.savefig(out/"tank6_map.png", dpi=110)
