@@ -34,7 +34,7 @@ header='time_s,tank_left_C,tank_center_C,tank_right_C,cooler_in_C,cooler_out_C,a
 
 plt.rcParams.update({'font.family':['Meiryo','Yu Gothic','Noto Sans CJK JP','DejaVu Sans'],'font.size':14})
 fig,ax=plt.subplots(figsize=(8,4.65),layout="constrained")
-ax.plot(t,calc,color='#006ba3',lw=3,label='1D CAE（完全混合）')
+ax.plot(t,calc,color='#006ba3',lw=3,label='1D CAE（どこも同じ温度と仮定）')
 ax.plot(t,cfd,color='#be4804',lw=2,ls='--',marker='o',markevery=5,ms=5,label='OpenFOAM（体積平均）')
 ax.set(xlim=(0,1000),ylim=(24.95,26.36),xlabel='運転開始からの時間 [s]',ylabel='液温 [℃]')
 for y,c in [(calc,'#006ba3'),(cfd,'#be4804')]:
@@ -43,6 +43,18 @@ ax.spines[['right','top']].set_visible(False)
 ax.grid(alpha=.22)
 ax.legend(loc='lower right',frameon=False)
 fig.savefig(out/'tank_temperature.png',dpi=155)
+
+# 1D CAE だけの結果
+fig,ax=plt.subplots(figsize=(8,4.2),layout="constrained")
+end=25+2200/(cool+loss)
+ax.plot(t,calc,color='#006ba3',lw=3.5)
+ax.axhline(end,color='#a53b00',ls='--',lw=2)
+ax.text(20,end+.03,f'落ち着く温度 {end:.2f} ℃',color='#a53b00',weight='bold')
+ax.text(330,25.86,'1D CAE の液温',color='#006ba3',weight='bold')
+ax.set(xlim=(0,1000),ylim=(24.95,26.45),xlabel='運転開始からの時間 [s]',ylabel='液温 [℃]')
+ax.spines[['right','top']].set_visible(False)
+ax.grid(alpha=.22)
+fig.savefig(out/'coolant_1d.png',dpi=155)
 
 
 # Home experiment: use only the observation times, not the interpolated measurement block.
