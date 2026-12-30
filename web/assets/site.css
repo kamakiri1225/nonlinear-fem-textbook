@@ -57,3 +57,24 @@
 .cae-overview strong{font-size:1em}
 .cae-overview span{color:#3c556e;font-size:.85em;margin-top:.18rem;text-wrap:balance}
 @media(max-width:620px){.cae-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .45rem;font-size:14px}}
+
+/* 章を横断する学習経路 */
+.study-net{display:grid;gap:.55rem;margin:1rem 0}
+.study-path{display:grid;grid-template-columns:1.1fr .85fr 1fr .85fr 1.5fr;align-items:center;gap:.3rem;padding:.65rem;border-left:4px solid #5267c5;background:var(--md-code-bg-color);border-radius:.3rem;font-size:.76rem}
+.study-path:nth-child(n+4){border-color:#009688}
+.md-typeset .study-path p{margin:0;text-align:center;line-height:1.55}
+.study-path strong{display:block;font-size:.64rem}
+.study-path br{display:none}
+.study-path a{text-decoration:underline;text-underline-offset:.16em}
+.study-path span{display:block;font-size:.61rem;text-align:center}
+.study-path span:after{content:"⟶";display:block;font-size:1.1rem;line-height:1}
+@media(max-width:650px){
+.study-path{grid-template-columns:1fr;gap:.4rem;padding:.85rem}
+.study-path span:after{content:"↓";display:inline;margin-left:.3rem}
+.study-path span:before{content:"↓";margin-right:.3rem;font-size:1.1rem}
+}
+.study-net>p{margin:.6rem 0 0;font-size:.8rem}
+.study-net .study-path{position:relative;margin-left:1rem;border:0}
+.study-path:before{content:"";position:absolute;left:-.8rem;width:.8rem;top:-.55rem;height:calc(50% + .55rem);border-left:2px solid #6378ca;border-bottom:2px solid #6378ca}
+.study-path:has(+ .study-path):after{content:"";position:absolute;left:-.8rem;top:50%;height:50%;border-left:2px solid #6378ca}
+.study-net .study-path:nth-last-child(-n+2):before,.study-net .study-path:nth-last-child(-n+2):after{border-color:#009688}
