@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 377" font-family="Meiryo,sans-serif" font-size="21" text-anchor="middle" fill="#163451"><rect width="760" height="377" rx="16" fill="#f4f8fc"/>
+<rect x="42" y="58" width="12" height="94"/>
+<rect x="706" y="58" width="12" height="94"/>
+<text x="121.5" y="73">2 N/m</text>
+<polyline points="54,105 67.0,105 76.08333333333333,93 85.16666666666667,117 94.25,93 103.33333333333334,117 112.41666666666666,93 121.5,117 130.58333333333334,93 139.66666666666669,117 148.75,93 157.83333333333331,117 166.91666666666669,93 176.0,105 189,105" fill="none" stroke="#456078" stroke-width="3"/>
+<text x="390.0" y="73">1 N/m</text>
+<polyline points="301,105 314.0,105 326.6666666666667,93 339.3333333333333,117 352.0,93 364.6666666666667,117 377.3333333333333,93 390.0,117 402.6666666666667,93 415.3333333333333,117 428.0,93 440.6666666666667,117 453.33333333333337,93 466.0,105 479,105" fill="none" stroke="#456078" stroke-width="3"/>
+<text x="648.5" y="73">1 N/m</text>
+<polyline points="591,105 604.0,105 611.4166666666666,93 618.8333333333334,117 626.25,93 633.6666666666666,117 641.0833333333334,93 648.5,117 655.9166666666666,93 663.3333333333334,117 670.75,93 678.1666666666666,117 685.5833333333334,93 693.0,105 706,105" fill="none" stroke="#456078" stroke-width="3"/>
+<rect x="189" y="70" width="112" height="70" rx="8" fill="#c9e2f9"/><path d="M245 140V325" stroke="#7995aa" stroke-dasharray="4 4"/>
+<text x="245" y="113">2 kg</text>
+<text x="222" y="39">x₁</text>
+<path stroke="#163451" stroke-width="6" d="M245 32H295"/><path fill="#163451" d="M295 22L308 32L295 42Z"/>
+<path stroke="#006e61" stroke-width="6" d="M245 211H302"/><path fill="#006e61" d="M302 201L315 211L302 221Z"/>
+<text x="280.0" y="195">+1</text>
+<path stroke="#b94918" stroke-width="6" d="M245 296H302"/><path fill="#b94918" d="M302 286L315 296L302 306Z"/>
+<text x="280.0" y="280">+1</text>
+<rect x="479" y="70" width="112" height="70" rx="8" fill="#c9e2f9"/><path d="M535 140V325" stroke="#7995aa" stroke-dasharray="4 4"/>
+<text x="535" y="113">1 kg</text>
+<text x="512" y="39">x₂</text>
+<path stroke="#163451" stroke-width="6" d="M535 32H585"/><path fill="#163451" d="M585 22L598 32L585 42Z"/>
+<path stroke="#006e61" stroke-width="6" d="M535 211H592"/><path fill="#006e61" d="M592 201L605 211L592 221Z"/>
+<text x="570.0" y="195">+1</text>
+<path stroke="#b94918" stroke-width="6" d="M535 296H408"/><path fill="#b94918" d="M408 286L395 296L408 306Z"/>
+<text x="465.0" y="280">−2</text>
+<text x="102" y="217">1 次　同じ向き</text>
+<text x="102" y="302">2 次　逆向き</text>
+<text x="380" y="357" font-size="19">破線はつり合い位置。矢印は左のおもりを ＋1 としたときの変位比です。</text></svg>
