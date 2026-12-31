@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 575" font-family="Meiryo,sans-serif" font-size="23" fill="#153650">
+<rect width="680" height="575" rx="16" fill="#f1f7fb"/>
+<text x="24" y="43" font-size="26" font-weight="bold">① つなぎ目は一緒に動く</text>
+<g text-anchor="middle">
+<text x="203" y="95">棒 A</text><text x="494" y="95">棒 B</text>
+<rect x="57" y="113" width="303" height="50" fill="#8ecded"/><rect x="360" y="113" width="263" height="50" fill="#80d4be"/>
+<path d="M57 94V182" stroke="#25465c" stroke-width="16"/>
+<path d="M325 82V184" stroke="#50637b" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M360 101V184 M325 89H360" stroke="#bd3d10" stroke-width="5"/><path d="M360 89l-13 -10v20Z" fill="#bd3d10"/>
+<text x="340" y="218" fill="#ad3810">A の右端も B の左端も、右へ 1 mm</text>
+<text x="340" y="253" font-size="20">破線は元の位置。変位を拡大した模式図。</text>
+</g>
+<path d="M24 278H656" stroke="#bbcddc"/>
+<text x="24" y="321" font-size="26" font-weight="bold">② 棒 A の途中はどう動く？</text>
+<text x="25" y="399">静かに引く</text><text x="25" y="490">振動中の例</text>
+<path d="M195 389H586M195 480H586" stroke="#8ecded" stroke-width="44"/>
+<path d="M195 349V519" stroke="#25465c" stroke-width="14"/>
+<path d="M586 349V519" stroke="#bd3d10" stroke-width="7"/>
+<path d="M293 367v44M488 367v44M333 458v44M528 458v44" stroke="#387696" stroke-width="3"/>
+<path d="M390 359v60M447 450v60" stroke="#093f68" stroke-width="9"/>
+<path d="M390 435H447" stroke="#093f68" stroke-width="4"/><path d="M447 435l-13 -9v18Z" fill="#093f68"/>
+<text x="340" y="552" text-anchor="middle">紺の線は同じ断面。矢印は静的変形との差。</text></svg>
