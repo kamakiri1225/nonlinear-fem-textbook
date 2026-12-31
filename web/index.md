@@ -4,7 +4,9 @@ hide: [toc]
 
 # {{NAME}}
 
-## 数学と物理は、ものづくりにどうつながる？
+<a id="数学と物理はものづくりにどうつながる"></a>
+
+## CAEの基礎理論と応用分野
 
 **図の枠を押すと、対応する章や節が開きます。** 青い数学の枠からは、計算に使う具体例へ進めます。
 
@@ -18,8 +20,8 @@ hide: [toc]
 <div class="cae-map">
 <img src="assets/learning-map.svg" width="896" height="557" alt="数学から物理と計測、解析手法、ものづくりの実例へ、下から上にたどる学習地図">
 <a href="part6/ch01/" aria-label="金具の軽量化（トポロジー最適化）" title="金具の軽量化（トポロジー最適化）" style="left:1.33929%;top:5.74506%"></a>
-<a href="part3/ch08/" aria-label="工作機械の振動（停止後も揺れる？）" title="工作機械の振動（停止後も揺れる？）" style="left:26.33929%;top:5.74506%"></a>
-<a href="part2/ch03_more/" aria-label="桶の加熱・冷却（35分後は何℃？）" title="桶の加熱・冷却（35分後は何℃？）" style="left:51.33929%;top:5.74506%"></a>
+<a href="part3/ch08/" aria-label="工作機械の振動（停止後の残留振動）" title="工作機械の振動（停止後の残留振動）" style="left:26.33929%;top:5.74506%"></a>
+<a href="part2/ch03_more/" aria-label="桶の加熱・冷却（水温の時間変化）" title="桶の加熱・冷却（水温の時間変化）" style="left:51.33929%;top:5.74506%"></a>
 <a href="part5/ch00/#10-なぜ-1-点の観測で棒全体を直せるのか" aria-label="棒の温度推定（温度計１本で推定）" title="棒の温度推定（温度計１本で推定）" style="left:76.33929%;top:5.74506%"></a>
 <a href="part1/ch05/" aria-label="有限要素法（荷重から変形を計算）" title="有限要素法（荷重から変形を計算）" style="left:1.33929%;top:29.98205%"></a>
 <a href="part3/ch02/" aria-label="振動解析（固有振動数を求める）" title="振動解析（固有振動数を求める）" style="left:26.33929%;top:29.98205%"></a>
@@ -54,7 +56,7 @@ hide: [toc]
 
 <div class="study-net" markdown="1">
 
-**力のつり合いから、振動・軽量化・永久変形・実験との比較へ**
+**構造力学の応用**
 
 <div class="study-path" markdown="1">
 
@@ -66,7 +68,7 @@ hide: [toc]
 
 <span>停止後を調べる</span>
 
-[軸を止めても工具が揺れるのはなぜ？](part3/ch08.md)
+[工具の残留振動](part3/ch08.md)
 
 </div>
 
@@ -80,7 +82,7 @@ hide: [toc]
 
 <span>条件を決める</span>
 
-[たわみを抑えながらどこを削れる？](part6/ch03.md)
+[剛性と材料配置](part6/ch03.md)
 
 </div>
 
@@ -94,7 +96,7 @@ hide: [toc]
 
 <span>力を抜く</span>
 
-[力を抜いても変形が残るのはなぜ？](part4/ch02.md)
+[除荷後の残留変形](part4/ch02.md)
 
 </div>
 
@@ -108,11 +110,11 @@ hide: [toc]
 
 <span>形を比べる</span>
 
-[計算と実験の揺れ方はどれだけ似ている？](part7/ch09.md)
+[MACによる相関評価](part7/ch09.md)
 
 </div>
 
-**熱の収支から求めた温度を、変形の計算とデータ同化に使う**
+**熱伝導解析とデータ同化の応用**
 
 <div class="study-path" markdown="1">
 
@@ -124,7 +126,7 @@ hide: [toc]
 
 <span>支え方を考える</span>
 
-[主軸が温まると工具はどこへ動く？](part2/ch07.md)
+[主軸の熱変位](part2/ch07.md)
 
 </div>
 
@@ -138,7 +140,7 @@ hide: [toc]
 
 <span>繰り返し補正</span>
 
-[温度を測るたびに予測はどれだけ正確になる？](part5/ch02.md)
+[カルマンフィルタの推定精度](part5/ch02.md)
 
 </div>
 
@@ -146,9 +148,13 @@ hide: [toc]
 
 </details>
 
-### 実験や解析で気づいたことから、次の問いへ
+<a id="実験や解析で気づいたことから次の問いへ"></a>
 
-#### 桶の水温は、なぜ途中で計算値を追い越した？
+### 実験と解析の比較事例
+
+<a id="桶の水温はなぜ途中で計算値を追い越した"></a>
+
+#### 水槽加熱実験の温度予測誤差
 
 ![桶の底に貼ったシートヒーターと棒状温度計](part2/fig/ch03/cup_home.jpeg)
 
@@ -162,7 +168,9 @@ hide: [toc]
 
 [棒の温度分布を推定する](part5/ch00.md)
 
-#### 工作機械の X 軸に停止を指令したら、工具もすぐに止まる？
+<a id="工作機械の-x-軸に停止を指令したら工具もすぐに止まる"></a>
+
+#### 工作機械の送り軸停止後の残留振動
 
 ![送り軸のテーブル、軸継手とボールねじの位置](part3/fig/ch08/feed_parts.svg)
 
@@ -172,7 +180,9 @@ X 軸を 10 mm 動かすシミュレーションでは、指令が止まった�
 
 初めての方は、[棚板の計算](part1/ch01.md)から始めてください。[13 週間の学習計画](plan.md)には、週末に作って測る課題があります。
 
-## 計算で見える現象
+<a id="計算で見える現象"></a>
+
+## 解析事例
 
 <div class="cae-overview">
   <div><a href="assets/results/bracket.png"><img src="assets/results/bracket.png" alt="軸穴に50 Nを加えた金具 — 曲げ部と固定部に応力が集中" width="900" height="675"></a><strong>構造解析</strong><span>軸穴に50 Nを加えた金具<br>曲げ部と固定部に応力が集中</span><a href="assets/results/bracket.npz" download>数値データ (NPZ)</a></div>
@@ -198,7 +208,9 @@ X 軸を 10 mm 動かすシミュレーションでは、指令が止まった�
 
 図の変形と寸法の比は、説明のために強調しています。
 
-## 自分で計算する
+<a id="自分で計算する"></a>
+
+## 計算環境と実行手順
 
 読むだけなら、何も入れなくて大丈夫です。プログラムと FrontISTR の入力、動かし方は [GitHub]({{REPO}}) にあります。
 

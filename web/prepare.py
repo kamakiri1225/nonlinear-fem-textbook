@@ -112,7 +112,8 @@ def build(lang, parts):
             more = src.parent / f"{c['no']:02}_補足.md"
             if ja and more.exists():
                 (d / f"part{n}/{f}_more.md").write_text("---\nno_en: true\n---\n\n" + convert(more.read_text(encoding="utf-8"), folder.name), encoding="utf-8")
-                menu.append(f'    - "{c["no"]} の補足": part{n}/{f}_more.md')
+                more_title = re.search(r"^# (.+)$", more.read_text(encoding="utf-8"), re.M)[1]
+                menu.append(f'    - "{c["no"]} 補足　{more_title}": part{n}/{f}_more.md')
             cards.append(f'<a href="part{n}/{f}/"><img src="part{n}/fig/{f}/00_計算の見取り図.png" alt="" loading="lazy"><strong>'
                          + (f"第{c['no']}章　" if ja else f"Chapter {c['no']}: ") + f"{title}</strong><span>{q}</span></a>")
         top.append(f"## {name}\n")
