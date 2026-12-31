@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 358" fill="#153553" font-family="Meiryo,sans-serif" font-size="23" text-anchor="middle">
+<rect width="720" height="358" rx="16" fill="#f1f7fb"/>
+<text x="180" y="38">上下に曲げる（Z）</text><text x="540" y="38">左右に曲げる（Y）</text>
+<path d="M360 22V335" stroke="#b7c6d8"/>
+<path d="M140 96h80v160h-80Z M500 96h80v160h-80Z" fill="#cde5f4" stroke="#305374" stroke-width="2"/>
+<path d="M140 96h80M140 256h80M500 96v160M580 96v160" stroke="#ba470d" stroke-width="8"/>
+<path d="M90 176H270M540 60V287" stroke="#175573" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="65" y="183">Y</text><text x="565" y="81">Z</text>
+<path d="M280 98V254M480 272H600" stroke="#ba470d" stroke-width="5"/>
+<path d="M280 85l-11 20h22ZM280 267l-11 -20h22ZM469 272l20 -11v22ZM611 272l-20 -11v22Z" fill="#ba470d"/>
+<text x="180" y="329">高さ 20 mm を 3 乗</text><text x="540" y="329">幅 10 mm を 3 乗</text>
+</svg>
