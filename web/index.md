@@ -6,11 +6,42 @@ hide: [toc]
 
 ## 数学と物理は、ものづくりにどうつながる？
 
-<div style="overflow-x:auto" tabindex="0" aria-label="学習地図。幅が狭い画面では左右にスクロールできます"><a href="assets/learning-map.svg"><img src="assets/learning-map.svg" style="width:100%;min-width:660px;display:block;background:white;border-radius:8px" alt="微分・積分から材料力学、運動方程式、熱の収支へ。温度の予測と測定誤差の知識がデータ同化で合流します。"></a></div>
+**図の枠を押すと、対応する章や節が開きます。** 青い数学の枠からは、計算に使う具体例へ進めます。
+
+<style>
+.cae-map{position:relative;min-width:660px;background:white;border-radius:8px}
+.cae-map img{display:block;width:100%;height:auto}
+.cae-map a{position:absolute;width:22.098%;height:13.285%;border-radius:6px}
+.cae-map a:is(:hover,:focus-visible,:active){outline:3px solid #174db0;outline-offset:2px;background:#376fd21a}
+</style>
+<div style="overflow-x:auto;padding:5px" tabindex="0" aria-label="学習地図。スマホでは左右にスクロールできます">
+<div class="cae-map">
+<img src="assets/learning-map.svg" width="896" height="557" alt="数学から物理と計測、解析手法、ものづくりの実例へ、下から上にたどる学習地図">
+<a href="part6/ch01/" aria-label="金具の軽量化（トポロジー最適化）" title="金具の軽量化（トポロジー最適化）" style="left:1.33929%;top:5.74506%"></a>
+<a href="part3/ch08/" aria-label="工作機械の振動（停止後も揺れる？）" title="工作機械の振動（停止後も揺れる？）" style="left:26.33929%;top:5.74506%"></a>
+<a href="part2/ch03_more/" aria-label="桶の加熱・冷却（35分後は何℃？）" title="桶の加熱・冷却（35分後は何℃？）" style="left:51.33929%;top:5.74506%"></a>
+<a href="part5/ch00/#10-なぜ-1-点の観測で棒全体を直せるのか" aria-label="棒の温度推定（温度計１本で推定）" title="棒の温度推定（温度計１本で推定）" style="left:76.33929%;top:5.74506%"></a>
+<a href="part1/ch05/" aria-label="有限要素法（荷重から変形を計算）" title="有限要素法（荷重から変形を計算）" style="left:1.33929%;top:29.98205%"></a>
+<a href="part3/ch02/" aria-label="振動解析（固有振動数を求める）" title="振動解析（固有振動数を求める）" style="left:26.33929%;top:29.98205%"></a>
+<a href="part2/ch03/" aria-label="非定常熱解析（温度の変化を追う）" title="非定常熱解析（温度の変化を追う）" style="left:51.33929%;top:29.98205%"></a>
+<a href="part5/ch00/" aria-label="データ同化（予測を観測で補う）" title="データ同化（予測を観測で補う）" style="left:76.33929%;top:29.98205%"></a>
+<a href="part1/ch03/" aria-label="材料力学（力と変形）" title="材料力学（力と変形）" style="left:1.33929%;top:54.39856%"></a>
+<a href="part3/ch01/#11-なぜ行ったり来たりするか" aria-label="運動方程式（力と加速度）" title="運動方程式（力と加速度）" style="left:26.33929%;top:54.39856%"></a>
+<a href="part2/ch03/#31-熱をためる力" aria-label="熱の収支（入る熱と逃げる熱）" title="熱の収支（入る熱と逃げる熱）" style="left:51.33929%;top:54.39856%"></a>
+<a href="part5/ch00/#3-真値と誤差を分けて考える" aria-label="測定誤差（測定値のばらつき）" title="測定誤差（測定値のばらつき）" style="left:76.33929%;top:54.39856%"></a>
+<a href="part1/ch05/#54-ばねをつないで剛性行列を作る" aria-label="線形代数（連立方程式）" title="線形代数（連立方程式）" style="left:1.33929%;top:78.81508%"></a>
+<a href="part3/ch01/#13-時間を追って解く" aria-label="微分・積分（変化率と積み重ね）" title="微分・積分（変化率と積み重ね）" style="left:38.83929%;top:78.81508%"></a>
+<a href="part5/ch04/#2-4-本の計算で手計算する" aria-label="確率・統計（平均と分散）" title="確率・統計（平均と分散）" style="left:76.33929%;top:78.81508%"></a>
+</div>
+</div>
+
+[図だけを拡大する](assets/learning-map.svg)
 
 **下から上へ**、青は数学、緑は物理と計測、紫は解析手法、オレンジはものづくりの実例です。矢印は学んだ知識を次にどこで使うかを示します。
 
 **金具の軽量化**では、使える材料の量を決め、荷重と固定位置をそろえます。有限要素法で変形を計算しながら、たわみを抑える材料の配置を探すのが[トポロジー最適化](part6/ch01.md)です。
+
+金具の枠からは、片持ちはりで材料の残し方を学ぶ章に進みます。[L 形金具の変形を計算する演習](part1/ch10.md)もあります。
 
 **桶の加熱実験**では、水に入った熱量から逃げた熱量を引き、水の熱容量で割ると、平均水温の変化が分かります。
 
