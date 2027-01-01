@@ -1,0 +1,5 @@
+// 第1章「電池とモーター」をコマンドで計算する。結果は result/Step1_Motor_res.csv
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("L01_Motor.mo"); getErrorString();
+mkdir("result"); cd("result");
+simulate(L01_Motor.Step1_Motor, stopTime=0.5, numberOfIntervals=500, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step1_Motor"); getErrorString();

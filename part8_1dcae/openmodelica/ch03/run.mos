@@ -1,0 +1,5 @@
+// 第3章「コーナー」をコマンドで計算する。結果は result/Step3_Corner_res.csv
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("L03_Corner.mo"); getErrorString();
+mkdir("result"); cd("result");
+simulate(L03_Corner.Step3_Corner, stopTime=16, numberOfIntervals=1600, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step3_Corner"); getErrorString();

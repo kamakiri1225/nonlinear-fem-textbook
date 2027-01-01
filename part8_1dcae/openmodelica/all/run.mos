@@ -1,0 +1,5 @@
+// OpenModelica で計算する：omc run.mos
+loadModel(Modelica,{"4.1.0"}); getErrorString(); loadFile("Mini4WD.mo"); getErrorString(); checkModel(Mini4WD.Lap); getErrorString();
+simulate(Mini4WD.Lap,stopTime=16,numberOfIntervals=1600,tolerance=1e-7,outputFormat="csv"); getErrorString();
+checkModel(Mini4WD.Lap4WD); getErrorString();
+simulate(Mini4WD.Lap4WD,stopTime=16,numberOfIntervals=3200,tolerance=1e-7,outputFormat="csv"); getErrorString();

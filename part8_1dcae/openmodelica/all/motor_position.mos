@@ -1,0 +1,9 @@
+// モーターの位置（前後の荷重の割合）を変えて比べる：omc motor_position.mos。割合 0.4 と 0.6 は仮の値
+loadModel(Modelica,{"4.1.0"}); loadFile("Mini4WD.mo");
+loadString("model PosBase extends Mini4WD.Lap4WD(tireRL(front=f),tireRR(front=f),tireFL(front=f),tireFR(front=f)); parameter Real f=0.5; end PosBase;
+model PosRear extends PosBase(f=0.4); end PosRear;
+model PosMid extends PosBase(f=0.5); end PosMid;
+model PosFront extends PosBase(f=0.6); end PosFront;"); getErrorString();
+simulate(PosRear,stopTime=16,numberOfIntervals=3200,tolerance=1e-7,outputFormat="csv"); getErrorString();
+simulate(PosMid,stopTime=16,numberOfIntervals=3200,tolerance=1e-7,outputFormat="csv"); getErrorString();
+simulate(PosFront,stopTime=16,numberOfIntervals=3200,tolerance=1e-7,outputFormat="csv"); getErrorString();

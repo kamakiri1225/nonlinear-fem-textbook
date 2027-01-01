@@ -1,0 +1,5 @@
+// 第8章「マグナムトルネード」をコマンドで計算する。結果は result/Tornado_res.csv
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("L08_Tornado.mo"); getErrorString();
+mkdir("result"); cd("result");
+simulate(L08_Tornado.Tornado, stopTime=3.5, numberOfIntervals=7000, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Tornado", variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw)[.]phi|emf[.]i"); getErrorString();

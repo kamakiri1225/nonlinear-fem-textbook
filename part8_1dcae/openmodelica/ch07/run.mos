@@ -1,0 +1,5 @@
+// 第7章「坂とジャンプのコース」をコマンドで計算する。結果は result/JumpTrack_res.csv
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("L07_Jump.mo"); getErrorString();
+mkdir("result"); cd("result");
+simulate(L07_Jump.JumpTrack, stopTime=3.5, numberOfIntervals=7000, tolerance=1e-7, outputFormat="csv", fileNamePrefix="JumpTrack", variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw)[.]phi|emf[.]i"); getErrorString();

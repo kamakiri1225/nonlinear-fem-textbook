@@ -1,0 +1,12 @@
+// 坂とジャンプ台のある直線コース：omc jump.mos。後ろモーター（前の荷重 40 %）と前モーター（60 %）。割合は仮の値
+loadModel(Modelica,{"4.1.0"}); loadFile("Mini4WD.mo"); getErrorString();
+loadString("model JumpRear extends Mini4WD.JumpTrack(car(front=0.4)); end JumpRear;
+model JumpMid extends Mini4WD.JumpTrack(car(front=0.5)); end JumpMid;
+model JumpFront extends Mini4WD.JumpTrack(car(front=0.6)); end JumpFront;
+model JumpFlat extends Mini4WD.JumpTrack(road(H1=0,H2=0)); end JumpFlat;
+model Tornado4 extends Mini4WD.Tornado(turns=4); end Tornado4;"); getErrorString();
+simulate(JumpRear,stopTime=3.5,numberOfIntervals=7000,tolerance=1e-7,outputFormat="csv",variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw|pitch)[.](phi|w)|emf[.]i|gear[.]flange_a[.]tau|car[.]omega"); getErrorString();
+simulate(JumpMid,stopTime=3.5,numberOfIntervals=7000,tolerance=1e-7,outputFormat="csv",variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw|pitch)[.](phi|w)|emf[.]i|gear[.]flange_a[.]tau|car[.]omega"); getErrorString();
+simulate(JumpFront,stopTime=3.5,numberOfIntervals=7000,tolerance=1e-7,outputFormat="csv",variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw|pitch)[.](phi|w)|emf[.]i|gear[.]flange_a[.]tau|car[.]omega"); getErrorString();
+simulate(JumpFlat,stopTime=3.5,numberOfIntervals=7000,tolerance=1e-7,outputFormat="csv",variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw|pitch)[.](phi|w)|emf[.]i|gear[.]flange_a[.]tau|car[.]omega"); getErrorString();
+simulate(Tornado4,stopTime=3.5,numberOfIntervals=7000,tolerance=1e-7,outputFormat="csv",variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw|pitch)[.](phi|w)|emf[.]i|gear[.]flange_a[.]tau|car[.]omega"); getErrorString();

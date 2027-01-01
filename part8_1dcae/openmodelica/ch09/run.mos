@@ -1,0 +1,5 @@
+// 第9章「部品にまとめる」をコマンドで計算する。結果は result/Step9_Parts_res.csv
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("L09_Parts.mo"); getErrorString();
+mkdir("result"); cd("result");
+simulate(L09_Parts.Step9_Parts, stopTime=16, numberOfIntervals=1600, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step9_Parts"); getErrorString();

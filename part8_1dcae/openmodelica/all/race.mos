@@ -1,0 +1,6 @@
+// トルクチューン2 と レブチューン2 の勝負：omc race.mos（K, R, I0 は lap_model.py の motor() と同じ求め方）
+loadModel(Modelica,{"4.1.0"}); loadFile("Mini4WD.mo");
+loadString("model RaceTorque extends Mini4WD.Lap4WD; end RaceTorque;
+model RaceRev extends Mini4WD.Lap4WD(K=(3-0.43*3/5.2)/(23900*2*Modelica.Constants.pi/60), I0=0.43, Rm(R=3/5.2), course(R={0.5475,0.4325,0.6625})); end RaceRev;"); getErrorString();
+simulate(RaceTorque,stopTime=12,numberOfIntervals=2400,tolerance=1e-7,outputFormat="csv"); getErrorString();
+simulate(RaceRev,stopTime=12,numberOfIntervals=2400,tolerance=1e-7,outputFormat="csv"); getErrorString();

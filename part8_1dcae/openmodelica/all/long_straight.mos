@@ -1,0 +1,6 @@
+// 超ロングストレートの勝負：omc long_straight.mos（カーブのないコースとして、直線の長さを 1000 km にする）
+loadModel(Modelica,{"4.1.0"}); loadFile("Mini4WD.mo");
+loadString("model LongTorque extends Mini4WD.Lap4WD(course(Ls=1e6)); end LongTorque;
+model LongRev extends Mini4WD.Lap4WD(K=(3-0.43*3/5.2)/(23900*2*Modelica.Constants.pi/60), I0=0.43, Rm(R=3/5.2), course(Ls=1e6)); end LongRev;"); getErrorString();
+simulate(LongTorque,stopTime=200,numberOfIntervals=20000,tolerance=1e-9,outputFormat="csv"); getErrorString();
+simulate(LongRev,stopTime=200,numberOfIntervals=20000,tolerance=1e-9,outputFormat="csv"); getErrorString();

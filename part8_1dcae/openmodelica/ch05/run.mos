@@ -1,0 +1,5 @@
+// 第5章「着地」をコマンドで計算する。結果は result/Step5_Landing_res.csv
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("L05_Landing.mo"); getErrorString();
+mkdir("result"); cd("result");
+simulate(L05_Landing.Step5_Landing, stopTime=1, numberOfIntervals=2000, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step5_Landing"); getErrorString();

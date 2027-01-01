@@ -1,0 +1,5 @@
+// 第2章「直線」をコマンドで計算する。結果は result/Step2_Straight_res.csv
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("L02_Straight.mo"); getErrorString();
+mkdir("result"); cd("result");
+simulate(L02_Straight.Step2_Straight, stopTime=5, numberOfIntervals=1000, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step2_Straight"); getErrorString();
