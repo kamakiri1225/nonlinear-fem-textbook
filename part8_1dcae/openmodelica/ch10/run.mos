@@ -1,5 +1,5 @@
-// 第10章「ギヤ比の比較」をコマンドで計算する。結果は result/Step10_GearRace_res.csv
+// 第10章「マグナムトルネード」をコマンドで計算する。結果は result/Tornado_res.csv
 loadModel(Modelica, {"4.1.0"}); getErrorString();
-loadFile("L10_Gear.mo"); getErrorString();
+loadFile("L10_Tornado.mo"); getErrorString();
 mkdir("result"); cd("result");
-simulate(L10_Gear.Step10_GearRace, stopTime=5, numberOfIntervals=1000, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step10_GearRace"); getErrorString();
+simulate(L10_Tornado.Tornado, stopTime=3.5, numberOfIntervals=7000, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Tornado", variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw)[.]phi|emf[.]i"); getErrorString();

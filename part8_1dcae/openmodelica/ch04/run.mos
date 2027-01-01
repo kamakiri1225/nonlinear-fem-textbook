@@ -1,5 +1,5 @@
-// 第4章「上り坂と下り坂」をコマンドで計算する。結果は result/Step4_Slope_res.csv
+// 第4章「コーナー」をコマンドで計算する。結果は result/Step4_Corner_res.csv
 loadModel(Modelica, {"4.1.0"}); getErrorString();
-loadFile("L04_Slope.mo"); getErrorString();
+loadFile("L04_Corner.mo"); getErrorString();
 mkdir("result"); cd("result");
-simulate(L04_Slope.Step4_Slope, stopTime=3.5, numberOfIntervals=3500, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step4_Slope"); getErrorString();
+simulate(L04_Corner.Step4_Corner, stopTime=16, numberOfIntervals=1600, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step4_Corner"); getErrorString();

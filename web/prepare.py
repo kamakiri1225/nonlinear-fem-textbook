@@ -31,7 +31,8 @@ def read_parts():
         if not m:
             continue
         rows = re.findall(r"^\| (\d+) \| (?:\[(.+?)\]\((.+?)\)|([^|\[]+?)) \| (.+?) \|", s, flags=re.M)
-        parts.append(dict(no=int(m[1]), ja=m[2].strip(), rows=[dict(no=int(n), ja=t or u, path=p, q=q) for n, t, p, u, q in rows]))
+        group = {int(n): g[1].strip() for g in re.finditer(r"^### (.+)\n((?:(?!^### ).*\n?)*)", s, flags=re.M) for n in re.findall(r"^\| (\d+) \|", g[2], flags=re.M)}   # 「### 編の名前」の下の章
+        parts.append(dict(no=int(m[1]), ja=m[2].strip(), rows=[dict(no=int(n), ja=t or u, path=p, q=q, group=group.get(int(n))) for n, t, p, u, q in rows]))
     return parts
 
 
@@ -93,7 +94,7 @@ def build(lang, parts):
     for p in parts:
         n, en = p["no"], BOOK["parts"][str(p["no"])]
         name = f"第{n}部　{p['ja']}" if ja else f"Part {n}: {en['en']}"
-        cards, todo, menu, folder = [], [], [], None
+        cards, todo, menu, folder, group = [], [], [], None, None
         for c in p["rows"]:
             src = ROOT / c["path"] if c["path"] else None
             tr = src.parent / f"en/ch{c['no']:02}.md" if src else None
@@ -108,12 +109,17 @@ def build(lang, parts):
                 text = "---\nno_en: true\n---\n\n" + text
             (d / f"part{n}").mkdir(exist_ok=True)
             (d / f"part{n}/{f}.md").write_text(text, encoding="utf-8")
-            menu.append(f'    - "{c["no"]} {title}": part{n}/{f}.md')
+            if ja and c["group"] != group:                # 編の変わり目：左の目次を1段下げ、表紙に見出しを入れる
+                group = c["group"]
+                menu.append(f'    - "{group}":')
+                cards.append(f'</div>\n\n### {group}\n\n<div class="chapters">')
+            pad = "      " if group else "    "
+            menu.append(f'{pad}- "{c["no"]} {title}": part{n}/{f}.md')
             more = src.parent / f"{c['no']:02}_補足.md"
             if ja and more.exists():
                 (d / f"part{n}/{f}_more.md").write_text("---\nno_en: true\n---\n\n" + convert(more.read_text(encoding="utf-8"), folder.name), encoding="utf-8")
                 more_title = re.search(r"^# (.+)$", more.read_text(encoding="utf-8"), re.M)[1]
-                menu.append(f'    - "{c["no"]} 補足　{more_title}": part{n}/{f}_more.md')
+                menu.append(f'{pad}- "{c["no"]} 補足　{more_title}": part{n}/{f}_more.md')
             cards.append(f'<a href="part{n}/{f}/"><img src="part{n}/fig/{f}/00_計算の見取り図.png" alt="" loading="lazy"><strong>'
                          + (f"第{c['no']}章　" if ja else f"Chapter {c['no']}: ") + f"{title}</strong><span>{q}</span></a>")
         top.append(f"## {name}\n")

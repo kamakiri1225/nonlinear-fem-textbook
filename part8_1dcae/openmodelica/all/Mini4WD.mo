@@ -39,15 +39,15 @@ package Mini4WD "ミニ四駆の1DCAE：電池からカーブの抵抗まで"
       annotation(experiment(StartTime = 0, StopTime = 5, Tolerance = 1e-7, Interval = 0.005), Diagram(coordinateSystem(extent = {{-220, -110}, {240, 110}})));
     end Step2_Straight;
 
-    model Step3_Corner "第3章：コーナーの抵抗をつなぐ。1周の時間を出す"
+    model Step4_Corner "第4章：コーナーの抵抗をつなぐ。1周の時間を出す"
       extends Step2_Straight;
       CourseResistance course annotation(Placement(transformation(origin = {204, -62}, extent = {{-18, -18}, {18, 18}})));
     equation
       connect(car.flange_b, course.flange) annotation(Line(points = {{149, 0}, {168, 0}, {168, -62}, {186, -62}}, color = {0, 127, 0}));
       annotation(experiment(StartTime = 0, StopTime = 16, Tolerance = 1e-7, Interval = 0.01), Diagram(coordinateSystem(extent = {{-220, -110}, {240, 110}})));
-    end Step3_Corner;
+    end Step4_Corner;
 
-    model Step4_Slope "第4章：上り坂と下り坂。長さ1.5 mで10 cm上り、1.5 mで10 cm下りる"
+    model Step6_Slope "第6章：上り坂と下り坂。長さ1.5 mで10 cm上り、1.5 mで10 cm下りる"
       extends Step2_Straight;
       Modelica.Mechanics.Translational.Sensors.PositionSensor dist "走った距離" annotation(Placement(transformation(origin = {10, -140}, extent = {{-14, -14}, {14, 14}}, rotation = 0)));
       Modelica.Blocks.Tables.CombiTable1Ds slope(table = [0, 0; 3, 0.10/1.5; 4.5, -0.10/1.5; 6, 0], smoothness = Modelica.Blocks.Types.Smoothness.ConstantSegments, extrapolation = Modelica.Blocks.Types.Extrapolation.HoldLastPoint) "距離 → sinβ（上りが＋、下りが−）" annotation(Placement(transformation(origin = {60, -140}, extent = {{-14, -14}, {14, 14}}, rotation = 0)));
@@ -60,9 +60,9 @@ package Mini4WD "ミニ四駆の1DCAE：電池からカーブの抵抗まで"
       connect(weight.y, grade.f) annotation(Line(points = {{127.4, -140}, {143.2, -140}}, color = {0, 0, 127}));
       connect(grade.flange, car.flange_b) annotation(Line(points = {{174, -140}, {184, -140}, {184, -98}, {154, -98}, {154, 0}, {149, 0}}, color = {0, 127, 0}));
       annotation(experiment(StartTime = 0, StopTime = 3.5, Tolerance = 1e-7, Interval = 0.001), Diagram(coordinateSystem(extent = {{-220, -170}, {240, 110}})));
-    end Step4_Slope;
+    end Step6_Slope;
 
-    model Step5_Landing "第5章：着地。10 cmの高さから落とし、タイヤのばねと減衰で跳ねさせる"
+    model Step7_Landing "第7章：着地。10 cmの高さから落とし、タイヤのばねと減衰で跳ねさせる"
       Modelica.Mechanics.Translational.Components.Fixed road(s0 = 0) "路面" annotation(Placement(transformation(origin = {-70, 0}, extent = {{-17, -17}, {17, 17}}, rotation = 0)));
       Modelica.Mechanics.Translational.Components.ElastoGap tire4(c = 8000, d = 10, s_rel0 = 0) "タイヤ4本。離れると力が0になるばねと減衰" annotation(Placement(transformation(origin = {-20, 0}, extent = {{-17, -17}, {17, 17}}, rotation = 0)));
       Modelica.Mechanics.Translational.Components.Mass car(m = 0.125, s(start = 0.10, fixed = true), v(start = 0, fixed = true)) "車の重さ。sは上向き" annotation(Placement(transformation(origin = {30, 0}, extent = {{-17, -17}, {17, 17}}, rotation = 0)));
@@ -72,9 +72,9 @@ package Mini4WD "ミニ四駆の1DCAE：電池からカーブの抵抗まで"
       connect(tire4.flange_b, car.flange_a) annotation(Line(points = {{-3, 0}, {13, 0}}, color = {0, 127, 0}));
       connect(car.flange_b, gravity.flange) annotation(Line(points = {{47, 0}, {63, 0}}, color = {0, 127, 0}));
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-7, Interval = 0.0005), Diagram(coordinateSystem(extent = {{-100, -60}, {110, 60}})));
-    end Step5_Landing;
+    end Step7_Landing;
 
-    model Step6_Flight "第6章：ジャンプの飛行。台を離れた瞬間の速さと傾きを与えて飛ばす"
+    model Step8_Flight "第8章：ジャンプの飛行。台を離れた瞬間の速さと傾きを与えて飛ばす"
       inner Modelica.Mechanics.MultiBody.World world(n = {0, 0, -1}) "重力。下向きは −z" annotation(Placement(transformation(origin = {-80, 0}, extent = {{-17, -17}, {17, 17}}, rotation = 0)));
       Modelica.Mechanics.MultiBody.Joints.Prismatic moveX(n = {1, 0, 0}, s(start = 8.680, fixed = true), v(start = 5.847, fixed = true)) "前後の動き" annotation(Placement(transformation(origin = {-34, 0}, extent = {{-17, -17}, {17, 17}}, rotation = 0)));
       Modelica.Mechanics.MultiBody.Joints.Prismatic moveZ(n = {0, 0, 1}, s(start = 0.117, fixed = true), v(start = 0.775, fixed = true)) "上下の動き" annotation(Placement(transformation(origin = {10, 0}, extent = {{-17, -17}, {17, 17}}, rotation = 0)));
@@ -86,9 +86,9 @@ package Mini4WD "ミニ四駆の1DCAE：電池からカーブの抵抗まで"
       connect(moveZ.frame_b, pitch.frame_a) annotation(Line(points = {{27, 0}, {37, 0}}, color = {95, 95, 95}));
       connect(pitch.frame_b, body.frame_a) annotation(Line(points = {{71, 0}, {81, 0}}, color = {95, 95, 95}));
       annotation(experiment(StartTime = 0, StopTime = 0.235, Tolerance = 1e-7, Interval = 0.001), Diagram(coordinateSystem(extent = {{-110, -60}, {120, 60}})));
-    end Step6_Flight;
+    end Step8_Flight;
 
-    model Step9_Parts "第9章：まとめた部品3つで、第3章と同じ周回コースを走らせる"
+    model Step5_Parts "第5章：まとめた部品3つで、第4章と同じ周回コースを走らせる"
       parameter Modelica.Units.SI.Mass m = 0.125 "車の重さ。車体とコースの両方に渡す";
       PowerUnit power "動力" annotation(Placement(transformation(origin = {-70, 0}, extent = {{-25, -25}, {25, 25}})));
       Chassis chassis(m = m) "車体" annotation(Placement(transformation(origin = {5, 0}, extent = {{-25, -25}, {25, 25}})));
@@ -97,7 +97,7 @@ package Mini4WD "ミニ四駆の1DCAE：電池からカーブの抵抗まで"
       connect(power.flange, chassis.shaft) annotation(Line(points = {{-45, 0}, {-20, 0}}));
       connect(chassis.body, course.flange) annotation(Line(points = {{30, 0}, {58, 0}}, color = {0, 127, 0}));
       annotation(experiment(StartTime = 0, StopTime = 16, Tolerance = 1e-7, Interval = 0.01), Diagram(coordinateSystem(extent = {{-110, -50}, {110, 50}})));
-    end Step9_Parts;
+    end Step5_Parts;
 
     model CarGear "1台分。第2章の車のギヤ比とタイヤの外径を、外から変えられるようにする"
       parameter Real ratio = 4.2 "ギヤ比（モーターの回転数÷タイヤの回転数）";
@@ -109,12 +109,12 @@ package Mini4WD "ミニ四駆の1DCAE：電池からカーブの抵抗まで"
         Text(extent = {{-85, 38}, {85, -2}}, textString = "%ratio : 1", textColor = {0, 0, 0}), Text(extent = {{-100, 90}, {100, 50}}, textString = "%name", textColor = {0, 0, 255})}));
     end CarGear;
 
-    model Step10_GearRace "ギヤ比だけが違う3台を、同時にスタートさせる（3台ともトルクチューン2）"
+    model Step3_GearRace "ギヤ比だけが違う3台を、同時にスタートさせる（3台ともトルクチューン2）"
       CarGear g35(ratio = 3.5) "3.5:1" annotation(Placement(transformation(origin = {-130, 0}, extent = {{-45, -45}, {45, 45}})));
       CarGear g42(ratio = 4.2) "4.2:1（キット）" annotation(Placement(transformation(origin = {0, 0}, extent = {{-45, -45}, {45, 45}})));
       CarGear g50(ratio = 5) "5:1" annotation(Placement(transformation(origin = {130, 0}, extent = {{-45, -45}, {45, 45}})));
       annotation(experiment(StartTime = 0, StopTime = 5, Tolerance = 1e-7, Interval = 0.005), Diagram(coordinateSystem(extent = {{-200, -80}, {200, 80}})));
-    end Step10_GearRace;
+    end Step3_GearRace;
   end Steps;
 
   model PowerUnit "動力。電池とモーターをまとめた部品"

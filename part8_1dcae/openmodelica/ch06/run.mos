@@ -1,5 +1,5 @@
-// 第6章「空中」をコマンドで計算する。結果は result/Step6_Flight_res.csv
+// 第6章「上り坂と下り坂」をコマンドで計算する。結果は result/Step6_Slope_res.csv
 loadModel(Modelica, {"4.1.0"}); getErrorString();
-loadFile("L06_Flight.mo"); getErrorString();
+loadFile("L06_Slope.mo"); getErrorString();
 mkdir("result"); cd("result");
-simulate(L06_Flight.Step6_Flight, stopTime=0.235, numberOfIntervals=235, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step6_Flight"); getErrorString();
+simulate(L06_Slope.Step6_Slope, stopTime=3.5, numberOfIntervals=3500, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step6_Slope"); getErrorString();

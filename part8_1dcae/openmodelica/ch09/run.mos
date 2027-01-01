@@ -1,5 +1,5 @@
-// 第9章「部品にまとめる」をコマンドで計算する。結果は result/Step9_Parts_res.csv
+// 第9章「坂とジャンプのコース」をコマンドで計算する。結果は result/JumpTrack_res.csv
 loadModel(Modelica, {"4.1.0"}); getErrorString();
-loadFile("L09_Parts.mo"); getErrorString();
+loadFile("L09_Jump.mo"); getErrorString();
 mkdir("result"); cd("result");
-simulate(L09_Parts.Step9_Parts, stopTime=16, numberOfIntervals=1600, tolerance=1e-7, outputFormat="csv", fileNamePrefix="Step9_Parts"); getErrorString();
+simulate(L09_Jump.JumpTrack, stopTime=3.5, numberOfIntervals=7000, tolerance=1e-7, outputFormat="csv", fileNamePrefix="JumpTrack", variableFilter="car[.](x|y|z|v|vz|th|N.*|F.*)|car[.](roll|yaw)[.]phi|emf[.]i"); getErrorString();
