@@ -11,3 +11,6 @@ part*/frontistr/test/
 # 作り直せるサイト
 _site_src/
 _site/
+
+/原稿一覧.md
+/原稿一覧.html

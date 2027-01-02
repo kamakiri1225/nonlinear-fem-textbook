@@ -6,6 +6,8 @@ hide: [toc]
 
 **座学で現象を予測し、実践で予測と実測を比べ、実務で設計に生かす。** 分野の図を選ぶと、その分野の講座や事例を一覧で確認できます。
 
+**[全ページ一覧（通し番号順）](contents.md)**
+
 [初めての方へ｜棚板のたわみ](part1/ch01.md)　·　[学習計画](plan.md)
 
 <style>
@@ -63,7 +65,7 @@ hide: [toc]
 <a href="part1/"><img src="assets/results/bracket.png" alt="" loading="lazy"><strong>構造解析</strong><span>荷重・応力・たわみ →</span></a>
 <a href="part2/"><img src="assets/results/sink.png" alt="" loading="lazy"><strong>熱解析</strong><span>熱の移動と温度分布 →</span></a>
 <a href="part3/"><img src="part3/fig/ch02/P1_3階の模型のモード.gif" alt="" loading="lazy"><strong>振動解析</strong><span>固有振動数と共振 →</span></a>
-<a href="flow/"><img src="assets/results/wake.png" alt="" loading="lazy"><strong>流体解析</strong><span>円柱とタンクの解析例 →</span></a>
+<a href="flow/"><img src="assets/results/wake.png" alt="" loading="lazy"><strong>流体解析</strong><span>OpenLB 演習・円柱後流・タンク混合 →</span></a>
 <a href="part6/"><img src="part6/fig/ch01/08_体積率と形.png" alt="" loading="lazy"><strong>トポロジー最適化</strong><span>材料配置と軽量化 →</span></a>
 </div>
 
@@ -95,7 +97,7 @@ hide: [toc]
 <a href="part4/"><img src="part4/fig/ch01/P1_塑性域_FrontISTR.png" alt="" loading="lazy"><strong>非線形解析</strong><span>塑性変形と残留応力 →</span></a>
 </div>
 
-**発展学習**　[計算力学技術者（振動１級）](part7/index.md)　｜　[解析結果と数値データ](flow.md)
+**発展学習**　[計算力学技術者（振動１級）](part7/index.md)　｜　[解析結果と数値データ](results.md)
 
 <a id="自分で計算する"></a>
 

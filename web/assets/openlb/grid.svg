@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 232">
+<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#087674" d="M0 0L6 3 0 6Z"/></marker><g id="p"><circle r="7" fill="#154666"/></g><g id="r"><use href="#p" x="-68"/><use href="#p"/><use href="#p" x="68"/></g><path id="v" d="M10 0H57" stroke="#087674" stroke-width="3" marker-end="url(#a)"/></defs>
+<rect width="680" height="232" fill="#f1f7fa"/>
+<g transform="translate(116 116)"><use href="#r" y="-68"/><use href="#r"/><use href="#r" y="68"/>
+<use href="#v"/><use href="#v" transform="rotate(90)"/><use href="#v" transform="rotate(180)"/><use href="#v" transform="rotate(270)"/>
+<g transform="scale(1.414)"><use href="#v" transform="rotate(45)"/><use href="#v" transform="rotate(135)"/><use href="#v" transform="rotate(225)"/><use href="#v" transform="rotate(315)"/></g></g>
+<g fill="#153451" font-family="sans-serif" font-size="21"><text x="240" y="52" font-weight="bold">D2Q9　静止１方向 ＋ 移動８方向</text><text x="240" y="103">① 衝突　中心で各方向の量を更新</text><text x="240" y="146">② 並進　矢印の先へ分布を渡す</text><text x="240" y="189">③ 集計　各点の密度と速度を計算</text></g></svg>

@@ -1,6 +1,24 @@
-# 流体解析の事例
+# 流体解析
 
-流体解析では、流れの速さや向き、温度などを場所ごとに計算します。円柱の後ろで渦ができる例と、水槽の中で温度が均一にならない例を比べます。
+このページでは、流れの理論を学び、計算結果が妥当かを自分で確かめる手順を紹介します。
+
+流れのアニメーションを見て、速さや温度が正しいか判断に迷ったことはありませんか。
+
+まず、手計算で流速を求められる平行平板流で誤差を確かめます。次に熱の移動を追い、最後に計算モデルによる違いを比較します。
+
+## 格子ボルツマン法の演習
+
+<div class="chapters">
+<a href="../openlb/"><img src="../assets/openlb/parallel.svg" alt=""><strong>01　OpenLB のインストール</strong><span>格子ボルツマン法の利点と動作確認</span></a>
+<a href="../lbm/"><img src="../assets/openlb/grid.svg" alt=""><strong>02　格子ボルツマン法の基礎</strong><span>分布関数から流速を計算する手順</span></a>
+<a href="../channel/"><img src="../assets/openlb/startup.png" alt=""><strong>03　非圧縮流れの近似</strong><span>平行平板間の定常解と始動流の検証</span></a>
+<a href="../thermalflow/"><img src="../assets/openlb/wall.png" alt=""><strong>04　熱流体解析と固体熱伝導の連成</strong><span>流体から壁へ移った熱量の計算</span></a>
+<a href="../models/"><img src="../assets/openlb/eddy.png" alt=""><strong>05　衝突モデルと乱流モデル</strong><span>BGK・TRT と２種類の渦粘性モデル</span></a>
+</div>
+
+## 流れの可視化と設計事例
+
+円柱の例では流速の分布を、タンクの例では混合による温度のばらつきを読み取ります。以下は OpenLB 演習とは別の計算です。
 
 <div class="chapters">
 <a href="#wake"><img src="../assets/results/wake.png" alt=""><strong>円柱まわりの流れ</strong><span>速度の分布と後流</span></a>
@@ -15,22 +33,4 @@
 
 ![レイノルズ数80の円柱まわりの流れ](assets/results/wake.png)
 
-[計算データ（NPZ）](assets/results/wake.npz)
-
-## 関連する解析例
-
-<div class="cae-overview">
-  <div><a href="../assets/results/bracket.png"><img src="../assets/results/bracket.png" alt="軸穴に50 Nを加えた金具 — 曲げ部と固定部に応力が集中" width="900" height="675"></a><strong>構造解析</strong><span>軸穴に50 Nを加えた金具<br>曲げ部と固定部に応力が集中</span><a href="../assets/results/bracket.npz" download>数値データ (NPZ)</a></div>
-  <div><a href="../assets/results/sink.png"><img src="../assets/results/sink.png" alt="中央で30 W発熱する放熱板 — 最高温度は68.9 ℃" width="900" height="675"></a><strong>熱解析</strong><span>中央で30 W発熱する放熱板<br>最高温度は68.9 ℃</span><a href="../assets/results/sink.npz" download>数値データ (NPZ)</a></div>
-  <div><a href="../assets/results/pipe.png"><img src="../assets/results/pipe.png" alt="鋼管に300 ℃の流体を通して8.5秒後 — 内側は圧縮、外側は引張り" width="900" height="675"></a><strong>熱構造解析</strong><span>鋼管に300 ℃の流体を通して8.5秒後<br>内側は圧縮、外側は引張り</span><a href="../assets/results/pipe.npz" download>数値データ (NPZ)</a></div>
-
-  <div><a href="../assets/results/impact.png"><img src="../assets/results/impact.png" alt="円板が壁に10 m/sで衝突 — 80 µs後、接触部付近に応力が集中" width="900" height="675"></a><strong>衝突解析</strong><span>円板が壁に10 m/sで衝突<br>80 µs後、接触部付近に応力が集中</span><a href="../assets/results/impact.npz" download>数値データ (NPZ)</a></div>
-  <div><a href="../assets/results/coil.png"><img src="../assets/results/coil.png" alt="21巻きの空芯コイルに2 A — 中心の磁束密度は0.707 mT" width="900" height="675"></a><strong>電磁解析</strong><span>21巻きの空芯コイルに2 A<br>中心の磁束密度は0.707 mT</span><a href="../assets/results/coil.npz" download>数値データ (NPZ)</a></div>
-</div>
-
-金具と放熱板は **FrontISTR** の解析結果です。鋼管は、FrontISTRと照合したPythonの有限要素解析です。
-
-円柱の流れ、円板の衝突、コイルの磁場は、表紙用にPythonで計算した例です。図を押すと拡大できます。
-
-[6例の計算条件・検証方法・再現コード](https://github.com/kamakiri1225/monozukuri-textbook/blob/main/tools/cover_results.md)
-
+[Python の計算データ（NPZ）](assets/results/wake.npz)

@@ -106,9 +106,15 @@ def build(lang, parts):
     nav, top = ["  - " + ("はじめに" if ja else "Introduction") + ": index.md", "  - " + ("学習計画（1 日 1 時間）" if ja else "Study plan (one hour a day)") + ": plan.md"], []
     if ja:
         for slug, heading in (("practice", "実験による妥当性確認"), ("iot", "IoTデバイス"),
-                              ("ds18b20", "デジタル温度計の製作"), ("max31856", "MAX31856の構築"), ("machine", "工作機械の設計"), ("flow", "流体解析の事例")):
+                              ("ds18b20", "デジタル温度計の製作"), ("max31856", "MAX31856の構築"), ("machine", "工作機械の設計"), ("flow", "流体解析"),
+                              ("openlb", "OpenLB のインストールと格子ボルツマン法の特徴"),
+                              ("lbm", "格子ボルツマン法の基礎"), ("channel", "平行平板間の定常流と始動流"),
+                              ("thermalflow", "熱流体解析と固体熱伝導の連成"), ("models", "衝突モデルと乱流モデル"),
+                              ("results", "解析結果と数値データ")):
             nav.append(f"  - {heading}: {slug}.md")
             (d / f"{slug}.md").write_text("---\nno_en: true\n---\n\n" + (WEB / f"{slug}.md").read_text(encoding="utf-8"), encoding="utf-8")
+    if ja:
+        nav.insert(1, "  - 全ページ一覧: contents.md")
     for p in parts:
         n, en = p["no"], BOOK["parts"][str(p["no"])]
         name = f"第{n}部　{p['ja']}" if ja else f"Part {n}: {en['en']}"
@@ -199,4 +205,6 @@ if __name__ == "__main__":
     P = read_parts()
     for g in ("ja", "en"):
         build(g, P)
+    from catalog import catalog
+    catalog(ROOT, OUT, P, URL)
     print("載せた章:", {p["no"]: [c["no"] for c in p["rows"] if c["path"]] for p in P})
