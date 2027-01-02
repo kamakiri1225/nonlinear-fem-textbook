@@ -39,8 +39,8 @@ hide: [toc]
 <small>↓　予測した量を測る</small>
 <section style="--accent:#159780"><a href="#lab"><b>② 実践　実験とシミュレーション</b></a><div>
 <a href="part8/">ミニ四駆</a>
-<a href="practice/">温度測定</a>
-<a href="practice/#iot">IoTデバイス</a>
+<a href="practice/">実験による妥当性確認</a>
+<a href="iot/">IoTデバイス</a>
 </div></section>
 <small>↓　実測で確かめたモデルを設計に使う</small>
 <section style="--accent:#d67b28"><a href="#work"><b>③ 実務　機械設計への応用</b></a><div>
@@ -75,12 +75,12 @@ hide: [toc]
 
 ## ２　実践｜計測とモデルの妥当性確認
 
-予測したい量と許容できる誤差を先に決めます。桶の実験では、実測した初期水温や室温を解析モデルに設定し、同じ時刻の水温を比べます。
+ミニ四駆の講座では走行をモデル化します。実験による妥当性確認では、予測と実測の差を調べます。自分で計測器を組み立てる方は、IoTデバイスから始めてください。
 
 <div class="chapters subjects" style="--accent:#159780">
 <a href="part8/"><img src="part8/fig/ch00/場面ごとの力と部品.webp" alt="" loading="lazy"><strong>ミニ四駆</strong><span>駆動系と走行の1D CAE →</span></a>
-<a href="practice/"><img src="part2/fig/ch03/cup_home.jpeg" alt="" loading="lazy"><strong>温度測定</strong><span>桶の水温と解析値の比較 →</span></a>
-<a href="practice/#iot"><img src="part2/fig/ch03/cup_ponchi_setup.png" alt="" loading="lazy"><strong>IoTデバイス</strong><span>温度の自動記録の計画 →</span></a>
+<a href="practice/"><img src="part2/fig/ch03/cup_home.jpeg" alt="" loading="lazy"><strong>実験による妥当性確認</strong><span>桶の温度測定と解析値の比較 →</span></a>
+<a href="iot/"><img src="assets/iot/19.png" alt="" loading="lazy"><strong>IoTデバイス</strong><span>デジタル温度計と熱電対の配線・計測 →</span></a>
 </div>
 
 <a id="work"></a>

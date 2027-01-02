@@ -105,7 +105,8 @@ def build(lang, parts):
     d.mkdir(parents=True)
     nav, top = ["  - " + ("はじめに" if ja else "Introduction") + ": index.md", "  - " + ("学習計画（1 日 1 時間）" if ja else "Study plan (one hour a day)") + ": plan.md"], []
     if ja:
-        for slug, heading in (("practice", "温度測定とIoT"), ("machine", "工作機械の設計"), ("flow", "流体解析の事例")):
+        for slug, heading in (("practice", "実験による妥当性確認"), ("iot", "IoTデバイス"),
+                              ("ds18b20", "デジタル温度計の製作"), ("max31856", "MAX31856の構築"), ("machine", "工作機械の設計"), ("flow", "流体解析の事例")):
             nav.append(f"  - {heading}: {slug}.md")
             (d / f"{slug}.md").write_text("---\nno_en: true\n---\n\n" + (WEB / f"{slug}.md").read_text(encoding="utf-8"), encoding="utf-8")
     for p in parts:
