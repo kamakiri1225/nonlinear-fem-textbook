@@ -6,6 +6,18 @@
 .md-typeset img { background: #fff; border-radius: 4px; }
 /* 長い式は、ページではなく式だけを横に動かす */
 .md-typeset div.arithmatex { overflow-x: auto; overflow-y: hidden; }
+/* Show only the wiring, excluding the original article's chronological headings. */
+article.md-typeset img[src$="assets/iot/5.png"],
+article.md-typeset img[src$="assets/iot/7.png"],
+article.md-typeset .subjects img[src$="assets/iot/19.png"],
+article.md-typeset img[src$="assets/iot/19.png"],
+article.md-typeset img[src$="assets/iot/16.png"] {
+  width: 100%;
+  aspect-ratio: 1440 / 610;
+  object-fit: cover;
+  object-position: bottom;
+}
+article.md-typeset img[src$="assets/iot/16.png"] { aspect-ratio: 2000 / 1335; }
 .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
 .md-typeset .chapters a { display: block; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; overflow: hidden; color: var(--md-default-fg-color); }
 .md-typeset .chapters a:hover, .md-typeset .chapters a:focus-visible { border-color: var(--md-primary-fg-color); }
