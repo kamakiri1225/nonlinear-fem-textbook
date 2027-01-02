@@ -69,7 +69,7 @@
 ## 計算環境の準備
 
 1. [OpenModelica の公式サイト](https://openmodelica.org/)から、Windows版を入れます。この部は 1.26.3 と Modelica 標準ライブラリ 4.1.0 で確かめました。
-2. [この教科書の GitHub](https://github.com/kamakiri1225/nonlinear-fem-textbook) で Code → Download ZIP を押し、展開します。モデルは `part8_1dcae/openmodelica/` にあります。
+2. [この教科書の GitHub](https://github.com/kamakiri1225/monozukuri-textbook) で Code → Download ZIP を押し、展開します。モデルは `part8_1dcae/openmodelica/` にあります。
 3. `openmodelica` フォルダを、`C:\mini4wd\` のような**英数字だけの場所**へコピーします。
 
 **モデルの保存場所に日本語を使わないでください。** 日本語を含む場所に置くと、モデルは開けますが、計算の準備（コンパイル）に失敗します。

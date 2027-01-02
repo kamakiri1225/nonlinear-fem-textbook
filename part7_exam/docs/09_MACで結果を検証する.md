@@ -8,7 +8,7 @@
 - 使うもの　ベクトルの内積、固有値問題
 - 目安　1 日 1 時間で 2 日（1 日目は 9.1〜9.3、2 日目は 9.4〜9.8）
 
-打撃試験の結果に MAC を使う例は、[第3部 第4章](https://kamakiri1225.github.io/nonlinear-fem-textbook/part3/ch04/)にあります。
+打撃試験の結果に MAC を使う例は、[第3部 第4章](https://kamakiri1225.github.io/monozukuri-textbook/part3/ch04/)にあります。
 
 ---
 
@@ -273,7 +273,7 @@ $$\mathrm{MAC}=\frac{|1\times1+2\times(-1)|^2}{(1^2+2^2)(1^2+(-1)^2)}=\frac{1}{5
 | 違うモードどうし | 0 | 小さいことが多いが、0 とは限らない |
 | 主な使い方 | 運動方程式をモードごとに分ける | 解析と実験の形を比べる |
 
-MAC は、工作機械の**びびりの原因を探す**ときにも使えます。計算の例は、[第3部 第6章](https://kamakiri1225.github.io/nonlinear-fem-textbook/part3/ch06/)の 6.7 節にあります。
+MAC は、工作機械の**びびりの原因を探す**ときにも使えます。計算の例は、[第3部 第6章](https://kamakiri1225.github.io/monozukuri-textbook/part3/ch06/)の 6.7 節にあります。
 
 ## 9.8　確認問題
 

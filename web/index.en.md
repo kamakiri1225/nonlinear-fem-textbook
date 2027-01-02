@@ -6,6 +6,12 @@ hide: [toc]
 
 This textbook goes step by step from structures to heat, vibration, nonlinear problems, and data assimilation. You write your own programs in Python, and check the answers with FrontISTR, an open-source structural analysis program.
 
+## Courses by subject
+
+{{章}}
+
+## Simulation examples
+
 <div class="cae-overview">
   <div><a href="assets/results/bracket.png"><img src="assets/results/bracket.png" alt="Bracket under a 50 N load — Stress rises at the bend and supports" width="900" height="675"></a><strong>Structural analysis</strong><span>Bracket under a 50 N load<br>Stress rises at the bend and supports</span><a href="assets/results/bracket.npz" download>Data (NPZ)</a></div>
   <div><a href="assets/results/sink.png"><img src="assets/results/sink.png" alt="Heat sink with a 30 W source — Peak temperature 68.9 °C" width="900" height="675"></a><strong>Heat transfer</strong><span>Heat sink with a 30 W source<br>Peak temperature 68.9 °C</span><a href="assets/results/sink.npz" download>Data (NPZ)</a></div>
@@ -29,7 +35,7 @@ New to CAE? Start with the **[study plan](plan.md)**: one hour a day for 13 week
 !!! note "This is a first draft"
     If you find a mistake, please tell us in an [issue]({{REPO}}/issues). The labels inside the figures are in Japanese; a short word list follows each figure. Some chapters are only in Japanese for now.
 
-{{章}}
+
 
 Shapes and deformations in these pictures are exaggerated for explanation.
 

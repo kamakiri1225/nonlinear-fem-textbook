@@ -1,10 +1,10 @@
 # 手を動かして学ぶ ものづくりの CAE 教科書
 
-**[ブラウザで読む](https://kamakiri1225.github.io/nonlinear-fem-textbook/)**（数式と図が見やすいのはこちらです）　**[Read in English](https://kamakiri1225.github.io/nonlinear-fem-textbook/en/)**
+**[ブラウザで読む](https://kamakiri1225.github.io/monozukuri-textbook/)**（数式と図が見やすいのはこちらです）　**[Read in English](https://kamakiri1225.github.io/monozukuri-textbook/en/)**
 
 物を作りながら、解析の使い方を身に付ける教科書です。棚板のたわみから始めて、熱、振動、非線形、データ同化、トポロジー最適化まで、順番に進みます。どの章も、現象の図 → 式 → 手計算 → Python → 答え合わせ、の順に進みます。プログラムは Python で作り、オープンソースの構造解析ソフト FrontISTR で答え合わせをします。
 
-**はじめての人は、[学習計画](https://kamakiri1225.github.io/nonlinear-fem-textbook/plan/)の順に読んでください。** 1 日 1 時間、13 週間の計画と、毎日の英文、週末に作る物があります。目的が決まっている人は、下の表から始められます。
+**はじめての人は、[学習計画](https://kamakiri1225.github.io/monozukuri-textbook/plan/)の順に読んでください。** 1 日 1 時間、13 週間の計画と、毎日の英文、週末に作る物があります。目的が決まっている人は、下の表から始められます。
 
 | 知りたいこと | 読む順番 |
 |---|---|

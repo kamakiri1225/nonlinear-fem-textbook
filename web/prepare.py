@@ -87,10 +87,27 @@ def plan(lang, parts):
     return head + '<div class="plan no-audio">\n' + "\n".join(out) + "\n</ol>\n</div>"
 
 
+# 章の見取り図とは別に、分野全体の代表図を表紙に使う
+COVERS = {
+    1: ("assets/results/bracket.png", "構造解析"),
+    2: ("assets/results/sink.png", "熱解析・熱構造解析"),
+    3: ("part3/fig/ch02/P1_3階の模型のモード.gif", "振動解析"),
+    4: ("part4/fig/ch01/P1_塑性域_FrontISTR.png", "非線形有限要素法"),
+    5: ("part5/fig/ch01/02_棒をOIで直す.png", "データ同化"),
+    6: ("part6/fig/ch01/08_体積率と形.png", "トポロジー最適化"),
+    7: ("part7/fig/ch09/modes.svg", "計算力学技術者（振動１級）"),
+    8: ("part8/fig/ch01/モーターの中身.webp", "1D CAE"),
+}
+
+
 def build(lang, parts):
     ja, d = lang == "ja", OUT / lang
     d.mkdir(parents=True)
     nav, top = ["  - " + ("はじめに" if ja else "Introduction") + ": index.md", "  - " + ("学習計画（1 日 1 時間）" if ja else "Study plan (one hour a day)") + ": plan.md"], []
+    if ja:
+        for slug, heading in (("practice", "温度測定とIoT"), ("machine", "工作機械の設計"), ("flow", "流体解析の事例")):
+            nav.append(f"  - {heading}: {slug}.md")
+            (d / f"{slug}.md").write_text("---\nno_en: true\n---\n\n" + (WEB / f"{slug}.md").read_text(encoding="utf-8"), encoding="utf-8")
     for p in parts:
         n, en = p["no"], BOOK["parts"][str(p["no"])]
         name = f"第{n}部　{p['ja']}" if ja else f"Part {n}: {en['en']}"
@@ -112,7 +129,9 @@ def build(lang, parts):
             if ja and c["group"] != group:                # 編の変わり目：左の目次を1段下げ、表紙に見出しを入れる
                 group = c["group"]
                 menu.append(f'    - "{group}":')
-                cards.append(f'</div>\n\n### {group}\n\n<div class="chapters">')
+                if cards:
+                    cards.append('</div>\n')
+                cards.append(f'### {group}\n\n<div class="chapters">')
             pad = "      " if group else "    "
             menu.append(f'{pad}- "{c["no"]} {title}": part{n}/{f}.md')
             more = src.parent / f"{c['no']:02}_補足.md"
@@ -120,21 +139,41 @@ def build(lang, parts):
                 (d / f"part{n}/{f}_more.md").write_text("---\nno_en: true\n---\n\n" + convert(more.read_text(encoding="utf-8"), folder.name), encoding="utf-8")
                 more_title = re.search(r"^# (.+)$", more.read_text(encoding="utf-8"), re.M)[1]
                 menu.append(f'{pad}- "{c["no"]} 補足　{more_title}": part{n}/{f}_more.md')
-            cards.append(f'<a href="part{n}/{f}/"><img src="part{n}/fig/{f}/00_計算の見取り図.png" alt="" loading="lazy"><strong>'
+            if group is None and not cards:
+                cards.append('<div class="chapters">')
+            cards.append(f'<a href="{f}/"><img src="fig/{f}/00_計算の見取り図.png" alt="" loading="lazy"><strong>'
                          + (f"第{c['no']}章　" if ja else f"Chapter {c['no']}: ") + f"{title}</strong><span>{q}</span></a>")
-        top.append(f"## {name}\n")
+
+            if ja and more.exists():
+                image = re.search(r"!\[.*?\]\((.*?)\)", convert(more.read_text(encoding="utf-8"), folder.name))
+                thumb = image[1] if image else f"fig/{f}/00_計算の見取り図.png"
+                cards.append(f'<a href="{f}_more/"><img src="{thumb}" alt="" loading="lazy"><strong>第{c["no"]}章 補足</strong><span>{more_title}</span></a>')
+
         if folder:
             shutil.copytree(folder / "fig", d / f"part{n}/fig")
             rec = folder / "docs/計算の記録.md"
             if ja and rec.exists():
                 (d / f"part{n}/record.md").write_text("---\nno_en: true\n---\n\n" + convert(rec.read_text(encoding="utf-8"), folder.name), encoding="utf-8")
                 menu.append(f"    - 計算の記録: part{n}/record.md")
-            nav += [f'  - "{name}":'] + menu
-            top.append('<div class="chapters">\n' + "\n".join(cards) + "\n</div>\n")
-        if ja and todo:
-            top.append("準備中：" + "、".join(todo) + "\n")
-        elif not ja and not cards:
-            top.append("In preparation.\n")
+            label = "講座一覧" if ja else "All lessons"
+            nav += [f'  - "{name}":', f'    - {label}: part{n}/index.md'] + menu
+            cover, title = COVERS[n]
+            if not ja:
+                title = en["en"]
+            count = sum(item.startswith("<a ") for item in cards)
+            subtitle = f"第{n}部　全{count}講座を見る →" if ja else f"Part {n} · {count} lessons →"
+            top.append(f'<a href="part{n}/"><img src="{cover}" alt="" loading="lazy"><strong>{title}</strong><span>{subtitle}</span></a>')
+            body = ""
+            body += "\n".join(cards) + "\n</div>\n"
+            if ja and n == 1:
+                body = '<a id="fem"></a>\n\n[有限要素法の基礎は第５章から](ch05.md)\n\n' + body
+            if ja and todo:
+                body += "\n準備中：" + "、".join(todo)
+            flag = "---\nno_en: true\n---\n" if ja and not any(
+                c["path"] and (ROOT / c["path"]).parent.joinpath(f'en/ch{c["no"]:02}.md').exists()
+                for c in p["rows"]) else ""
+            (d / f"part{n}/index.md").write_text(f"{flag}# {name}\n\n{body}", encoding="utf-8")
+    top = ['<div class="chapters subjects">', *top, '</div>']
     index = (WEB / ("index.md" if ja else "index.en.md")).read_text(encoding="utf-8")
     for a, b in (("{{章}}", "\n".join(top)), ("{{REPO}}", REPO), ("{{NAME}}", BOOK[lang])):
         index = index.replace(a, b)
